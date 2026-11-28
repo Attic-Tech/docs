@@ -56,11 +56,10 @@ A lead activity requires:
 - A single assigned user — or nobody, since manager roles can leave an activity unassigned
 - A start time and end time
 - A status (Draft or Published)
-- A "client confirmed" indicator (defaults to off)
-- A "hot lead" indicator (defaults to off)
-- A "flexible client" indicator (defaults to off)
 
 Notes are optional. Activity notes are an **independent copy** of the lead's notes — editing the activity's notes does not change the lead's notes.
+
+**Event tags** are optional. A visit can carry any of the workspace's event tags, including the three built-in ones — **Client Confirmed**, **Hot Lead**, and **Flexible Client** — which replace the old per-visit checkboxes. These tags belong to the appointment, not the lead. See [Tags](/guides/settings/tags).
 
 ## Scheduling a site visit
 
@@ -71,9 +70,8 @@ The schedule-activity form requires:
 - A date, start time, and end time
 - An address
 - A project name
-- The "client confirmed", "hot lead", and "flexible client" indicators
 
-City, state, and postal code are optional. **At least one of phone or email is required** — if neither is provided, the form shows "Either phone or email is required." The date/time range is validated, and all-day events are not allowed.
+Event tags are optional on the form. City, state, and postal code are optional. **At least one of phone or email is required** — if neither is provided, the form shows "Either phone or email is required." The date/time range is validated, and all-day events are not allowed.
 
 The address and project name captured here are carried straight into the conversion when the activity is published. This same form is used both to save a draft and to publish.
 
