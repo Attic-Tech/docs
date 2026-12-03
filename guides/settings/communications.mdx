@@ -146,7 +146,7 @@ Workspaces in the call flow beta also see these on the **General** tab:
 
 - **Greeting, voicemail, forwarding and auto-text** with an **Open call flow** button, because all call routing for the line lives in its call flow.
 - A **Call recording** card with **Record incoming calls** and **Record outgoing calls** for this line. Callers hear "This call may be recorded for quality and training purposes." before they're connected.
-- A **Call intelligence** card with **Transcribe recorded calls** (a transcript for every recorded call; recording must be on for that direction) and **AI call summary** (a short summary and next steps from the transcript; needs transcription on). These use Meni tokens.
+- A **Call intelligence** card with **Transcribe recorded calls** (a transcript for every recorded call, with each part labeled by who said it — the customer, a teammate, or the AI receptionist — when the call's two sides were recorded separately; recording must be on for that direction) and **AI call summary** (a short summary and next steps from the transcript; needs transcription on). These use Meni tokens.
 
 ### People
 
@@ -240,11 +240,13 @@ The cards appear in this order.
 
 ### Blocked numbers
 
-Use this to block specific numbers from calling your business. Blocked callers hear a busy signal.
+Use this to block specific numbers from calling and texting your business. A blocked number's calls hear a busy signal, and its texts are dropped — so you don't have to deal with spam on either channel.
 
-- Use the switch in the card header to turn blocking on or off.
-- To block a number, click **Add Number**, enter the **Phone number** and an optional **Label/reason** (for example "Telemarketer"), then click **Block Number**.
+- Use the switch in the card header to turn blocking on or off. It covers both calls and texts.
+- To block a number, click **Add Number**, enter the **Phone number** and an optional **Label/reason** (for example "Telemarketer"), then click **Block Number**. You can also block a number straight from a conversation in the [Communications inbox](/guides/calls/inbox) with **Mark as spam**.
+- While the switch is on, a blocked number's conversation is hidden from the **Communications** inbox, and anyone who tries to reply to it is told the number is on this list. Remove it here to text the number again and bring its conversation back.
 - The list shows each **Phone Number**, its **Label/Reason**, and the **Date Added**. Click the trash icon to unblock a number.
+- Numbers blocked from the **Communications** inbox with **Mark as spam** also appear here, labeled **Marked as spam**. See [Mark a number as spam](/guides/calls/inbox#mark-a-number-as-spam).
 
 ### Phone menu (IVR)
 

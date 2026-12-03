@@ -2,7 +2,7 @@
 title: "Troubleshooting: why can't I…? (reference)"
 description: "Why an estimate action is blocked, disabled, or failing — cause and resolution for each case."
 icon: "circle-question"
-keywords: ["why is blocked", "inspection report required", "fill in the inspection report first", "this estimate changed", "update to current pricing", "discount limit", "calculator", "why disabled", "greyed out", "button disabled", "permission denied", "cannot delete estimate", "cannot save estimate", "void", "sold estimate", "signed proposal", "roles", "permissions", "read only", "one sold estimate per project", "cannot mark sold", "send proposal disabled", "present to client disabled", "active job", "one active job per project", "estimate has an active job"]
+keywords: ["why is blocked", "inspection report required", "fill in the inspection report first", "this estimate changed", "update to current pricing", "discount limit", "calculator", "why disabled", "greyed out", "button disabled", "permission denied", "cannot delete estimate", "cannot save estimate", "void", "sold estimate", "signed proposal", "roles", "permissions", "read only", "one sold estimate per project", "cannot mark sold", "send proposal disabled", "present to client disabled", "active job", "one active job per project", "estimate has an active job", "cost isn't covered by multiplier ranges", "estimate can't be priced", "multiplier range gap", "check the branch's multiplier ranges"]
 ---
 
 This page covers every rule that blocks, disables, warns, or requires permission when you create, edit, and move estimates — what you see, why it happens, and how to resolve it.
@@ -79,6 +79,14 @@ This page covers every rule that blocks, disables, warns, or requires permission
 
 ---
 
+### Why can't this estimate be priced? ("isn't covered by the branch's multiplier ranges")
+
+- **Symptom:** Building, updating, or re-pricing a price-book estimate fails with "This estimate's cost isn't covered by the branch's multiplier ranges. Check the branch's multiplier ranges."
+- **Cause:** An estimate is priced by finding the multiplier range whose cost band contains the job's total cost. Here the cost falls outside every range the branch has — for example there's a gap between two ranges, the lowest range starts above `$0`, or the highest range has a fixed maximum and the job's cost is above it. An existing estimate is priced against the multiplier ranges that were in effect when it was first created, so a range set that has since been corrected can still leave an older estimate uncovered.
+- **Resolution:** An administrator should review the branch's multiplier ranges under **Settings → Price book → Multiplier ranges** so they cover every cost with no gaps — the lowest range starting at `$0` and the highest having no maximum. See [Multiplier range overlap](/reference/config/multiplier-range-overlap) and [Multiplier ranges](/guides/settings/price-book/multiplier-ranges). On an existing estimate, a manager can then choose **Update to current pricing** to re-price it against the corrected ranges.
+
+---
+
 ### Why won't my discount go higher? ("Your role can give up to N%")
 
 - **Symptom:** You enter a discount and it drops back to a lower number, with the note "Your role can give up to N%."
@@ -87,11 +95,11 @@ This page covers every rule that blocks, disables, warns, or requires permission
 
 ---
 
-### Why don't I see the "Contractor prices" switch?
+### Why don't I see the "Contractor prices" option?
 
-- **Symptom:** The **Contractor prices** switch next to the discount is missing on the web app.
-- **Cause:** On the web app, the switch is hidden on narrow, phone-sized screens.
-- **Resolution:** Widen the browser window or use a larger screen. The switch is also available in the mobile app.
+- **Symptom:** The **Pricing** list that chooses **Retail prices** or **Contractor prices** next to the discount is missing on the web app.
+- **Cause:** On the web app, the **Pricing** list is hidden on narrow, phone-sized screens.
+- **Resolution:** Widen the browser window or use a larger screen. Contractor prices is also available in the mobile app.
 
 ---
 
@@ -100,6 +108,14 @@ This page covers every rule that blocks, disables, warns, or requires permission
 - **Symptom:** **Send Proposal** and **Present to Client** are disabled with the note **Fill in the inspection report first**, and a banner reads **Fill in the inspection report before sending**. **Released** and **Sold** are greyed out in the status menu with the same note, and changing the status from the estimates list fails with "Fill in the inspection report first."
 - **Cause:** If inspection reports are turned on for your workspace, every estimate built from the price book needs a completed inspection report before its proposal can be sent or presented, and before it can be moved to **Released** or **Sold**. Estimates created **From Scratch** never need one.
 - **Resolution:** Click **Fill in inspection report →** in the banner (or choose **Inspection Report** in the **⋮** menu), answer the required questions, and click **Save Report**. The menu then shows the report as **Done**.
+
+---
+
+### Why can't I send, present, or sell the estimate? ("Add services to this estimate…")
+
+- **Symptom:** When you try to **Send Proposal**, **Present to Client**, or move the estimate to **Released** or **Sold**, it's refused with "Add services to this estimate before sending or selling it."
+- **Cause:** A price-book estimate starts out empty and is priced by the services you add to it on the proposal. One that still has no services can't be sent, presented, released, or sold. Estimates created **From Scratch** aren't affected.
+- **Resolution:** Open the proposal, add at least one service in the **Service Breakdown**, then send, present, or change the status again.
 
 ---
 

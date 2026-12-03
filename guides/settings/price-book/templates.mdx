@@ -1,0 +1,65 @@
+---
+title: "Proposal templates"
+description: "Save a ready-made set of work areas and items, or of quick items, and let estimators add it to a proposal in one step."
+icon: "copy"
+keywords: ["proposal templates", "templates", "estimate templates", "add from template", "package", "from pricebook template", "from scratch template", "price book templates"]
+---
+
+A **proposal template** is a named set of line items you quote often — for example an attic insulation package. You set it up once here, and estimators add the whole set to a proposal with **Add from template** instead of picking each item by hand.
+
+A template only stores *which* work areas and items it holds. Quantities, factors, and additional costs are chosen each time the template is added to a proposal.
+
+<Note>
+Templates live in **Settings → Price book → Templates**. The Price book is an admin area, so you'll need administrator access to create, edit, or delete templates. Anyone who can build estimates can add a template to a proposal, on the web or in the mobile app.
+</Note>
+
+## The two kinds of template
+
+Each template is made for one kind of estimate:
+
+- **From Pricebook** — work areas with items from your price book, for estimates created **From Pricebook**. Estimators add it on the proposal's Service Breakdown. See [Add from a template](/guides/estimates/create#add-from-a-template).
+- **From Scratch** — quick items, for estimates created **From Scratch**. See [Add from a template](/guides/estimates/create-from-scratch#add-from-a-template) and [Quick items](/guides/settings/price-book/items#quick-items).
+
+The **Templates** tab lists your templates grouped by kind, with each template's **Work areas**, **Items**, and when it was **Last updated**. Use **Search templates...** to find one by name.
+
+## Create a template
+
+<Steps>
+  <Step title="Open the Templates tab">
+    Go to **Settings**, choose **Price book**, then select the **Templates** tab.
+  </Step>
+  <Step title="Pick the kind">
+    Click **+ New Template**. In the **Create Template** dialog, choose **From Pricebook** or **From Scratch**, then click **Continue**.
+  </Step>
+  <Step title="Name it">
+    Enter a **Template name** — something your estimators will recognize, such as "Attic insulation package".
+  </Step>
+  <Step title="Add what it holds">
+    - For a **From Pricebook** template, click **Add work area** and pick an area, then use **Add Item** to choose items from that area's categories. The same area can be added twice — for example, for two attics. A badge marks items that ask for **Additional Info**, which the estimator fills in when adding the template.
+    - For a **From Scratch** template, search your quick items and add the ones you want.
+
+    Remove anything you don't need with the remove button on its row.
+  </Step>
+  <Step title="Save">
+    Click **Save Template**. A **From Pricebook** template needs at least one work area, and a **From Scratch** template at least one item.
+  </Step>
+</Steps>
+
+## Edit or delete a template
+
+Click a template in the list to open it, change its name or contents, and click **Save Template**.
+
+To remove it, open it and click **Delete Template**, then confirm with **Delete**. Proposals the template was already added to keep their items. Deleting can't be undone.
+
+If an item leaves the work area it was picked from, the template keeps it but marks it **No longer in** that area, and it's skipped when the template is added to a proposal. Deleting a work area or item category that a template uses removes it from the template too — the delete message tells you how many templates are affected.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Create an estimate" icon="file-invoice-dollar" href="/guides/estimates/create">
+    Build a price-book estimate and add templates to its proposal.
+  </Card>
+  <Card title="Work areas" icon="layout-grid" href="/guides/settings/price-book/work-areas">
+    Set up the work areas and categories your templates draw from.
+  </Card>
+</CardGroup>

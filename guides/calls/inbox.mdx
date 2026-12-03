@@ -2,7 +2,7 @@
 title: "Use the Communications inbox"
 description: "Text clients, keep every call, voicemail, and marketplace message with the person it belongs to, and reply faster with snippets and AI drafts."
 icon: "inbox"
-keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens"]
+keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details"]
 ---
 
 The **Communications** inbox is where your team talks to customers. Texts, calls, and voicemails with the same person land in one conversation, and messages from marketplaces such as Thumbtack or Yelp show up here too. You can reply, call back, and turn a promising conversation into a lead without leaving the page.
@@ -41,18 +41,33 @@ Along the top of the inbox you'll find:
 - **Tabs** that filter what's listed:
   - **All**: every conversation, whether its latest activity is a text, a call, or a voicemail. This includes your lead requests — conversations from marketplaces and other outside sources — which you can filter to on their own. See [Switch between your numbers](#switch-between-your-numbers).
   - **Messages**: your own phone-line text conversations only. Lead requests aren't listed here; look for them on the **All** tab. See [Messages from marketplaces](#messages-from-marketplaces).
-  - **Calls**: conversations that include at least one call. See [Review calls and voicemails](/guides/calls/browse-and-review-calls).
+  - **Calls**: a table of individual calls — each row shows the caller, how the call went, who handled it, and the line. Click a call to open the caller's conversation beside the list. See [Review calls and voicemails](/guides/calls/browse-and-review-calls).
   - **Voicemails**: every voicemail, with a player and transcript.
 - **Snippets**: opens your saved replies. See [Snippets](#snippets).
 - **Your availability** (**Active**, **Unavailable**, or **On a call**): controls whether incoming calls ring you. See [Make and take calls](/guides/calls/use-the-dialer#set-your-availability).
 
 Each list has a search box. Type part of a contact's name or phone number to narrow it down. On the **Voicemails** tab, search also matches words in the transcript.
 
+<Note>
+While number blocking is turned on, conversations from a [blocked number](/guides/settings/communications#blocked-numbers) don't appear on any tab, and their unread messages aren't counted in the **Communications** badge. A number is blocked when someone adds it to **Blocked Numbers** in Communications settings or marks it as spam from a conversation (see [Mark a number as spam](#mark-a-number-as-spam)). Unblock it to see the conversation again.
+</Note>
+
 Each conversation in the list shows the contact's name (or their number if nobody matched), when the last activity happened, a preview, and an unread count. An icon marks conversations whose latest activity was a call, a missed call, a blocked call, or a voicemail. A small **Auto** tag marks a text Menaia sent automatically, such as a [missed-call auto-text](/guides/settings/communications#missed-call-auto-text).
 
 <Note>
 If your role sees only the clients you work on (**Sales Member** or **Crew Leader**), the inbox shows conversations, calls, voicemails, and recordings only with the contacts of **your clients, leads, and projects** — on top of which phone lines you're on. A number that no client or lead is attached to stays visible to the team until someone else answers it, and you always keep the calls you personally made or answered.
 </Note>
+
+### Filter the list
+
+The **All**, **Messages**, and **Calls** lists each have a **Filters** area you can open to narrow what's shown. Pick a field from **Filter by**, set it, and it appears as a chip; filters apply right away. Each list keeps its own set:
+
+- **Messages** (and **All**): **Caller** (Everyone, Not a lead yet, or Leads & clients), **Source**, **Lead status**, **Missing info** (no address, phone, or email), **Tag**, **Date**, **Unread**, and **Line**.
+- **Calls**: **Status** (Answered, Missed, No answer, or Voicemail), **Direction** (Inbound or Outbound), **Date**, **Tag**, **Handled by**, and **Line**.
+
+Saved filters sit as tabs above the chips. Each list starts with built-in ones you can't change — **All messages**, **Unread**, and **Not leads yet** for Messages, and **All calls** and **Missed** for Calls. To keep a set of filters, set them and click **Save filters**: give it a name and choose **Only me** or **Everyone in your branch**. The **Date** filter offers presets such as **Today**, **Last 7 days**, or **Last month**, or **Custom range** to pick two days on a calendar. A saved preset stays relative, so a saved "Last week" always means the week before today; a saved custom range keeps its exact dates.
+
+Open a saved filter you own from **Filter options** to **Rename**, **Share with your branch** (or **Stop sharing**), **Duplicate**, or **Delete** it. If you tweak a saved filter, you can **Discard** the change or **Save as new**.
 
 ### Mark a conversation as unread
 
@@ -64,11 +79,13 @@ A call-only thread with no texts can't be marked unread. On those, **Mark as unr
 
 ### Switch between your numbers
 
-If you're on one or more of your workspace's phone lines, the **All** and **Calls** tabs show a number switcher above the search box. On the **All** tab it also appears when you have lead requests, even if you aren't on any line. It starts on **All my numbers**, with a count of your numbers and branches.
+If you're on one or more of your workspace's phone lines, the **All** and **Messages** tabs show a number switcher above the search box. On the **All** tab it also appears when you have lead requests, even if you aren't on any line. It starts on **All my numbers**, with a count of your numbers and branches.
 
 Click it to pick a single number and see only that number's conversations. Numbers are grouped by branch, and each one shows its unread count. A number that belongs to a different branch than the one you're working in is labeled "Outside your current branch".
 
-On the **All** tab, the switcher also has a **Lead requests** entry just below **All my numbers**, labeled "Thumbtack, Angi, Zapier and web forms". Pick it to see only your lead requests — the conversations that come from marketplaces and other outside lead sources rather than one of your own numbers. It has its own unread count, which is also included in the **All my numbers** total. Lead requests are text only, so this entry doesn't appear on the **Calls** tab. See [Messages from marketplaces](#messages-from-marketplaces).
+On the **All** tab, the switcher also has a **Lead requests** entry just below **All my numbers**, labeled "Thumbtack, Angi, Zapier and web forms". Pick it to see only your lead requests — the conversations that come from marketplaces and other outside lead sources rather than one of your own numbers. It has its own unread count, which is also included in the **All my numbers** total. Lead requests are text only and show only on the **All** tab. See [Messages from marketplaces](#messages-from-marketplaces).
+
+The **Calls** tab has no number switcher — filter it by line with the **Line** filter instead (see [Filter the list](#filter-the-list)).
 
 ## Start a new conversation
 
@@ -93,18 +110,41 @@ If your workspace has run out of Meni tokens, **Start conversation** on the **Ne
 
 Click a conversation to open it. Texts, calls, and voicemails with that person appear in order, grouped by day.
 
+On the wider desktop layout the conversation opens beside the list. Drag the divider between them to give either side more room — double-click it, or press **Enter** when it's focused, to go back to the default width. The width you set is remembered the next time you open the inbox.
+
 ### The header
 
-The header shows the contact's name and number. Next to them you'll find:
+The header shows the contact's name and number. If you open a blocked number's conversation, for example from a link, a **Blocked** badge sits next to the name. Alongside you'll find:
 
 - **Call**: calls this person. See [Make and take calls](/guides/calls/use-the-dialer).
 - **View Client Page**: opens the client this number belongs to. When the number doesn't match a client but a call in the conversation is tied to a lead, this button becomes **View Lead** and opens that lead — including when the lead is on an earlier call rather than the most recent one, so a repeat caller's conversation still links to their lead. It's grayed out, with "No client is linked to this number yet", only when there's neither a matching client nor a linked lead.
+- **Details** (the panel icon): opens the conversation's **Details** panel on the right — the number, the client or lead, and your team's notes. See [Details, notes, and tags](#details-notes-and-tags).
 - **More actions** (the three dots):
   - **Copy Number** (not on marketplace conversations).
   - **Create New Lead** — starts a lead from this conversation. It works on text-only conversations and on marketplace conversations too, and it's hidden once the conversation is already tied to a contact or a client, so you don't create a duplicate. When you open it, Menaia reads the thread and fills in the new lead for you — see [Create a lead from a conversation](#create-a-lead-from-a-conversation).
   - **Ask Meni about this thread** — opens Meni with this conversation ready to ask about. It doesn't appear on a marketplace conversation that hasn't been turned into a lead yet.
   - **Schedule New Event** — opens the calendar with this conversation's client already picked, when it has one, the same as **New Event** on the client page. It appears for roles that can open the **Schedule**.
   - **Link to existing** (when the conversation includes a call) — links the most recent call to a lead, client, or project. See [Link a call to a lead, client, or project](/guides/calls/browse-and-review-calls#link-a-call-to-a-lead-client-or-project).
+  - **Mark as spam** / **Not spam (unblock)** — blocks the number, or unblocks it. See [Mark a number as spam](#mark-a-number-as-spam).
+- **Close conversation** (the **X**) — closes the conversation and gives the list the full width back. It's on the wider desktop layout only; on a phone, the back arrow on the left of the header does the same.
+
+### Details, notes, and tags
+
+Click the **Details** button (the panel icon) in the header to open the conversation's **Details** panel on the right. It gathers:
+
+- **Phone**, with a **Copy Number** button.
+- The **Client** this number belongs to, with a **View Client Page** link — or a **Lead** section when the caller is, or could be, a lead, with **Create New Lead** and **Link to existing** when they aren't a lead yet.
+- **Notes** — a running list of notes your team keeps on this conversation. Only your team sees them. Type a note and click the **+** (or press Cmd/Ctrl+Enter) to add it. You can edit your own notes, and the author or an admin can delete one. If you create or link a lead from **Details**, the notes move to that lead.
+
+Just below the header, a **Tags** row labels the conversation. Click **Add tag**, then search your workspace's **Lead** tags and pick the ones that fit; admins can also create a new tag right there. These are the same tags a lead uses, so they carry over if the caller becomes a lead. Anyone who works the inbox can add or remove them, except **Crew Leaders**, who don't see the **Tags** row or the **Tag** filter.
+
+### Mark a number as spam
+
+When a number is just spam, you can block it without leaving the inbox. Open **More actions** (the three dots) in the conversation header — or hover over the conversation in the list and click the three-dots **Conversation actions** button — and click **Mark as spam**. Confirm, and Menaia blocks the number: its calls are rejected, its texts are dropped, and your connected ad platforms (such as Google Ads through [Zapier](/guides/settings/integrations#zapier)) are told it wasn't a real lead. The conversation then leaves the inbox, and nobody on your team can text the number from Menaia until it's unblocked.
+
+Changed your mind? Use **Undo** on the confirmation toast right away. After that, remove the number from [Blocked numbers](/guides/settings/communications#blocked-numbers) in Communications settings, where it's labeled **Marked as spam** — or, on a blocked conversation you open from a link, pick **Not spam (unblock)** from **More actions**. The conversation comes back once the number is unblocked.
+
+Anyone who works the inbox's texts or calls can mark a number as spam. It isn't offered on marketplace lead requests such as Thumbtack, where there's no real number to block.
 
 ### Send a text
 
@@ -224,7 +264,10 @@ You only get these for conversations your role lets you read, and only if you've
 
 | Action | Who |
 | --- | --- |
-| Open Communications, read and send texts, mark conversations unread, use snippets and AI drafts | Every role except Crew Member |
+| Open Communications, read and send texts, mark conversations unread, use snippets and AI drafts, filter and save views, add conversation notes | Every role except Crew Member |
+| Tag a conversation, or filter by tag | Every role except Crew Leader and Crew Member |
+| Mark a number as spam, or unblock one you marked | Every role that works the inbox's texts or calls |
+| Create a tag from a conversation | Admin |
 | Delete a voicemail | Admin, Ops Manager, Sales Admin, Client Coordinator |
 | Turn on texting | Admin |
 | Create a lead from a marketplace conversation | Admin, Sales Admin, Ops Manager, Client Coordinator |

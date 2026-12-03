@@ -85,7 +85,7 @@ Click **Create New** to open a blank **New Item** form. When you add the line, t
 - **Cost per unit** — what one unit of the item costs you.
 - **Markup** — your markup over the **Cost per unit**. Use the **%** / **×** toggle next to the field to set it as a percentage on top of the cost (type `25` for +25%) or as a multiplier of the cost (type `2.5` for cost × 2.5). Markup stays switched off until you enter a **Cost per unit**, since there's nothing to mark up. **Markup** and **Price per unit** stay in step: change one and the other updates to match. A line just below spells out the math, for example "$80.00 + 25% = $100.00 per unit."
 - **Price per unit** — the sell price of a single unit, before any discount.
-- **Description** — shown under the item on the client proposal. The description editor supports light formatting — **bold**, *italic*, bullet and numbered lists, and links — so you can lay out the details cleanly. Whatever formatting you apply here is how the description appears on the proposal.
+- **Description** — shown under the item on the client proposal. The description editor supports light formatting — **bold**, *italic*, bullet and numbered lists, and links — so you can lay out the details cleanly. Whatever formatting you apply here is how the description appears on the proposal. Text pasted from Google Docs or a text message keeps its bold, italics, headings, lists, and line breaks. Click **Format with AI** in the editor toolbar to have Menaia tidy a description you've written into clean formatting; review the result and **Keep** or **Revert** it (typing after it counts as keeping it).
 - **Discount** — a percentage taken off this line.
 - **Taxable Item** — turn on if tax applies to this line. See [Choose the tax](#choose-the-tax).
 
@@ -98,6 +98,18 @@ To save, a line needs an **Item Name**, a **Unit Type**, a **Quantity** greater 
 <Warning>
 Each item can only be on an estimate once. If you pick an item that's already there, you'll see "That item is already on the estimate" and "Edit the existing line instead of adding it again." Use **Edit Item** on the existing line to change its quantity or price.
 </Warning>
+
+## Add from a template
+
+If your workspace has saved **From Scratch** templates, you can add a ready-made set of line items in one go. Click **Add from template** — it sits next to **Add Item** (and in the empty state before you've added anything). A list of your workspace's **From Scratch** templates opens; search by name if the list is long.
+
+Pick a template to open it. Each line shows its **Quantity**, **Price per unit**, **Discount**, and **Taxable** setting — the price starts from the price book, and the name, unit, description, and markup come from the item and can be changed later with **Edit Item**. Enter a quantity for each line, untick anything this job doesn't need, then click **Add** to drop the remaining lines onto the proposal.
+
+Items the template can't bring over are listed under **Items not added** — for example an item that's no longer in the price book, or one that's already on this proposal. If every item is already there, the template shows as **Already on this proposal** in the list, and you'll see a **Nothing to add** message if you open it.
+
+<Note>
+Only **From Scratch** templates are listed here; **From Pricebook** templates are offered on price-book estimates instead. Templates are set up by an admin in **Settings → Price book → Templates** — see [Proposal templates](/guides/settings/price-book/templates).
+</Note>
 
 ## Edit, remove, and reorder lines
 

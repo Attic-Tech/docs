@@ -86,7 +86,7 @@ Whether a role can open a given page in the app:
 | Automations | Yes | Yes | | | | Yes | Yes |
 
 <Note>
-  The Settings area and the Integrations page are available to **Admin** only. The Invoices and Payments pages are **Admin** only as well, and are also gated by the invoicing feature being turned on.
+  The Settings area and the Integrations page are available to **Admin** only. The Invoices and Payments pages are **Admin** only by default, and are also gated by the invoicing feature being turned on. An admin can also let **Crew Leaders** and **Sales Members** open them by turning on **Field Staff Invoicing** under **Settings → Invoices** — see [Billing and expenses](#billing-and-expenses).
 </Note>
 
 <Note>
@@ -114,7 +114,7 @@ You build a price-book estimate on its proposal page. What you can do there, and
 - The **Job Breakdown** is for your team only; the client never sees it. Admins and Ops Managers see the full breakdown. A **Crew Leader** sees only the labor, days, and travel figures, with no money. Sales Admins, Sales Members, and Client Coordinators don't see the Job Breakdown at all.
 - A **Crew Leader** can open price-book estimates on the clients they work on, but view-only and without prices.
 - Factor effects (such as "Labor ×1.25") and item costs show only to Admins and Ops Managers. Everyone else sees just the factor's name.
-- If you type a discount above your role's limit, it's capped at that limit and a note shows it — for example, "Your role can give up to 10%". Turning on **Contractor prices** applies the branch's **B2B Max Discount** even when it's above your role's limit, and a higher discount a manager already saved stays as it is.
+- If you enter a discount above your role's limit, it's capped at that limit and a note shows it — for example, "Your role can give up to 10%". Choosing **Contractor prices** in the **Pricing** list applies the branch's **B2B Max Discount** even when it's above your role's limit, and a higher discount a manager already saved stays as it is.
 
 ## Resource permissions
 
@@ -201,7 +201,7 @@ See also: [/reference/leads/status-lifecycle](/reference/leads/status-lifecycle)
 | Project expenses | Manage | Manage | Manage | Manage | Manage | Manage | No access |
 | Subcontractor bids | Manage | Manage | Manage | View | View | View | No access |
 
-- **Invoices, payments, and credit notes are Admin only.** They also depend on the invoicing feature being turned on.
+- **Invoices, payments, and credit notes are Admin only by default.** They also depend on the invoicing feature being turned on. An admin can extend part of this to the field: with **Field Staff Invoicing** turned on under **Settings → Invoices**, **Crew Leaders** and **Sales Members** can open the Invoices and Payments pages, create, edit, and send invoices, and record or charge payments. **Voiding, deleting, refunds, and credits stay with Admin.** The setting is organization-wide — it applies to every branch at once. See [Invoice status and actions](/reference/billing/invoice-status-and-actions#who-can-perform-invoice-actions).
 - **Project expenses** can be managed by every role except **Crew Member**.
 - **Subcontractor bids** share the project's **Expenses** tab. **Admin**, **Ops Manager**, and **Sales Admin** can add and edit bids; the other roles that can open expenses can view bids but not change them. Only someone who can manage bids can charge an expense against one.
 - Deleting an expense warns that the expense "will be permanently deleted. This action cannot be undone."
@@ -234,7 +234,7 @@ If the workspace settings feature is turned off, all settings changes are closed
 
 ## Quick reference
 
-- **Settings, Integrations, Invoices, user administration, groups:** Admin only.
+- **Settings, Integrations, user administration, groups:** Admin only. **Invoices and payments** are Admin only too, unless an admin turns on **Field Staff Invoicing** (Settings → Invoices), which also lets Crew Leaders and Sales Members invoice and record payments — but not void, delete, refund, or credit.
 - **Branch Management** (see all branch data, not just your own) = Admin, Ops Manager, Sales Admin, Client Coordinator.
 - **Sales Member** and **Crew Leader** see only the **clients they work on** and everything that hangs off them (projects, estimates, jobs, messages, calls, …); anything else answers "No access". Branch Management roles see every client.
 - **Sales Member** can view leads assigned to them — plus any lead with an activity assigned to them — read-only (no create, edit, or delete), works only their own lead activities, sees only their own schedule, and can edit only the **estimates they own**.
