@@ -129,14 +129,14 @@ If your workspace has saved **From Pricebook** templates, you can drop a ready-m
     Enter a quantity for each item, tick or untick its factors and additional costs, fill in any **Additional Info** an item asks for, and untick anything this job doesn't need. Area factors apply to every item in that area, just like a work area you add yourself.
   </Step>
   <Step title="Add it">
-    Click **Add**. Each of the template's areas is added as a new work area at the end of the Service Breakdown, and the price updates. From there you can edit, add to, rename, or remove the areas and items exactly as if you'd added them by hand.
+    Click **Add** — the button counts what goes in, for example **Add 6 items**. Each of the template's areas is added as a new work area at the end of the Service Breakdown, and the price updates. From there you can edit, add to, rename, or remove the areas and items exactly as if you'd added them by hand.
   </Step>
 </Steps>
 
-Anything the template can't bring over is listed as **Not added** — for example an item that's no longer in its work area, or a work area that isn't in this estimate's price book. If nothing in the template can be added, you'll see a **Nothing to add** message instead.
+Anything the template can't bring over is listed under **Items not added** — for example an item that's no longer in its work area, or a work area that isn't in this estimate's price book. If nothing in the template can be added, you'll see a **Nothing to add** message instead.
 
 <Note>
-**Add from template** is turned off until your branch's price book has at least one work area. Templates are set up by an admin in **Settings → Price book → Templates**.
+**Add from template** is turned off until your branch's price book has at least one work area. Templates are set up by an admin in **Settings → Price book → Templates** — see [Proposal templates](/guides/settings/price-book/templates).
 </Note>
 
 ## Set the days of work
@@ -157,14 +157,12 @@ A new estimate starts with your branch's default tax rate. To change it, open th
 
 In the **Price Summary**, enter the discount in the **Discount** field and press Enter (or click away). The discount amount shows next to it in green.
 
-On a priced estimate, a dropdown next to the field lets you choose how to enter the discount:
+When your role can see the estimate's pricing, you can enter the discount in whichever terms are easiest:
 
-- **Percent off** — a percentage taken off the price.
-- **Amount off** — a dollar amount to take off.
-- **Final price before tax** — the price you want to land on, before tax.
-- **Final price after tax** — the price you want to land on, with tax included. This option only appears when the estimate is taxed (it has taxable items and a tax rate).
+- **%** or **$**: the toggle beside the field switches between a percentage off and a dollar amount off.
+- **Final price before tax** or **Final price after tax**: pick one from the **Pricing** list next to the field, then type the price you want to land on, and Menaia works out the discount. **Final price after tax** only appears when the estimate is taxed (it has taxable items and a tax rate).
 
-Whichever way you enter it, a small caption under the field shows the other reading — for example "$1,500.00 off" while you're entering a percent, or "20% off" while you're entering an amount or a target price. Only the percentage is saved, so switching between these modes re-reads the same discount in the new terms.
+Whichever way you enter it, a small caption under the field shows the other reading — for example "$1,500.00 off" while you're entering a percent, or "20% off" while you're entering an amount or a target price. Only the percentage is saved, so switching between these re-reads the same discount in the new terms. To go back to a plain discount from a target price, pick **Retail prices** in the **Pricing** list.
 
 A discount can only bring the price down. If you enter an amount or a target price higher than what the job already comes to, it's refused and the field explains the most you can take off.
 
@@ -174,16 +172,12 @@ How much you can give depends on your role:
 - **Everyone else** can give up to your branch's **Max Discount**. If you enter more, the discount is lowered to the limit and you see "Your role can give up to 10%" (with your branch's limit). When you're entering an amount or a target price, the note also shows that limit in dollars.
 
 <Note>
-The dropdown that chooses how you enter the discount only shows on wider screens, and only when you can see the estimate's pricing. On a narrow screen, or when your role can't see pricing, you enter the discount as a percentage.
+On the web, the **Pricing** list and the **%** / **$** toggle only show on wider screens. On a narrow screen, or when your role can't see pricing, you enter the discount as a percentage. The mobile app offers the same choices.
 </Note>
 
 ### Contractor prices
 
-When you're quoting another contractor or business, open the pricing dropdown next to the discount and pick **Contractor prices**. The discount is set to your branch's **B2B Max Discount** and locked there. Switch back to **Retail prices** and the discount goes back to 0.
-
-<Note>
-On the web, the pricing dropdown only shows on wider screens. On a phone, use the mobile app, which always shows it.
-</Note>
+When you're quoting another contractor or business, pick **Contractor prices** in the **Pricing** list next to the discount. The discount is set to your branch's **B2B Max Discount** and locked there. Switch back to **Retail prices** and the discount goes back to 0.
 
 See [Branches](/guides/settings/branches) to set **Max Discount** and **B2B Max Discount**.
 
