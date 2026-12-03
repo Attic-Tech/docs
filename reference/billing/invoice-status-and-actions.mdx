@@ -146,9 +146,17 @@ Only **Draft** invoices can be deleted. Deleting any other status is rejected wi
 
 ## Who can perform invoice actions
 
-Invoice billing is restricted to **Admin**. Every invoice action (send, record payment, add credit, refund, void, edit, delete, and viewing the Invoices page) is available only to Admins.
+By default, invoice billing is restricted to **Admin**: every invoice action (send, record payment, add credit, refund, void, edit, delete, and viewing the Invoices page) is available only to Admins, and all other roles have no access to invoices, payments, or credits.
 
-All other roles (Ops Manager, Sales Admin, Sales Member, Client Coordinator, Crew Leader, Crew Member) have no access to invoices, payments, or credits.
+### Letting field staff invoice
+
+An admin can open part of billing to the field by turning on **Field Staff Invoicing** under **Settings → Invoices** (it's organization-wide — every branch at once). With it on, **Crew Leaders** and **Sales Members** can:
+
+- Open the Invoices and Payments pages.
+- Create, edit, and send invoices.
+- Record or charge payments.
+
+They still **cannot void, delete, refund, or credit** — voiding and deleting invoices, refunding, and adding or editing credits stay with Admin. Those actions are hidden from their menus, and a deep link to one is refused the same way. Every other role (Ops Manager, Sales Admin, Client Coordinator, Crew Member) still has no access to billing.
 
 <Card title="Actions are also limited to your branch" icon="building">
 Beyond the role check, every invoice action confirms that you have access to the branch the invoice belongs to. An Admin can only act on invoices in branches they belong to.
@@ -164,7 +172,7 @@ The **Invoices** page can be turned off for a workspace as a capability. When in
 - **Overdue** is a flag (Open or Partially Paid, past due date), not a sixth status.
 - **Send:** Draft, or re-send while Open, Partially Paid, or Paid. **Record Payment:** Draft, Open, or Partially Paid. **Add Credit:** any status except Voided. **Refund:** Refund Due only. On a Draft, both finalize the invoice after a confirmation. **Void:** Open only. **Edit / Delete:** Draft only. **Change due date:** any status except Voided.
 - **Paid** can still be re-sent, credited, and have its due date changed, but takes no payments; **Refund Due** is settled by recording a refund; **Voided** is a full end state with no further actions.
-- **Only Admins** can perform any invoice action, and only within branches they belong to.
+- **Admins** can perform any invoice action, and only within branches they belong to. With **Field Staff Invoicing** on (Settings → Invoices), **Crew Leaders** and **Sales Members** can also create, edit, send, and take payment on invoices — but not void, delete, refund, or credit.
 
 ## Related references
 
