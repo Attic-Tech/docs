@@ -39,7 +39,7 @@ These rules can never be violated — a branch can never exist in a state that b
 </Card>
 
 <Card title="Multiplier ranges fully cover pricing from $0 upward" icon="ruler">
-  The multiplier ranges attached to a branch must cover every job cost with no gaps and no overlaps. The set must contain at least one range, start at $0, include a range with no upper limit, leave no uncovered band, and never have two ranges overlap. Without full coverage, a proposal whose cost falls in an uncovered band cannot be priced. See [Multiplier range overlap](/reference/config/multiplier-range-overlap) for the full coverage rules.
+  The multiplier ranges attached to a branch must cover every job cost with no gaps and no overlaps. The set must contain at least one range, start at $0, include a range with no upper limit, leave no uncovered band, and never have two ranges overlap. Without full coverage, a proposal whose cost falls in an uncovered band cannot be priced. On plans that include the price book you pick these ranges on the branch form; on plans without it you don't choose them — a new branch is set up with your workspace's ranges automatically and the rule still holds. See [Multiplier range overlap](/reference/config/multiplier-range-overlap) for the full coverage rules.
 </Card>
 
 <Card title="Ranges and work areas belong to the same workspace" icon="link">
@@ -71,7 +71,7 @@ Editing a branch submits the full settings form and rewrites the branch and its 
 - **Color** — editable. A save that leaves color untouched keeps the existing color.
 - **Timezone, payroll id, and every pricing and proposal base constant** — editable.
 - **Working hours and the minimum time between appointments** — editable. Each day of the week can be turned on or off with its own start and end time. For any day that is turned on, the end time must be later than the start time; the minimum time between appointments, when set, must be a whole number of minutes and cannot be negative.
-- **Multiplier ranges and work areas** — fully replaced on each save, and re-checked for workspace ownership, overlap, and full coverage.
+- **Multiplier ranges and work areas** — on plans that include the price book, both are fully replaced on each save, and re-checked for workspace ownership, overlap, and full coverage. On plans without the price book the **Multiplier Ranges** field isn't shown and isn't editable here, so a save leaves the branch's ranges untouched; work areas are still replaced and re-checked.
 - **Address** — editable. When the address changes, the branch's map coordinates are looked up again. If that lookup fails, the existing coordinates are kept rather than cleared. See [Geocoding and ZIP](/reference/platform/geocoding-zip).
 
 ## What a save cannot change
@@ -97,7 +97,7 @@ When a rule is broken, the create or save action returns one of these messages.
 | Name already used by another branch in the workspace | A branch named "..." already exists in this organization. |
 | Empty or missing name | Branch name is required |
 | Empty or missing address | Branch address is required |
-| No multiplier range supplied | At least one multiplier range is required |
+| No multiplier range supplied (only on plans with the price book, where the field is shown) | At least one multiplier range is required |
 | A multiplier range belongs to another workspace | One or more selected multiplier ranges do not belong to your organization. |
 | A work area belongs to another workspace | One or more selected work areas do not belong to your organization. |
 | Two assigned multiplier ranges overlap | Assigned multiplier ranges overlap: ... overlaps with ... |

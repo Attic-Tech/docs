@@ -87,7 +87,7 @@ This section identifies the branch and connects it to your price book.
 - **Timezone** — used for scheduling and for the date ranges on dashboards in this branch. Set this to the branch's local time.
 - **Review Link** — an optional link to where customers leave a review for this branch, such as your Google or Yelp review page (any review site works). It fills the `{{review_link}}` placeholder in the snippets you text to customers. See [Snippets](/guides/calls/inbox#snippets). Enter a full link; Menaia adds `https://` if you leave it off, and flags anything that isn't a valid link.
 - **Branch Payroll ID** — an optional identifier that links this branch to your external payroll system.
-- **Multiplier Ranges** — the sold-price tiers this branch uses for pricing and bonuses. You must pick at least one; estimates built from your price book need a range to produce pricing.
+- **Multiplier Ranges** — the sold-price tiers this branch uses for pricing and bonuses. You must pick at least one; estimates built from your price book need a range to produce pricing. This field only appears on plans that include the price book. On plans without it, the field is hidden and Menaia manages the branch's ranges for you — a new branch starts with your workspace's ranges, and editing a branch leaves them as they are.
 - **Work Areas** — the work areas estimators can choose on proposals for this branch.
 
 <Note>
@@ -152,7 +152,7 @@ Don't worry about memorizing the math behind each field. Each one has a short on
 ## A few things to keep in mind
 
 - Changes to a branch's costs and defaults affect **new** estimates created after you save. Existing estimates keep the pricing they were built with, unless someone uses **Update to current pricing** on the estimate's proposal.
-- Every branch needs at least one **Multiplier Range** selected, or estimates built from your price book can't be priced for it.
+- On plans that include the price book, every branch needs at least one **Multiplier Range** selected, or estimates built from your price book can't be priced for it. On plans without the price book you don't choose ranges — the **Multiplier Ranges** field is hidden and Menaia keeps the branch's ranges set for you.
 - Because these settings drive real pricing and bonuses, treat changes carefully and double-check the values before saving.
 
 ## What's next
