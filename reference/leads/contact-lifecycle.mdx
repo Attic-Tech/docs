@@ -15,6 +15,8 @@ This page covers how contacts are stored and validated, who can create or remove
 
 Every contact must have either an email or a phone number. If you try to save a contact with both fields empty (whitespace counts as empty), the save is rejected with the message **"Either email or phone number is required"**.
 
+The one exception is a lead converted from a **Yelp** or **Thumbtack** conversation: those customers often share neither, so a contact captured on that lead may have both empty. See [Converting an inbox conversation to a lead](/reference/leads/capture-rules#converting-an-inbox-conversation-to-a-lead).
+
 ### Email is cleaned up automatically
 
 When you save a contact, the email is trimmed and lowercased automatically.

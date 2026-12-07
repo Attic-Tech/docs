@@ -43,6 +43,7 @@ Every lead must have a **primary contact**, and that contact must include at lea
 
 - First name is **not** required.
 - The lead's displayed first/last name always comes from its primary contact.
+- A phone number isn't required when you convert a **Yelp** or **Thumbtack** conversation — only the last name is. See [Converting an inbox conversation to a lead](#converting-an-inbox-conversation-to-a-lead).
 
 ---
 
@@ -52,7 +53,7 @@ Every contact — including ones created while capturing a lead — must have **
 
 For automated leads, the same rule applies earlier: if an inbound web form or phone call has neither a usable email nor a usable phone number, the lead is skipped entirely (it isn't created, and it isn't reported as an error).
 
-This applies to every way a contact can be created.
+This applies to every way a contact can be created, with one exception: converting a **Yelp** or **Thumbtack** conversation to a lead. Those customers often share neither an email nor a phone, and your team keeps answering them in the conversation (which stays linked to the lead), so a contact captured on that lead can be saved with neither. See [Converting an inbox conversation to a lead](#converting-an-inbox-conversation-to-a-lead). A lead already saved that way can be edited later without being forced to add one, though any brand-new contact you add to it still needs an email or phone.
 
 ---
 
@@ -139,7 +140,7 @@ If there's nothing to match on at all, the lead is created with no source. Any p
 
 When a message thread comes in from a connected messaging integration (such as Thumbtack, where enabled for your workspace), you can turn it into a lead directly from the conversation with **Create New Lead** in the conversation's **More actions** menu. This is a manual action, so the same roles as manual creation apply (**Admin, Sales Admin, Ops Manager, and Client Coordinator**), and — like manual creation — the lead is assigned to your branch, so you must have a branch assigned.
 
-It opens the standard **Create New Lead** form, so the same required fields as a manual lead apply — a **last name** and a **phone number** on the primary contact. The form is pre-filled from the conversation: the customer's name, the matching integration's lead source, and (for Thumbtack, when it shares them) the customer's real name and phone number. Because these platforms usually hide the customer's real contact details, Menaia also reads the conversation's texts and calls and drafts the lead's name, contact details, and notes for you to review before saving.
+It opens the standard **Create New Lead** form. A **last name** on the primary contact is always required. For most platforms a **phone number** is required too, as on a manual lead — but a **Yelp** or **Thumbtack** conversation can become a lead with no phone or email at all, because those customers often share neither and your team keeps answering them through the platform's own thread, which stays linked to the lead. The form is pre-filled from the conversation: the customer's name, the matching integration's lead source, and (for Thumbtack, when it shares them) the customer's real name and phone number. Because these platforms usually hide the customer's real contact details, Menaia also reads the conversation's texts and calls and drafts the lead's name, contact details, and notes for you to review before saving.
 
 When the conversation already carries extra details (such as the request category and the customer's location), they're added to the new lead's notes after anything you typed, and the lead's source is set to the matching integration source when your workspace has one. Once a conversation has become a lead, **Create New Lead** disappears and the header instead links to the lead it became (or to the client page once that lead has a client) — creating a lead from the same conversation twice won't create a duplicate lead.
 
