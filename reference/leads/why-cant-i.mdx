@@ -152,10 +152,10 @@ Roles referenced below: **Admin, Ops Manager, Sales Admin, Sales Member, Client 
 - **Who can (by role):** **Admin, Ops Manager, Sales Admin, Sales Member, Client Coordinator** can update projects. **Crew Leader cannot.**
 - **Resolution:** Use a role that can update projects, and be a member of the project's branch.
 
-### D3. "Why can't I edit the property address on a project?"
-- **Symptom:** The address field is disabled with the tooltip: *"This address is locked due to an existing estimate. Delete the associated estimate(s) to edit it."*
-- **Cause:** When the project has an estimate, the address is locked.
-- **Resolution:** Delete the associated estimate(s) to unlock the address.
+### D3. "Can I change the property address after an estimate exists?"
+- **Symptom:** You want to correct or change a project's address, but the project already has an estimate.
+- **Cause:** The address is **no longer locked** by an existing estimate — you can change it without deleting the estimate first. A note under the **Address** field explains what the change does, based on the estimate's status.
+- **Resolution:** Edit the address and save. If the estimate is **In Progress**, it will use the new address — check its travel and tax before you send it. A **sent** or **sold** estimate keeps its price and the address shown on its proposal; to price a sent estimate for the new address, move it back to **In Progress**, and add a change order to reprice a sold one.
 
 ### D4. "Why can't I load project proposals / media?"
 - **Symptom:** Proposals or media fail to load with a permissions error.
