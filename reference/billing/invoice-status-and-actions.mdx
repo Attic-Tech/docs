@@ -158,6 +158,8 @@ An admin can open part of billing to the field by turning on **Field Staff Invoi
 
 They still **cannot void, delete, refund, or credit** — voiding and deleting invoices, refunding, and adding or editing credits stay with Admin. Those actions are hidden from their menus, and a deep link to one is refused the same way. Every other role (Ops Manager, Sales Admin, Client Coordinator, Crew Member) still has no access to billing.
 
+What each sees differs. A **Crew Leader** sees only the invoices for projects of the **clients they work on**: the Invoices page, its status tabs and summary totals, a project's transactions, and an invoice's detail and PDF all cover just those projects — an invoice for a client they aren't assigned to simply isn't found. A **Sales Member** sees every invoice in their branches, the same as an Admin. And because a Crew Leader doesn't see an estimate's retail prices, their **Create Invoice** flow leaves out **Import From Estimate** and always builds the invoice from scratch.
+
 <Card title="Actions are also limited to your branch" icon="building">
 Beyond the role check, every invoice action confirms that you have access to the branch the invoice belongs to. An Admin can only act on invoices in branches they belong to.
 </Card>
