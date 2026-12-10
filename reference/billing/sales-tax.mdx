@@ -77,7 +77,7 @@ An invoice created from an estimate uses the estimate's saved rate, and the tax 
 - **Per-line tax.** Each taxable line is taxed at the rate on its own amount after discounts, and non-taxable lines get no tax. A custom line that isn't linked to a price book item counts as taxable.
 - **Older estimates without a saved rate.** The estimate's stored tax amount is spread across the taxable lines in proportion to their amounts, and shown as a single "Tax" line. That way the invoice still matches the proposal the customer accepted.
 - **Billing part of the job.** When you customize the amount due, the tax is recalculated on the smaller amounts.
-- **Deposit invoices.** The invoice created automatically when a proposal is signed taxes the deposit amount at the estimate's saved rate. If the estimate has no saved rate, the deposit has no tax.
+- **Deposit invoices.** The invoice created automatically when a proposal is signed carries the same share of the estimate's tax as the deposit is of the signed total — a deposit that is 20% of the price carries 20% of the estimate's tax. If the estimate charges no tax — because none of its items are taxable, or it has no saved rate — the deposit has no tax, and the deposit invoice shows no rate.
 - **Invoices created from scratch** have their own tax selector, with the branch's default rate (or TaxJar) picked for you. While the invoice is a draft, you can switch to any rate, group, TaxJar, or **No Tax**. See [Create an invoice](/guides/billing/create-an-invoice).
 
 ## When an order has no tax
