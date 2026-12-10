@@ -32,7 +32,7 @@
           ]},
           { "group": "Jobs & Production", "pages": [
             "guides/jobs/overview",
-            { "group": "Jobs", "pages": ["guides/jobs/browse-pipeline", "guides/jobs/open-and-assign-crew-lead", "guides/jobs/profile-metrics-review", "guides/jobs/forms-and-checklists", "guides/jobs/reopen-or-cancel"] },
+            { "group": "Jobs", "pages": ["guides/jobs/browse-pipeline", "guides/jobs/quick-jobs", "guides/jobs/open-and-assign-crew-lead", "guides/jobs/profile-metrics-review", "guides/jobs/forms-and-checklists", "guides/jobs/reopen-or-cancel"] },
             { "group": "Job plans", "pages": ["guides/jobs/build-a-plan", "guides/jobs/add-crew-equipment-vehicles", "guides/jobs/submit-and-approve"] },
             { "group": "Inspections", "pages": ["guides/jobs/complete-inspection-report"] }
           ]},

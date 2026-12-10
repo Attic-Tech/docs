@@ -1,0 +1,127 @@
+---
+title: "Quick jobs"
+description: "Book a small job straight onto the schedule without an estimate or proposal first, then let the crew lead add what they did, price it, and finish the job, on the web or in the mobile app."
+icon: "bolt"
+keywords: ["quick job", "book quick job", "new quick job", "finish quick job", "same-day job", "service call", "price at the end", "job without estimate", "job without proposal", "crew prices the job", "create an invoice next", "crew marks the job done", "existing job or quick job"]
+---
+
+A **quick job** is for small work your crew prices on site, such as a service call or a same-day repair. You skip the estimate, proposal, and signature: you book the visit, the crew does the work, and the crew lead adds what they did, with prices, when they finish.
+
+Booking a quick job sets up everything a normal sold job has, in one step:
+
+- **A client**: one you pick, or a new one you add in the form.
+- **A project** for the visit, with an estimate the crew lead fills in at the end. The estimate doesn't count as a sale until the job is finished.
+- **A job** with its crew lead and crew, moved straight to your first work-underway status (**Pre-Production** by default). See [Job status lifecycle](/reference/jobs/job-status-lifecycle).
+- **One event on the schedule** for the visit, saved as a draft or published.
+
+When you book from a lead, the job goes on that lead. Otherwise, Menaia adds a lead for the client that's already marked done, so your lead source reports count the sale. It isn't treated as a new inquiry: no new-lead automations, assignments, or notifications.
+
+Quick jobs are available to every workspace. There's no setting to turn them on.
+
+## Book a quick job
+
+### Where to start
+
+| Where | Web | Mobile app |
+| --- | --- | --- |
+| **Jobs** | **+ Quick Job** at the top of the page | The **+** at the top of the **Jobs** screen (open it from the **Menu** tab) |
+| **Schedule** | **Create New** → **Job**, then the **Quick job** tab. Clicking an empty spot on the calendar and choosing **Job** works too. | **+** → **Job**, then the **Quick job** tab |
+| **A lead** | **Quick Job** at the top of the lead, next to **Schedule Lead Activity** | **Book quick job** on the lead |
+| **A project** | **Create New** → **New Quick Job** | **Book quick job** at the top of the project |
+| **A client** | **Create New** → **New Quick Job** on the client page | Not available |
+| **A conversation in Communications** | **More actions** (the three dots) → **Quick Job** | The conversation menu → **Quick Job** |
+
+Starting from a lead, project, client, or conversation fills in the client for you. From a conversation with a number no client matches yet, the form opens on **New client** with the name and phone number already filled in.
+
+### Fill in the form
+
+<Steps>
+  <Step title="Choose the client">
+    Search for the client under **Client**, or choose **New client** to add one. A new client needs a contact, an address, and a **Lead source**, then press **Add client**. On the web, pick the **Property address** for the visit, or **Add a new address**. In the mobile app, the client's address on file is used, and you're asked for one only if there isn't one.
+  </Step>
+  <Step title="Pick the estimate (when booking from a project)">
+    Booking from a project puts the job on that project. Under **Estimate**, pick one of the project's estimates made from scratch that isn't sold yet, or **Start empty** for a new one. Estimates built from your price book aren't listed.
+  </Step>
+  <Step title="Set the job type, day, and time">
+    **Job type** is optional. Set the **Job Date**, **Start Time**, and **End Time**. On the web, they start on today from 9:00 AM to 10:00 AM, or on the spot you clicked on the calendar.
+  </Step>
+  <Step title="Choose the crew">
+    Pick the **Crew lead**. Only people with the **Crew Leader** role are listed. Add the rest of the team under **Assign To** on the web (**Team** in the mobile app). If you clicked a crew leader's row on the calendar, they're already picked.
+  </Step>
+  <Step title="Add items you already know (optional)">
+    Under **Items (optional)**, press **Add item** for anything you know up front, such as a call-out fee. The crew lead adds and prices the rest when they finish. Add any **Shift Notes** for the crew (**Notes for the crew** in the mobile app).
+  </Step>
+  <Step title="Save a draft or publish">
+    Press **Save Draft** to keep it off your team's schedule for now, or **Publish** to put it on the calendar. On the web, **Publish** first lets you choose who gets an email about it: **Notify Assigned Team**, **Notify Sales Person**, and **Email Client**. You'll see **Quick job booked** (or **Quick job saved as a draft**). On the web, press **View job** in that message to open the project.
+  </Step>
+</Steps>
+
+<Note>
+The crew lead can only finish a quick job once its event is published. If you saved a draft, publish it before the visit.
+</Note>
+
+## Finish a quick job
+
+When the work is done, the crew lead adds what they did and finishes the job. That sets the price and counts the sale.
+
+<Steps>
+  <Step title="Open Finish quick job">
+    - **Web**: on the project page, or on the job's event on the **Schedule**, the **Quick job** banner reads "When the work is done, add what you did and finish the job." Press **Finish quick job**.
+    - **Mobile app**: press **Finish quick job** on the job's card in the **Today** section of Home, on the event, or on the booked job.
+  </Step>
+  <Step title="Add what you did">
+    Under **What you did**, the items added at booking are already listed. Press **Add item** to add the rest, each with the price you charge.
+  </Step>
+  <Step title="Add a discount and tax">
+    Choose how to enter a discount (**Percent off**, **Amount off**, **Final price before tax**, or **Final price after tax**) and add any tax. The totals update as you go. A discount can't go over the most your role is allowed to give.
+  </Step>
+  <Step title="Finish the job">
+    Leave **Create an invoice next** on to go straight to **Create Invoice** with these items filled in. It's on by default on the web and off by default in the mobile app, and only people who can create invoices see it. Press **Finish job**. It stays grayed out until there's at least one item.
+  </Step>
+</Steps>
+
+You'll see **Job finished**. On the web, the banner then shows the day it was finished and the total. In the mobile app, the job's **Quick job** badge turns into **Finished**.
+
+Finishing a quick job doesn't take payment or create an invoice on its own. Send the invoice as usual: see [Create an invoice](/guides/billing/create-an-invoice).
+
+### Move the job on when the crew finishes
+
+By default, finishing doesn't change the job's status. To move it on automatically, an Admin can set **Move to the next status when** to **Crew marks the job done** on the work-underway status your quick jobs sit in (for example **Pre-Production**), under **Settings → Jobs**. The job then moves to the next status that's on. It never closes on its own. See [Status config vs usage](/reference/config/status-config-vs-usage#configuring-job-statuses).
+
+## Open a quick job
+
+- **Schedule**: a quick job's card shows a **Quick job** badge. On the web, clicking it opens **Quick job for** the client's name. You can change the day, time, crew, and job type until it's finished. The client and the booked items can't be changed there. Once the job is finished, the event is read-only.
+- **Jobs**: quick jobs are listed with your other jobs. Click the row to open the project page, where the **Quick job** banner shows.
+- **Leads, projects, and the client page**: a quick job's project opens like any other. On the web, the project page shows the **Quick job** banner with **Finish quick job**, or the day it was finished and the total.
+
+## When you can't book or finish a quick job
+
+| What you see | Why |
+| --- | --- |
+| No **Quick Job** button or **New Quick Job** item | Your role can't book quick jobs. Admin, Ops Manager, Sales Admin, Sales Member, and Client Coordinator can. Crew Leader and Crew Member can't. In the mobile app and in Communications on the web, you also need access to the **Schedule**. |
+| No **Quick job** tab on the Schedule's **Schedule New Job** form | Same reason: the form opens as the plain job form. |
+| "This project already has a sold estimate" | The project already has a sold job. Book the quick job from the client instead, so it gets its own project. |
+| "This project already has an active job" | The project already has a job underway. Book from the client instead. |
+| "Pick a branch in the sidebar to create." | You're viewing all branches. Pick one branch first. |
+| No **Finish quick job** button | On the web, only the job's crew lead and people who can edit estimates can finish it. In the mobile app, only the job's crew lead sees the button. |
+| "Publish the job event before finishing the job." | The quick job is still a draft. Publish its event first. |
+| "This quick job is already finished." | Someone already finished it. |
+
+The same "already has" check applies to a lead's button when the lead's project already has a sold estimate or an active job.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Schedule a job" icon="calendar-plus" href="/guides/schedule/schedule-a-job">
+    Schedule a job that came from a sold estimate.
+  </Card>
+  <Card title="Create an invoice" icon="file-invoice-dollar" href="/guides/billing/create-an-invoice">
+    Bill the client for the finished quick job.
+  </Card>
+  <Card title="Job status lifecycle" icon="arrows-spin" href="/reference/jobs/job-status-lifecycle">
+    See how jobs move between statuses.
+  </Card>
+  <Card title="Browse the jobs pipeline" icon="list-checks" href="/guides/jobs/browse-pipeline">
+    Find and filter every job at your branch.
+  </Card>
+</CardGroup>
