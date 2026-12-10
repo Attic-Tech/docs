@@ -1,59 +1,98 @@
 ---
 title: "Bonus report"
-description: "Generate a downloadable monthly bonus report for your branch — pick a date range and export every team member's total bonus to a spreadsheet."
+description: "Review every team member's performance bonus one month at a time, across all your branches — see what was earned, what was taken off, and what's left to pay, then mark people as paid and track it over time."
 icon: "award"
 ---
 
-The **Bonus Report** is a quick way for managers to pull a branch-wide summary of bonuses earned. You choose a start and end month, generate the report, and it downloads as a spreadsheet listing each team member and their total bonus for that period. It's built for payroll prep, month-end reviews, and any time you need the numbers in one place.
+The **Bonus Report** is where managers review performance bonuses, pay them, and keep a record of what's been paid. It shows the bonus each crew member earned on the jobs that **closed in a given month**, what was taken off, and what's left to pay — one month at a time, across every branch of your company. From here you can open any person's month job by job, export the figures, and mark people as paid.
 
 <Note>
-The Bonus Report lives under the **Admin** section of the main navigation and is available to managers. If you don't see it, your role doesn't have access — that's expected for most team members. Individuals can always see their own bonuses on their **Wallet**.
+The Bonus Report lives under **Bonus Report** in the **Admin** section of the main navigation, and is available to managers and admins. If you don't see it, your role doesn't have access — that's expected for most team members. Individuals can always see their own bonuses on their **Wallet**. Opening Bonus Report takes you to the **Performance bonus** tab of **Reports**.
 </Note>
 
-The report always covers the branch you're currently working in, and the file is named with your branch and date range so it's easy to find later.
+Unlike your **Wallet**, which is personal, the Bonus Report covers **everyone**, in **every branch** — use the branch filter to narrow it to one location.
 
-## Generate a report
+## Find your way around
+
+When the report opens you're looking at the current month. At the top is a row of controls:
+
+- **Month** — the month you're viewing, with arrows on either side to step to the previous or next month.
+- **Branch** — defaults to **All branches**. Pick one or more branches to narrow the report.
+- **Crew member** — defaults to **Everyone**. Pick one or more people to focus on.
+- **Status** — filter to a single state: **Open**, **Paid**, **Changed after it was paid**, or **Carries to next month**.
+- **Only people with a reduction** — a switch that hides anyone whose bonus had nothing taken off.
+- **Export** and **Mark … as paid** — on the right (see below).
+
+The month and all your filters are kept in the page address, so a reload — or a link you share with a colleague — opens on exactly the same view.
+
+## Read the month
+
+Each row is one crew member in one branch (someone who earned a bonus in two branches shows up once per branch). The three tiles at the top summarize the month, and the columns show, for a month that isn't fully paid yet:
+
+- **Crew member** and **Branch** — who, and where.
+- **Jobs** — how many jobs with a bonus closed for them that month.
+- **Bonus** — what they earned on those jobs, before anything was taken off.
+- **Reductions** — what was taken off. A job whose split into bonus and reductions was never recorded shows *reductions not recorded* instead of a figure.
+- **Earlier months** — a job from a month you already paid that changed afterwards, shown as a single `+` or `-` adjustment.
+- **To pay** — what's left to pay them for the month.
+- **Status** — where the month stands (see [Statuses](#statuses)).
+
+A short note above the table tells you whether the month is **final** yet — once every job in it is past its branch's change cutoff, nothing in it can change. Until then, a job that changes after you've paid turns up as one line on the next month you haven't paid.
+
+<Tip>
+Click any row to open that person's month on its own page — the jobs that made up the bonus, anything that changed since a paid month, and what it all comes to. You can also narrow the **Crew member** filter to a single person to see that same breakdown in place.
+</Tip>
+
+## Open one person's month
+
+A person's page lists every job that closed in the month, with the bonus and reductions on each, plus a summary of what it comes to and any changes carried in from months already paid. Click a job to see how its bonus was worked out. From here you can **Export** just this person's month, **Mark as paid**, or **Undo payment** when their latest payment can still be undone.
+
+## Export
+
+Press **Export** to download the figures on screen as a spreadsheet, for the month and filters you've set. On a single person's page, **Export** covers just that person's month. The file always matches what's on screen, including any payment you've just recorded.
+
+## Mark people as paid
+
+When you've paid out a month, record it so the report keeps your history straight.
 
 <Steps>
-  <Step title="Open the Bonus Report page">
-    Go to **Bonus Report** under **Admin** in the main navigation. You'll land on the **Generate Monthly Bonus Report** card.
+  <Step title="Press Mark … as paid">
+    The button reads **Mark *n* as paid**, where *n* is how many people still have something to pay. It settles everyone the table currently shows who can be paid. On a single person's page, use **Mark as paid** for just them.
   </Step>
-  <Step title="Set the Start Month">
-    Under **Start Month**, pick the month and year your report should begin. This is the first month included in the totals.
+  <Step title="Fill in the payment">
+    Choose the **day it was paid** and a **method** — **Payroll**, **Check**, **Transfer**, **Cash**, or **Other**. You can add a **reference** (a payroll run, check number, or transfer ID — it shows on the report) and a private **note**.
   </Step>
-  <Step title="Set the End Month">
-    Under **End Month**, pick the month and year your report should end. To report on a single month, set the start and end to the same month and year.
+  <Step title="Review who's included">
+    Anyone whose month comes to zero or less is left out and noted — there's nothing to pay, and a negative balance carries to the next month. If someone has an earlier open month, that one is settled first.
   </Step>
-  <Step title="Click Generate Report">
-    Press **Generate Report**. The button shows **Generating...** while it works, then your spreadsheet downloads automatically.
+  <Step title="Confirm">
+    Press **Mark as paid**. Each person's payment is recorded for that month, and the report updates.
   </Step>
 </Steps>
 
-<Tip>
-The downloaded file is named after your branch and the date range — for example, a report for January through March downloads with those months in the filename — so you can save several reports without overwriting each other.
-</Tip>
+Once every row shown is paid, the month switches to a paid view with **Paid** (what you paid), **Worth now** (what the same jobs come to today), and **Difference** (any change since you paid) columns.
 
-## What's in the report
+### Undo a payment
 
-The spreadsheet has one row per team member, sorted by name, with three columns:
+A payment that's a person's most recent can be undone. On the table, click **Undo** next to their status; on their own page, use **Undo payment**. Undoing removes the record so you can mark it again.
 
-- **User ID** — the team member's unique identifier.
-- **User Name** — the team member's name.
-- **Total Bonus** — their combined bonus across every month in the range you selected.
+## Statuses
 
-Open it in any spreadsheet program to sort, filter, or hand it off for payroll.
+Each person's month carries a status badge:
+
+- **Open** — earned, not yet paid.
+- **Paid** — recorded as paid, with the date it was paid.
+- **Changed after it was paid** — a job changed since the month was paid; the difference settles on a later month.
+- **Carries to next month** — the month came to zero or less, so the balance carries forward.
+- **Paid outside Menaia** — a month from before Menaia started tracking bonuses here. These are shown for reference only; they were paid outside the app.
 
 ## Tips and troubleshooting
 
-<Tip>
-The **Start Month** must be the same as or earlier than the **End Month**. If it isn't, you'll see a reminder that the start date must come before or match the end date, and the **Generate Report** button stays disabled until you fix it.
-</Tip>
-
 <Note>
-If there's no bonus activity for the months you picked, the report lets you know that no data was found for that period instead of downloading an empty file. Try widening the date range or confirming you're in the right branch.
+If no job with a bonus closed in the month for the branches and people you've picked, the report says there are no bonuses for that month instead of showing an empty table. Try stepping to another month, widening the branch filter, or clearing your filters.
 </Note>
 
-The totals here reflect the same bonus figures your team sees on their own **Wallet**. If a team member's number looks off, their Wallet breaks the bonus down job by job, which is the best place to investigate a single person's earnings.
+The figures here reflect the same bonuses your team sees on their own **Wallet**. If a single person's number looks off, open their month from the report — or point them to their Wallet, which breaks the bonus down job by job.
 
 ## What's next
 
