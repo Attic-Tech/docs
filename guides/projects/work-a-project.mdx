@@ -73,19 +73,31 @@ If a client doesn't have the project you need yet, you can create one directly f
 A project created this way has no lead, so it won't count toward your closing ratio. To include it, create a lead and log a lead activity first.
 </Note>
 
+To book small work your crew prices on site without an estimate first, choose **New Quick Job** from the same **Create New** menu on a client or a project (**Book quick job** on a project in the mobile app). See [Quick jobs](/guides/jobs/quick-jobs).
+
 If you don't see **New Project**, your role can't create projects — see **Who can do what** below.
+
+In the mobile app, open the client's projects list and tap **New project** (also on the empty list when the client has none). The form asks for the same project name, property address, and primary contact, and the project is created in the branch the list was showing.
 
 ## Find your way around
 
-A project is organized into tabs along the top. You'll always see **Overview**, and the rest appear depending on what your branch has turned on and what's happened on the project so far.
+A project's sections sit in a menu down the left side of the page, with **Overview** at the top and the rest grouped by what they're about — **Sales**, **Operations**, **Files**, **Financial**, and **Client**. A group only shows when you can see at least one section inside it. On a narrow screen the menu tucks away: a button at the top of the page, showing the section you're on, opens the same list in a **Sections** panel.
 
-| Tab | What's there |
+Above the menu sit the client's name (with a **Member** badge when they're on a service plan), the project's name, and the project's **job status**. If you can edit the project you'll see a pencil to rename it in place, and when the client has more than one project a chevron lets you switch to another of their projects without leaving the page.
+
+In the mobile app, the project screen's **Details** section offers the same rename (if you can edit projects) and switch to another of the client's projects, each shown with its job status.
+
+You'll always see **Overview**, and the other sections appear depending on what your branch has turned on and what's happened on the project so far.
+
+| Section | What's there |
 | --- | --- |
 | **Overview** | The summary screen — contact details, property details, lead information, assignment, and shortcuts. |
 | **Estimates** | The estimate(s) and proposal(s) for this job. See [The Estimates tab](#the-estimates-tab). |
 | **Schedule** | Visits and appointments booked for this work. See [The Schedule tab](#the-schedule-tab). |
+| **Shifts** | The crew's shifts on this project, grouped by day, with a **Labor hours** summary against the estimate for managers. See [The Shifts tab](#the-shifts-tab). |
 | **Job Plan** | The plan the crew works from. |
 | **Media** | Photos, videos, and documents for the project. See [Add & manage project media](/guides/projects/media). |
+| **Contracts** | The project's signable contracts and their change orders — create, download, and void them. Appears when contracts are turned on for your workspace and your company has a contract template. See [The Contracts tab](#the-contracts-tab). |
 | **Comments** | The running conversation about this project, with mentions, attachments, and threaded replies. See [Project comments](/guides/projects/comments). |
 | **Forms** | Forms filled out for the job. |
 | **Invoices** | The invoices for the work. |
@@ -94,8 +106,12 @@ A project is organized into tabs along the top. You'll always see **Overview**, 
 | **Client Portal** | Activate a secure portal for the customer, send them an invite by email or text, and preview what they'll see: job status, their team, and shared media, plus proposals, invoices, and a calendar if your workspace turns those on. See [Share the Client Portal](/guides/projects/client-portal). |
 
 <Note>
-If you don't see a tab, it isn't part of your branch's setup or there's nothing for it yet — for example, **Estimates** and the billing tabs only appear once those features are enabled for you.
+If you don't see a section, it isn't part of your branch's setup or there's nothing for it yet — for example, **Estimates** and the billing sections only appear once those features are enabled for you.
 </Note>
+
+## The job's status
+
+Under the project name, a pill shows the status of the project's **job** — the one created when its estimate is sold. Before an estimate is sold it reads **No job yet**. If your role can change a job's status, the pill is a dropdown: pick a new status right here and it saves, with the same choices, confirmations, and rules as on the Jobs list — including the warnings when you move a job back a step, cancel it, or close it without a paid invoice. Otherwise the status is read-only. See [Job status lifecycle](/reference/jobs/job-status-lifecycle).
 
 ## What you see on the Overview
 
@@ -103,6 +119,7 @@ The Overview is split into a main column and a sidebar.
 
 **In the main column:**
 
+- **Client** — the customer this project is for: their name, when they became a client, and their contact details, with a **Member** badge when they're on a service plan. If you can edit client details, an edit button opens the client's details.
 - **Contact Details** — the primary contact and any secondary contacts for the work. See [Edit project details & contacts](/guides/projects/edit-details).
 - **Property Details** — the address, property type, and parking. The address links out to maps, and shows the driving distance from your branch when it can be worked out.
 - **Lead Information** — where the project came from, shown when the project started from a lead.
@@ -179,6 +196,40 @@ The **Events** view lists the calendar events tied to this project: lead activit
 | **Actions** | **See Calendar Event** opens that event on the Schedule. |
 
 If nothing has been booked yet, you see **No events have been scheduled.** with a **Schedule Event** button that takes you to the Schedule to book something. See [View the schedule](/guides/schedule/view-the-schedule).
+
+## The Shifts tab
+
+The **Shifts** tab brings together every shift worked on this project in one place. It shows for anyone who can open the Shifts page. Managers who see everyone's shifts see the whole project's; everyone else sees their own shifts on the project.
+
+Shifts are grouped — by **Day** to start, and you can switch **Group by** to **Week** or **Crew member**, then **Collapse all** or **Expand all** to fold the groups. The tabs across the top narrow the list to **All**, **Pending approval**, or **Approved**, and the **Filters** button filters by **Source** (**Schedule** or **Tasks**) and status. Each row shows the shift's name, its source, who it's assigned to, the scheduled time, its status, and the job time and break worked; open a row to see the shift's detail.
+
+<Note>
+When the project has a job, clock-ins on its tasks count as job shifts too — the **Tasks** source tells them apart from scheduled job shifts.
+</Note>
+
+Managers who approve shifts get an **Approve** action on each pending shift and on a whole group at once. See [Approve shifts](/guides/schedule/approve-shifts).
+
+### Labor hours
+
+Managers who can also see the estimate get a **Labor hours** card at the top of the tab that weighs the project's hours against what was estimated:
+
+- **Estimated hours** — the labor hours on the estimate.
+- **Planned hours** — the hours the job plan's days add up to.
+- **Worked so far** — the job and task hours clocked.
+- **Projected at finish** — the hours worked plus the plan's remaining days.
+
+A bar and a pill show whether the project is **under**, **on**, or **over** the estimate, and the card also shows the proposal total and the hours left on the estimate. When the estimate has no labor hours, there's nothing to compare against.
+
+## The Contracts tab
+
+The **Contracts** tab holds the project's signable documents — contracts and their change orders. It appears when contracts are turned on for your workspace, your company has at least one contract template enabled, and your role can view contracts (every role except Crew Member).
+
+Each contract is a card, newest first, showing its name, its status (**Draft**, **Sent**, **Signed**, or **Voided**), and where it is with the customer. The tabs across the top filter by status. From a card you can:
+
+- **Continue editing** a draft, or **View** a sent or signed contract.
+- **New contract** — pick a template to start one.
+- **Add change order** — on a signed contract, when your company's change-order template is on. Change orders show nested under the contract they belong to, with their amounts.
+- From the card's **⋮** menu: **Download PDF**, **Export audit trail**, **Void** (a sent or signed contract), or **Delete** (a draft).
 
 ## Let the customer know you're on the way
 

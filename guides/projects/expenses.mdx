@@ -37,6 +37,8 @@ Every role except **Crew Member** can view, add, edit, and delete project expens
 
 ## Add an expense
 
+On the web, use the steps below. In the mobile app, tap **+** on the project's **Expenses** screen: it asks what the expense is for (the project or a subcontractor, and whether it's charged to a signed bid), then shows the same form, attachments included.
+
 <Steps>
   <Step title="Start a new expense">
     Click **+ Add Expense**. Menaia first asks **What is this expense for?** and offers three cards:
@@ -60,7 +62,7 @@ Every role except **Crew Member** can view, add, edit, and delete project expens
     Use **Note** for any detail worth keeping, and drop receipts or documents into **Attachments**.
   </Step>
   <Step title="Decide whether it affects bonuses">
-    Check **Affect Bonuses** only if this cost should come out of the crew's bonus for the job. See [How expenses affect crew bonuses](#how-expenses-affect-crew-bonuses) before you turn this on. This option isn't shown when you're charging the receipt to a bid — a bid expense settles a commitment that already exists, so it never feeds the bonus deduction.
+    Check **Affect Bonuses** only if this cost should come out of the crew's bonus for the job. See [How expenses affect crew bonuses](#how-expenses-affect-crew-bonuses) before you turn this on. The option only appears once the project has a job — without one there's no bonus pool to reduce, so it's left off the form. It also isn't shown when you're charging the receipt to a bid — a bid expense settles a commitment that already exists, so it never feeds the bonus deduction.
   </Step>
   <Step title="Choose the account it was paid from (QuickBooks only)">
     If your workspace syncs expenses to QuickBooks, a **Paid from** picker appears. Leave it on **Default account** to use the account set in your QuickBooks sync settings, or pick the specific bank or credit card account this expense was paid from. On a new expense it starts on the account you last used. See [Expenses and QuickBooks](#expenses-and-quickbooks).
@@ -211,6 +213,8 @@ The footer sums the signed bids only: **Committed (signed only)** and **Remainin
   </Step>
 </Steps>
 
+In the mobile app, the project's **Bids** screen has a **+** button for anyone who can manage bids. It opens the same form, and signing a bid over another signed bid for the same scope asks you first, as on the web.
+
 <Tip>
 Pick an existing **Scope** from the list rather than retyping it. Scope groups the competing bids together, so "Deck framing" typed two slightly different ways would split one job into two.
 </Tip>
@@ -277,13 +281,13 @@ When you check **Affect Bonuses**, the expense comes out of that pool before it'
 - **The amount taken out** is the expense amount times the portion you chose. A $400 expense at **50%** takes $200 out of the pool.
 - **Everyone shares the cost** in proportion to their hours, just as they share the bonus.
 - **Budgeted, Confirmed, and Paid all count.** A bonus-affecting expense reduces the pool in any of those statuses. Only **Cancelled** takes it back out, since a cancelled cost is money that never left.
-- **It applies to the project's most recently closed job.** If the project has several jobs, only the latest closed one is affected.
+- **It applies to the project's most recently closed job.** If the project has several jobs, only the latest closed one is affected. If no job has closed yet, the cost waits and comes out of the bonus pool when the project's first job closes.
 - **A pool can go below zero.** If expenses are larger than the bonus the crew earned, their payout for the job becomes a deduction.
 
 The bonus is recalculated whenever a bonus-affecting expense is added, deleted, cancelled or un-cancelled, or has its amount or portion changed — and when you turn **Affect Bonuses** on or off. Crew members see the change in their **Wallet**.
 
 <Warning>
-You can only turn on **Affect Bonuses** once the project has a closed job with its crew's hours recorded. Otherwise the expense won't save, and you'll see "Unable to save expense. No job exists to affect bonus payouts." or "Unable to save expense. Missing the information needed to apply a bonus impact." Leave the box unchecked for now and edit the expense once the job has closed.
+**Affect Bonuses** is offered as soon as the project has a **job** — it doesn't have to be closed yet. If no job on the project has closed, the expense still saves with the box checked, and the cost comes out of the crew's bonus the moment a job closes. On a project with **no job at all**, the option isn't shown, since there's no pool to reduce — the only way to still see "Unable to save expense. No job exists to affect bonus payouts." is on an expense that was already marked before its job went away. And if the project's closed job is missing what a bonus needs — its crew's hours, its labor hours, or its rate — the expense won't save and you'll see "Unable to save expense. Missing the information needed to apply a bonus impact."; record the crew's hours, then save again.
 </Warning>
 
 <Note>

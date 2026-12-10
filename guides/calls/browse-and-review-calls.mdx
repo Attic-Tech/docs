@@ -2,7 +2,7 @@
 title: "Review calls and voicemails"
 description: "Find past calls in the Communications inbox, call back missed callers, listen to voicemails, and link calls to the right lead, client, or project."
 icon: "list"
-keywords: ["call history", "past calls", "missed calls", "call back", "voicemail", "voicemail transcript", "link a call to a lead", "link call to project", "recent calls", "who called", "blocked call", "transferred call", "call recording", "listen to a call", "play a recording", "ai receptionist", "missed call notification"]
+keywords: ["call history", "past calls", "missed calls", "call back", "voicemail", "voicemail transcript", "link a call to a lead", "link call to project", "recent calls", "who called", "blocked call", "transferred call", "call recording", "listen to a call", "play a recording", "call summary", "ai call summary", "next steps", "call transcript", "view transcript", "ai receptionist", "missed call notification"]
 ---
 
 Every call to or from your business numbers is kept in Menaia, in the conversation with the person you talked to. This guide shows you how to find past calls, follow up on missed ones, and connect calls to the lead, client, or project they're about.
@@ -35,6 +35,21 @@ Each call shows as an entry in the conversation:
 | **AI receptionist answered** | The [AI receptionist](/guides/settings/communications#ai-receptionist) took the call. The entry shows a tag for what it did (**Message taken**, **Lead captured**, **Transferred**, **Booked**, or **No action**), a short summary, and **View transcript**, which opens the full back-and-forth between the caller and the receptionist. |
 
 If your workspace records calls and you have access to a line's recordings, a completed call shows a player so you can listen to the recording right in the conversation. See [who can hear recordings](/guides/settings/communications#people).
+
+### Read a call's AI summary
+
+When a line transcribes and summarizes its recorded calls, each recorded call in the conversation gets a **Call summary** box: a short summary of what was said and, when there are any, a list of **Next steps**. Below it, **View transcript** opens the full transcript, and **Hide transcript** closes it again. When the call's two sides were recorded separately, each part of the transcript is labeled with who said it: the customer, your teammate, or the AI receptionist.
+
+You'll see the summary on the web and in the Menaia mobile app, in the same place in the conversation. In the mobile app there's no player for the recording, so to listen to a call, open the conversation on the web.
+
+- **What gets a summary**: incoming and outgoing calls recorded on a line where an Admin turned on **Transcribe recorded calls** and **AI call summary** (see [Communications settings](/guides/settings/communications#general)). A call recorded before those were on doesn't get one. Voicemails get a transcript but no summary.
+- **While it's being prepared**, the call shows "Transcribing…". The transcript and the summary show up together, without reloading the page.
+- **No summary appears** when the recording has no speech in it, or when your workspace is out of Meni tokens. If only the summary couldn't be made, you still get the transcript.
+- **Who sees it**: anyone who can see the call in the conversation. Listening to the recording on the web still needs access to the line's recordings.
+
+On a call the AI receptionist answered, the receptionist's own summary and transcript show at the top, and the **Call summary** box is added below them when the call was also recorded.
+
+The summaries also help when you start a lead from the conversation: **Create New Lead** reads the call transcripts and summaries, along with the texts and voicemails, to fill in the lead. See [Create a lead from a conversation](/guides/calls/inbox#create-a-lead-from-a-conversation).
 
 ## Follow up on missed calls
 

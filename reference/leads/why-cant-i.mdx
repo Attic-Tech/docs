@@ -104,8 +104,8 @@ Roles referenced below: **Admin, Ops Manager, Sales Admin, Sales Member, Client 
 
 ### C0. "Why don't I see all of my organization's clients?"
 - **Symptom:** You can open the Clients page, but a client you expect is missing from the list and from search — or opening it shows "No access - contact an administrator or manager to be assigned to this project." — even though you're in the right organization and branch.
-- **Cause:** **Sales Member and Crew Leader** see only the clients they **work on**, not every client in the branch — and the same limit applies to that client's properties, projects, and the records on them. You work on a client when you're connected to one of its projects: on the crew of one of its jobs, assigned to the project, the assignee of a lead activity on its lead, the owner of an estimate on it, working a published shift on one of its jobs, assigned a published task on it, or the salesperson on its proposal. **Admin, Ops Manager, Sales Admin, and Client Coordinator** see every client.
-- **Resolution:** If you need to work a client you're not yet connected to, ask a Branch Management role to assign you to the project, add you to a job's crew, or assign you a lead activity on the lead — or ask one of those roles to handle it. There's nothing to fix if the client simply isn't one of yours.
+- **Cause:** **Sales Member and Crew Leader** see only the clients they **work on**, not every client in the branch — and the same limit applies to that client's properties, projects, and the records on them. You work on a client when you're connected to one of its projects: on the crew of one of its jobs, assigned to the project, the assignee of a lead activity on its lead — or one of the people going on one — the owner of an estimate on it, working a published shift on one of its jobs, assigned a published task on it, or the salesperson on its proposal. **Admin, Ops Manager, Sales Admin, and Client Coordinator** see every client.
+- **Resolution:** If you need to work a client you're not yet connected to, ask a Branch Management role to assign you to the project, add you to a job's crew, or assign you (or add you to) a lead activity on the lead — or ask one of those roles to handle it. There's nothing to fix if the client simply isn't one of yours.
 
 ### C1. "Why can't I edit a client? (no pencil/edit button)"
 - **Symptom:** The edit (pencil) button is missing on the client header, or the Edit Client form fails to save.
@@ -152,10 +152,10 @@ Roles referenced below: **Admin, Ops Manager, Sales Admin, Sales Member, Client 
 - **Who can (by role):** **Admin, Ops Manager, Sales Admin, Sales Member, Client Coordinator** can update projects. **Crew Leader cannot.**
 - **Resolution:** Use a role that can update projects, and be a member of the project's branch.
 
-### D3. "Why can't I edit the property address on a project?"
-- **Symptom:** The address field is disabled with the tooltip: *"This address is locked due to an existing estimate. Delete the associated estimate(s) to edit it."*
-- **Cause:** When the project has an estimate, the address is locked.
-- **Resolution:** Delete the associated estimate(s) to unlock the address.
+### D3. "Can I change the property address after an estimate exists?"
+- **Symptom:** You want to correct or change a project's address, but the project already has an estimate.
+- **Cause:** The address is **no longer locked** by an existing estimate — you can change it without deleting the estimate first. A note under the **Address** field explains what the change does, based on the estimate's status.
+- **Resolution:** Edit the address and save. If the estimate is **In Progress**, it will use the new address — check its travel and tax before you send it. A **sent** or **sold** estimate keeps its price and the address shown on its proposal; to price a sent estimate for the new address, move it back to **In Progress**, and add a change order to reprice a sold one.
 
 ### D4. "Why can't I load project proposals / media?"
 - **Symptom:** Proposals or media fail to load with a permissions error.

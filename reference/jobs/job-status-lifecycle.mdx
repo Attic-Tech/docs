@@ -1,6 +1,6 @@
 ---
 title: "Job status lifecycle"
-description: "The ten job statuses, how a job moves between them automatically and manually, and who can change a job's status."
+description: "The default job statuses and the status types that drive behavior, how a job moves between them automatically and manually, and who can change a job's status."
 keywords: ["what are the job statuses", "how does a job move from one status to the next", "who can change a job's status", "what happens when I close a job", "what happens when I cancel a job", "why is the job status a read-only badge", "can I move a job to any status"]
 icon: "arrows-spin"
 ---
@@ -11,35 +11,43 @@ The user-facing roles referenced below are: **Admin**, **Ops Manager**, **Sales 
 
 ## What a job is
 
-A job is the unit of operational work created when an estimate is sold. Every job carries exactly one status from a fixed list of ten values. A job moves between statuses two ways:
+A job is the unit of operational work created when an estimate is sold. Every job carries exactly one status. A workspace starts with ten default statuses and can rename, recolor, reorder, add, and turn off statuses under **Settings → Jobs** (the **Job statuses** page), so the exact names and the set of statuses differ by company (see [Status config vs usage](/reference/config/status-config-vs-usage#configuring-job-statuses)). Each status keeps a fixed **type** — Crew lead, Planning, Plan review, Scheduling, Active, Closed, or Cancelled — and it's the type, not the name, that drives every rule on this page. A job moves between statuses two ways:
 
 - **Automatically**, in response to upstream events (a crew lead being assigned, a plan being approved, a schedule being published, an estimate being lost, and so on).
 - **Manually**, when a user changes the status from the Jobs list.
 
-## The ten job statuses
+A [quick job](/guides/jobs/quick-jobs) skips the planning steps: it starts at the first status of the **Active** type that's on (**Pre-Production** by default).
 
-| Status | Meaning |
-|---|---|
-| **Requires Crew Lead** | The job exists but has no crew lead assigned yet. This is the starting status of every newly created job. |
-| **Plans In Progress** | A crew lead is assigned and the job plan is being built. |
-| **Pending Review** | The job plan is complete and waiting to be reviewed and approved. |
-| **Requires Scheduling** | The plan is approved; the job now needs shifts scheduled on the calendar. |
-| **Pre-Production** | Shifts have been published; the job has a scheduled date and is ready to run. |
-| **In Production** | Work is underway on site. |
-| **Production Complete** | Field work is finished. |
-| **Pending Payment** | Work is done and the job is awaiting payment. |
-| **Closed Job** | The job is finished and closed. |
-| **Cancelled** | The job was cancelled. |
+## The default job statuses
+
+Every workspace ships with these ten statuses. The table shows each one's name and its **type** — the kind of step that drives its behavior. The rules throughout this page follow the type, so a status you rename, or a new status you add of the same type, behaves exactly like the default below.
+
+| Default status | Type | Meaning |
+|---|---|---|
+| **Requires Crew Lead** | Crew lead | The job exists but has no crew lead assigned yet. This is the starting status of every newly created job, when the Crew lead type is on. |
+| **Plans In Progress** | Planning | A crew lead is assigned and the job plan is being built. |
+| **Pending Review** | Plan review | The job plan is complete and waiting to be reviewed and approved. |
+| **Requires Scheduling** | Scheduling | The plan is approved; the job now needs shifts scheduled on the calendar. |
+| **Pre-Production** | Active | Shifts have been published; the job has a scheduled date and is ready to run. |
+| **In Production** | Active | Work is underway on site. |
+| **Production Complete** | Active | Field work is finished. |
+| **Pending Payment** | Active | Work is done and the job is awaiting payment. |
+| **Closed Job** | Closed | The job is finished and closed. |
+| **Cancelled** | Cancelled | The job was cancelled. |
+
+New workspaces start in a "simple" setup, with the Crew lead, Planning, Plan review, and Scheduling statuses turned **off** so a sold job goes straight to work. An admin can turn them on, or add more statuses of any type except Closed and Cancelled, under **Settings → Jobs** (the **Job statuses** page).
 
 ### Closed and Cancelled jobs can't be scheduled
 
-A job that is **Closed Job** or **Cancelled** is treated as a terminal state for scheduling: you cannot schedule new work against it. The other eight statuses can still be scheduled.
+A job whose status is of the **Closed** or **Cancelled** type is treated as a terminal state for scheduling: you cannot schedule new work against it. Statuses of every other type can still be scheduled. This rule keys off the type, so renaming the Closed or Cancelled status — or adding a status of another type — doesn't change which jobs are blocked.
 
 ## How a job moves between statuses
 
+The transitions below describe how the **types** move a job on, using the default status names. If you've renamed a status, read it as its type. An automatic move lands on the first status of the target type that's turned **on**; if every status of a type is off, jobs skip that type and continue to the next on status. So a workspace that has turned off, say, the Plan review type simply never parks a job there.
+
 ### A job starts at Requires Crew Lead when an estimate is sold
 
-When an estimate is marked **Sold** and no job yet exists for it, the system creates the job at **Requires Crew Lead**.
+When an estimate is marked **Sold** and no job yet exists for it, the system creates the job at **Requires Crew Lead**. If the Crew lead type is turned off, the sold job skips it — it goes to the first status that's on and has no crew lead until someone picks one.
 
 ### Assigning a crew lead advances to Plans In Progress
 
@@ -95,7 +103,7 @@ If a previously sold estimate is sold again and a job already exists, the job is
 
 ### There is no forced transition order
 
-A user who is allowed to change a job's status can move it to **any** of the ten statuses from **any** current status. The forward path described above is the *intended* flow, not an enforced state machine. Changing to the same status the job already has does nothing.
+A user who is allowed to change a job's status can move it to **any** of the company's job statuses that are on, from **any** current status. The forward path described above is the *intended* flow, not an enforced state machine. Changing to the same status the job already has does nothing.
 
 The side effects described above (the destructive reset on **Requires Crew Lead**, the close/reopen handling, the cancel cascade) still run on the relevant transitions regardless of the order you move through statuses.
 

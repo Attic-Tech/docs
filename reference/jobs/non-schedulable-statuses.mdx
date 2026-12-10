@@ -12,31 +12,31 @@ keywords:
 
 This reference explains which job statuses can be scheduled, which two cannot, and why the blocked jobs simply don't appear in the **Schedule a Job** picker.
 
-## The two non-schedulable statuses
+## The two non-schedulable status types
 
-A job can be scheduled — meaning it shows up in the **Schedule a Job** picker — in **every** status **except** these two:
+A job can be scheduled — meaning it shows up in the **Schedule a Job** picker — in **every** status **except** those of two types:
 
-| Status | Schedulable? |
+| Status type | Schedulable? |
 | --- | --- |
-| **Closed Job** | No — blocked |
+| **Closed** (default name: Closed Job) | No — blocked |
 | **Cancelled** | No — blocked |
 
-Every other job status is schedulable.
+A job of any other type is schedulable. The rule keys off the status **type**, not its name, so this holds even after a company renames these statuses. Every workspace has exactly one Closed and one Cancelled status.
 
-### The full set of job statuses
+### The default set of job statuses
 
-For context, the complete list of job statuses is below. Every one of these **except Closed Job and Cancelled** can be scheduled:
+A workspace can rename, reorder, add, and turn off its job statuses under **Settings → Jobs** (the **Job statuses** page), so the exact list differs by company (see [Status config vs usage](/reference/config/status-config-vs-usage#configuring-job-statuses)). The ten defaults are below; every one **except the Closed and Cancelled types** can be scheduled:
 
-- **Requires Crew Lead**
-- **Plans In Progress**
-- **Pending Review**
-- **Requires Scheduling**
-- **Pre-Production**
-- **In Production**
-- **Production Complete**
-- **Pending Payment**
-- **Closed Job** — not schedulable
-- **Cancelled** — not schedulable
+- **Requires Crew Lead** (Crew lead)
+- **Plans In Progress** (Planning)
+- **Pending Review** (Plan review)
+- **Requires Scheduling** (Scheduling)
+- **Pre-Production** (Active)
+- **In Production** (Active)
+- **Production Complete** (Active)
+- **Pending Payment** (Active)
+- **Closed Job** (Closed) — not schedulable
+- **Cancelled** (Cancelled) — not schedulable
 
 ## Why these two are blocked
 
@@ -71,8 +71,8 @@ The Leads area has its own check for whether a lead is ready to be scheduled, ba
 
 ## Quick reference
 
-- **Blocked from scheduling:** Closed Job and Cancelled — they never appear in the **Schedule a Job** picker.
-- **Schedulable:** every other job status, including Requires Crew Lead.
+- **Blocked from scheduling:** the Closed and Cancelled status types (default names Closed Job and Cancelled) — they never appear in the **Schedule a Job** picker.
+- **Schedulable:** a job of every other type, including Requires Crew Lead.
 - **No error message:** blocked jobs are simply absent from the dropdown.
 - **Existing shifts are kept** if a job later becomes Closed Job or Cancelled.
 - **Requires Crew Lead** clears the job's scheduled date but stays schedulable — a separate rule.

@@ -8,22 +8,23 @@ This reference explains the difference between **configuring** a status (definin
 
 For who can change a lead's status and how a lead moves through its stages, see [Lead status lifecycle](/reference/leads/status-lifecycle). For the role definitions used below, see the [Permissions and roles matrix](/reference/platform/permissions-roles-matrix).
 
-## Two different status systems
+## Three different status systems
 
-The word "status" covers two unrelated mechanisms in the product. Only one of them is customizable.
+The word "status" covers three separate mechanisms in the product. Two of them — **lead statuses** and **job statuses** — are customizable per workspace. **Estimate statuses** are fixed.
 
 <Card title="Lead statuses — customizable per workspace">
-  Lead statuses are configurable items that belong to a single workspace. You create, rename, recolor, reorder, and retire them yourself under **Settings → Leads → Statuses**. This is the only status system you can configure.
+  Lead statuses are configurable items that belong to a single workspace. You create, rename, recolor, reorder, and retire them yourself under **Settings → Leads → Statuses**.
 </Card>
 
-<Card title="Estimate and job statuses — fixed, not configurable">
-  Estimate statuses and job statuses are built into the product and are the same for every workspace. There is no settings screen or table to add, rename, or remove them.
-
-  - **Estimate statuses:** In Progress, Sold, Released, Lost, Secondary Estimate, Deleted.
-  - **Job statuses:** Requires Crew Lead, Plans In Progress, Pending Review, Requires Scheduling, Pre-Production, In Production, Production Complete, Pending Payment, Closed Job, Cancelled.
+<Card title="Job statuses — customizable per workspace">
+  Job statuses are the steps a job goes through after it's sold. You rename, recolor, reorder, add, and turn them on or off under **Settings → Jobs** (the **Job statuses** page), and they apply to every branch. Every workspace starts with the same ten default statuses. Each status keeps a fixed **type** that drives what the app does with jobs in it — see [Job status lifecycle](/reference/jobs/job-status-lifecycle). Job status configuration is covered in [Configuring job statuses](#configuring-job-statuses) below.
 </Card>
 
-The rest of this page is about the customizable **lead** statuses.
+<Card title="Estimate statuses — fixed, not configurable">
+  Estimate statuses are built into the product and are the same for every workspace. There is no settings screen or table to add, rename, or remove them: In Progress, Sold, Released, Lost, Secondary Estimate, Deleted.
+</Card>
+
+The next sections cover **lead** statuses; [Configuring job statuses](#configuring-job-statuses) follows.
 
 ## How a lead status is configured
 
@@ -94,3 +95,29 @@ For a single delete request, the checks run in this order:
 4. Delete.
 
 If any check fails, the delete stops there with the matching error and nothing is removed.
+
+## Configuring job statuses
+
+Job statuses live under **Settings → Jobs** (the **Job statuses** page). They are workspace-wide: every branch shares one set. Every workspace starts with the same ten default statuses, which you can adapt.
+
+### What a job status carries
+
+Each job status has a name, a color, and a **type**. The type is the fixed kind of step — Crew lead, Planning, Plan review, Scheduling, Active, Closed, or Cancelled — and it, not the name, drives everything the app does with a job in that status. A status of the **Active** type also sets what the client portal shows (**Scheduled**, **In progress**, or **Completed**), and every status except Closed and Cancelled sets **Move to the next status when** — the event that advances a job out of it: **Manually only**, **A crew lead is assigned**, **The job plan is submitted**, **Shifts are published**, **Crew marks the job done** ([quick jobs](/guides/jobs/quick-jobs)), or **The invoice is paid in full**. Not every event fits every type; the form only offers the ones that can move a job on from that status. For how the types behave and how jobs move between them, see [Job status lifecycle](/reference/jobs/job-status-lifecycle).
+
+<Card title="Rule: who can manage job statuses">
+  Only users who can manage workspace settings (**Admin**) can open **Settings → Jobs** (the **Job statuses** page) to add, rename, recolor, reorder, turn on or off, or delete job statuses. The type a status carries is fixed when it's created and can't be changed afterwards.
+</Card>
+
+### Add, reorder, and turn off
+
+You can add as many statuses as you like to the Crew lead, Planning, Plan review, Scheduling, and Active types. **Closed** and **Cancelled** are fixed at one each and are always on — you can't add more, turn them off, or delete them. A new status is placed after the last status of its type, and you can drag statuses to reorder them; statuses stay grouped in their type's order. Turning a status off makes jobs skip it and go to the next status that's on. At least one status before Closed has to stay on.
+
+<Card title="Rule: turning off a status that has jobs moves those jobs">
+  Turning off a status that still has jobs in it requires choosing another status to move them to. The jobs move there when you save, through the normal status change (closed date, bonuses, and so on run as usual).
+</Card>
+
+### What can and can't be deleted
+
+<Card title="Rule: the ten default statuses can't be deleted">
+  The ten statuses every workspace starts with can be renamed, recolored, reordered, and — except Closed and Cancelled — turned off, but never deleted. A status your company added can be deleted, but only when no job is in it; move its jobs elsewhere first.
+</Card>

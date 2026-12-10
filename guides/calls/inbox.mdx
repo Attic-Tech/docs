@@ -2,7 +2,7 @@
 title: "Use the Communications inbox"
 description: "Text clients, keep every call, voicemail, and marketplace message with the person it belongs to, and reply faster with snippets and AI drafts."
 icon: "inbox"
-keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details"]
+keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details", "call summary", "call transcript"]
 ---
 
 The **Communications** inbox is where your team talks to customers. Texts, calls, and voicemails with the same person land in one conversation, and messages from marketplaces such as Thumbtack or Yelp show up here too. You can reply, call back, and turn a promising conversation into a lead without leaving the page.
@@ -110,6 +110,8 @@ If your workspace has run out of Meni tokens, **Start conversation** on the **Ne
 
 Click a conversation to open it. Texts, calls, and voicemails with that person appear in order, grouped by day.
 
+A recorded call can show an AI **Call summary** with **Next steps** and a **View transcript** link, on the web and in the Menaia mobile app. See [Read a call's AI summary](/guides/calls/browse-and-review-calls#read-a-calls-ai-summary).
+
 On the wider desktop layout the conversation opens beside the list. Drag the divider between them to give either side more room — double-click it, or press **Enter** when it's focused, to go back to the default width. The width you set is remembered the next time you open the inbox.
 
 ### The header
@@ -124,6 +126,7 @@ The header shows the contact's name and number. If you open a blocked number's c
   - **Create New Lead** — starts a lead from this conversation. It works on text-only conversations and on marketplace conversations too, and it's hidden once the conversation is already tied to a contact or a client, so you don't create a duplicate. When you open it, Menaia reads the thread and fills in the new lead for you — see [Create a lead from a conversation](#create-a-lead-from-a-conversation).
   - **Ask Meni about this thread** — opens Meni with this conversation ready to ask about. It doesn't appear on a marketplace conversation that hasn't been turned into a lead yet.
   - **Schedule New Event** — opens the calendar with this conversation's client already picked, when it has one, the same as **New Event** on the client page. It appears for roles that can open the **Schedule**.
+  - **Quick Job** — books a [quick job](/guides/jobs/quick-jobs) for this conversation's client, or for a new client filled in from the conversation. It appears for roles that can book quick jobs and open the **Schedule**.
   - **Link to existing** (when the conversation includes a call) — links the most recent call to a lead, client, or project. See [Link a call to a lead, client, or project](/guides/calls/browse-and-review-calls#link-a-call-to-a-lead-client-or-project).
   - **Mark as spam** / **Not spam (unblock)** — blocks the number, or unblocks it. See [Mark a number as spam](#mark-a-number-as-spam).
 - **Close conversation** (the **X**) — closes the conversation and gives the list the full width back. It's on the wider desktop layout only; on a phone, the back arrow on the left of the header does the same.
@@ -234,7 +237,7 @@ When a marketplace conversation is worth pursuing, open **More actions** (the th
     A **Create New Lead** window opens, pre-filled from the conversation — the customer's name, the lead source for that platform, and, when the platform shares it (as Thumbtack does), their phone number. Menaia also reads the conversation's texts, calls, and voicemails and fills in the contact details and notes for you; while it does, the form shows **Filling in details from the conversation…**. Check everything and edit as needed.
   </Step>
   <Step title="Create the lead">
-    A last name and a phone number are required, like any new lead. Click **Create Lead**. You'll see "Lead created successfully" and land on the new lead.
+    A last name is always required. For most platforms you also need a phone number, as on any new lead — but a **Yelp** or **Thumbtack** conversation can become a lead with no phone or email at all, since those customers often don't share either and you keep replying in the conversation, which stays linked to the lead. Click **Create Lead**. You'll see "Lead created successfully" and land on the new lead.
   </Step>
 </Steps>
 
