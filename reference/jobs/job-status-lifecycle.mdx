@@ -11,7 +11,7 @@ The user-facing roles referenced below are: **Admin**, **Ops Manager**, **Sales 
 
 ## What a job is
 
-A job is the unit of operational work created when an estimate is sold. Every job carries exactly one status. A workspace starts with ten default statuses and can rename, recolor, reorder, add, and turn off statuses under **Settings → Jobs → Statuses**, so the exact names and the set of statuses differ by company (see [Status config vs usage](/reference/config/status-config-vs-usage#configuring-job-statuses)). Each status keeps a fixed **type** — Crew lead, Planning, Plan review, Scheduling, Active, Closed, or Cancelled — and it's the type, not the name, that drives every rule on this page. A job moves between statuses two ways:
+A job is the unit of operational work created when an estimate is sold. Every job carries exactly one status. A workspace starts with ten default statuses and can rename, recolor, reorder, add, and turn off statuses under **Settings → Jobs** (the **Job statuses** page), so the exact names and the set of statuses differ by company (see [Status config vs usage](/reference/config/status-config-vs-usage#configuring-job-statuses)). Each status keeps a fixed **type** — Crew lead, Planning, Plan review, Scheduling, Active, Closed, or Cancelled — and it's the type, not the name, that drives every rule on this page. A job moves between statuses two ways:
 
 - **Automatically**, in response to upstream events (a crew lead being assigned, a plan being approved, a schedule being published, an estimate being lost, and so on).
 - **Manually**, when a user changes the status from the Jobs list.
@@ -33,7 +33,7 @@ Every workspace ships with these ten statuses. The table shows each one's name a
 | **Closed Job** | Closed | The job is finished and closed. |
 | **Cancelled** | Cancelled | The job was cancelled. |
 
-New workspaces start in a "simple" setup, with the Crew lead, Planning, Plan review, and Scheduling statuses turned **off** so a sold job goes straight to work. An admin can turn them on, or add more statuses of any type except Closed and Cancelled, under **Settings → Jobs → Statuses**.
+New workspaces start in a "simple" setup, with the Crew lead, Planning, Plan review, and Scheduling statuses turned **off** so a sold job goes straight to work. An admin can turn them on, or add more statuses of any type except Closed and Cancelled, under **Settings → Jobs** (the **Job statuses** page).
 
 ### Closed and Cancelled jobs can't be scheduled
 
