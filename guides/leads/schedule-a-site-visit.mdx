@@ -34,14 +34,26 @@ The scheduling panel pre-fills what it can from the lead — you just confirm an
 - **Phone Number** and **Email** — pulled from the lead's contact. Edit either one here and the change is saved back to the lead's contact when you save the visit. The phone number formats as you type; if it isn't a complete, valid number the field shows **"Enter a valid phone number"** and the save is blocked until you fix it.
 - **Address** — the property address, copied from the lead. Retype to change it. Use the optional **Address line 2** for an apartment, suite, or unit number.
 - **Project Name** — a name for the work, pre-filled from the lead. Edit it to whatever's clearest.
-- **Assign To** — the team member going on the visit. Search and pick someone (if you can only assign yourself, this shows you automatically). If you can assign visits to others, the list also offers **Unassigned**, so you can book the visit without a rep and assign one later. When Best Match is turned on, a **Best Match** list takes this field's place — see [Pick who goes with Best Match](#pick-who-goes-with-best-match).
+- **Assign To** — who's going on the visit. Search and pick someone (if you can only assign yourself, this shows you automatically). If you can assign visits to others, you can pick **more than one person** from **Select people** — the first one is the **primary**, who owns the activity and gets the credit for it, and everyone else joins beside them. The list also offers **Unassigned**, so you can book the visit without a rep and assign one later. See [Put more than one person on a visit](#put-more-than-one-person-on-a-visit). When Best Match is turned on, a **Best Match** list takes this field's place — see [Pick who goes with Best Match](#pick-who-goes-with-best-match).
 - **Date**, **Start Time**, and **End Time** — when the visit happens. Unless you started from a time slot on the calendar, a new visit opens at the branch's opening time for the date — or 6:00 AM on a day the branch is closed — with an hour-long end, and the start follows the date until you pick a time of your own.
 - **Lead notes** — copied from the lead so the assignee has context; edit freely without changing the lead itself.
 - **Tags** — label the visit with **Event** tags so it stands out on the calendar. Start typing in **Search tags...** to find one. Your workspace comes with **Client Confirmed** (a green check, once the customer has confirmed), **Hot Lead** (a flame, for a high-priority lead), and **Flexible Client** (a shuffle icon, when the customer is flexible on timing), plus any other event tags an admin has created. If you can manage tags, typing a name no tag has offers a **Create tag** row that makes a new event tag and attaches it to the visit on the spot — see [Create an event tag while scheduling](/guides/settings/tags#create-an-event-tag-while-scheduling). These tags belong to the appointment itself, not the lead — see [Tags](/guides/settings/tags).
 
 <Tip>
-If you pick a time that clashes with another appointment for the same person, the system warns you about the conflict before booking, so you can adjust.
+If you pick a time that clashes with another appointment for anyone on the visit, the system warns you about the conflict before booking, so you can adjust.
 </Tip>
+
+## Put more than one person on a visit
+
+If you can assign visits to others — **Admins**, **Ops Managers**, **Sales Admins**, and **Client Coordinators** — you can send more than one person on the same visit. In **Assign To**, keep picking people from **Select people**; you can add anyone in the branch, not just salespeople.
+
+- The **first person is the primary** — they own the activity and get the credit for it. Everyone else joins beside them.
+- To hand the primary role to someone else, use **Make primary** on their name. To take someone off, remove them; if you remove the primary, the next person in the list becomes the new primary.
+- Pick nobody to leave the visit **Unassigned**.
+
+Everyone on the visit is checked for scheduling conflicts, appears on the calendar, and is notified when you publish — but only the primary owns the visit for the closing ratio and for who can delete or move it back to draft.
+
+If you **can't** assign visits to others, you can't change who's on a visit. When a visit already has more than one person, they show under **Also assigned** as a read-only list.
 
 ## Create a new lead right here
 
@@ -78,7 +90,7 @@ If you don't see **Best Match** in the scheduling panel, it isn't turned on for 
 The list shows every active **Sales Admin** and **Sales Member** in the visit's branch, each labeled **Sales Person**. If there's nobody, you'll see "No salespeople found for this branch."
 
 <Note>
-While Best Match is on, you pick the assignee from this list, so only salespeople in the branch can be chosen here. When you open a visit that's already assigned to someone who isn't in the list, they show at the top under **Currently assigned**. If you can assign visits to others, an **Unassigned** choice sits above the suggestions — pick it to leave the visit without a rep for now.
+While Best Match is on, you pick from this list, so salespeople in the branch are the suggestions you see. (If you can assign visits to others, you can also search **Add anyone in the branch** to put non-salespeople — such as crew or office staff — on the visit as well; see [Put more than one person on a visit](#put-more-than-one-person-on-a-visit).) When you open a visit that's already assigned to someone who isn't in the list, they show at the top under **Currently assigned**. If you can assign visits to others, an **Unassigned** choice sits above the suggestions — pick it to leave the visit without a rep for now.
 </Note>
 
 To find someone quickly, type in **Or search for a specific person**. It narrows the list by name.
@@ -118,6 +130,8 @@ Click a person to assign them. Best Match then fills in the time for you:
 
 Picking someone marked **Unavailable** assigns them without changing the date or time. If you change the date or start time yourself afterward, the auto-fill notes go away.
 
+If you can [put more than one person on a visit](#put-more-than-one-person-on-a-visit), clicking people in Best Match **adds** them rather than replacing — the first is the primary and the rest join beside them. Everyone you've picked appears as chips under **Assigned to**, where the primary is marked with a star; use the star to **Make primary** on someone else, or the ✕ to remove anyone.
+
 <Note>
 Best Match only suggests. When you publish, the usual conflict check still runs. If the list can't load, you'll see "Could not load availability." with a **Retry** button.
 </Note>
@@ -141,7 +155,7 @@ If your role can schedule visits but can't create projects, publishing is blocke
 
 ## Manage a scheduled visit
 
-Open any lead activity from the calendar (or from the lead's **Upcoming Events**) to review or change it. From there you can update the time, reassign it, or **Delete** it — when deleting, you can optionally notify the assigned user and the lead contact. An unassigned visit has nobody to notify, so the notify-assigned-user option doesn't appear.
+Open any lead activity from the calendar (or from the lead's **Upcoming Events**) to review or change it. From there you can update the time, change who's on it, or **Delete** it — when deleting, you can optionally notify the assigned people (the option reads **Notify Assigned Users** when there's more than one) and the lead contact. An unassigned visit has nobody to notify, so the notify-assigned option doesn't appear.
 
 You can also move a visit without opening it by **dragging its card on the calendar** to a new time, day, or person. A **Move lead activity** dialog then confirms who to email and runs the usual conflict check before saving — see [Move a lead activity by dragging](/guides/schedule/view-the-schedule#move-a-lead-activity-by-dragging). Managers can drag any visit to anyone; a **Sales Member** can drag only a visit **assigned to them**, and it stays theirs. Unlike deleting, moving a visit doesn't require that you scheduled it, so you can reschedule one a manager booked for you as long as it's still yours.
 
