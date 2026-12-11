@@ -5,7 +5,7 @@ icon: "bullseye"
 keywords: ["lead sources", "sources", "channels", "attribution", "external keys", "default source", "referral", "internal referral", "external referral", "thumbtack source", "system source"]
 ---
 
-**Lead sources** record how a lead found you — your website, a phone call, a referral partner, Thumbtack, and so on. This page is where you define the list your team picks from on the lead form. Each source can also map incoming leads to itself automatically, and can ask for a salesperson or referral contact whenever someone chooses it.
+**Lead sources** record how a lead found you — your website, a phone call, a referral partner, Thumbtack, and so on. This page is where you define the list your team picks from on the lead form. Each source can also map incoming leads to itself automatically, and can ask for a salesperson or referral partner whenever someone chooses it.
 
 <Note>
 Managing lead sources is an **Admin** task. You'll find it under **Settings**, and only team members who can manage workspace settings can open it.
@@ -120,11 +120,15 @@ The two referral settings decide what the lead form asks for when someone picks 
 | Setting | What the lead form shows |
 | --- | --- |
 | **Internal Referral Info** | A **Sales person** field, for recording which of your own salespeople sent the lead. |
-| **External Referral Info** | A referral contact section, for recording an outside referrer such as a partner or past customer. |
+| **External Referral Info** | A **Referral** dropdown, for picking the outside referral partner the lead came from — chosen from the partners set up on the **Lead Referrals** tab. |
 
-- **None** hides the field or section.
-- **Optional** lets the person add it. For an outside referrer, they click **Add Referral** to show the contact fields.
-- **Required** shows it right away, and the lead can't be saved without it.
+- **None** hides the field or dropdown.
+- **Optional** shows the field or dropdown; the person can fill it in or leave it blank.
+- **Required** shows it, and the lead can't be saved without it.
+
+<Note>
+The **Referral** dropdown lists the referral partners set up under the **Lead Referrals** tab (next to Lead Sources under **Settings → Leads**). If External Referral Info is **Required** but no referral partners exist yet, the lead form says so — set one up on that tab first.
+</Note>
 
 A change here applies the next time someone picks the source on a lead. For how this looks while creating a lead, see [Set the lead source, confidence, and referral](/guides/leads/source-confidence-referral). For the exact field rules, see [Lead source and referral requirements](/reference/leads/capture-rules#lead-source-and-referral-requirements).
 
