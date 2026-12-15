@@ -2,7 +2,7 @@
 title: "Make and take calls"
 description: "Call customers from Menaia, answer incoming calls in your browser, put callers on hold, bring in or transfer to a teammate, and control when calls ring you."
 icon: "phone-volume"
-keywords: ["make a call", "call a client", "answer a call", "incoming call", "decline call", "hold", "mute", "transfer a call", "warm transfer", "cold transfer", "add someone to a call", "three-way call", "keypad", "call recording", "availability", "unavailable", "on a call", "calls not ringing", "microphone", "out of tokens", "calls paused", "call button locked"]
+keywords: ["make a call", "call a client", "answer a call", "incoming call", "decline call", "hold", "mute", "transfer a call", "warm transfer", "cold transfer", "add someone to a call", "three-way call", "keypad", "call recording", "availability", "unavailable", "on a call", "calls not ringing", "microphone", "out of tokens", "calls paused", "call button locked", "carrier call", "call over carrier", "ring my phone", "app or carrier", "call from my phone"]
 ---
 
 Menaia has a built-in phone. You call customers from their conversation, answer incoming calls right in your browser, and hand calls to teammates without switching apps. Calls use your workspace's business numbers, so customers see your business, not your personal cell.
@@ -29,6 +29,19 @@ A call button is grayed out when you can't call. Hover over it to see why:
 | "You are already on a call" | Finish your current call first. |
 
 When you click a call button, the call screen opens and shows **Calling…**, then **Ringing…**, then a timer once the person answers.
+
+### Call through the app or over your carrier
+
+If an admin has turned on **Carrier calls** for your workspace and you're calling from your phone — Menaia in your phone's browser, or the mobile app — the call confirmation first asks how to place the call under **Call over**:
+
+- **App**: the call runs through Menaia on your phone, using its microphone and speaker. This is how calls have always worked.
+- **Carrier**: Menaia rings your own mobile. Answer it, press **1** on the keypad, and Menaia connects you to the customer. This is useful where your data signal is weak, because the call itself runs over your carrier's network.
+
+Either way the customer sees your business number, and the call is recorded and logged to them just the same. Your last choice is preselected next time.
+
+To place a carrier call you need a mobile number on your profile, because that's the number Menaia rings. If you don't have one, the confirmation shows **Add mobile number** to add it to your profile first. While Menaia is ringing your phone, the dialog walks you through answering and pressing **1**, and **Cancel call** stops the ring. If you've already answered, the call simply continues on your phone.
+
+On a desktop, calls always go through the app, so there's no choice to make. An admin turns the choice on in [Phone settings](/guides/settings/communications#carrier-calls).
 
 ### When your workspace is out of tokens
 
