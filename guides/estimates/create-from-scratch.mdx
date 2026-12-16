@@ -124,15 +124,35 @@ To change the order, drag a line by its handle on the left. Changes save as you 
 
 ## Choose the tax
 
-The **Price Summary** below the Service Breakdown shows the **Subtotal**, a **Tax** row, and the **Total Price**.
+The **Price Summary** below the Service Breakdown shows the **Subtotal**, a **Discount** row (see [Give a discount](#give-a-discount)), a **Tax** row, and the **Total Price**.
 
 A new from-scratch estimate starts with your branch's default tax rate, or TaxJar if your branch uses it. To change it, open the selector in the **Tax** row and pick another saved rate, a tax group, or **No Tax**. Admins, Ops Managers, Sales Admins, and Sales Members can also choose **Create new** to add a tax rate without leaving the proposal.
 
-Tax applies only to lines with **Taxable Item** turned on, after each line's discount. For the full rules, see [Sales tax](/reference/billing/sales-tax).
+Tax applies only to lines with **Taxable Item** turned on, after each line's discount and any job discount (see [Give a discount](#give-a-discount)). For the full rules, see [Sales tax](/reference/billing/sales-tax).
+
+## Give a discount
+
+As well as the per-line **Discount** on each item, you can take a discount off the whole job. In the **Price Summary**, use the **Discount** row to enter it and press Enter (or click away). The amount comes off in green next to the row, and the **Total Price** and tax update to match. A job discount applies **on top of** each line's own discount.
+
+When your role can see the estimate's pricing, you can enter the job discount in whichever terms are easiest. Pick how you're entering it from the list beside the field:
+
+- **Percent off** or **Amount off** — a percentage, or a dollar amount off.
+- **Final price before tax** or **Final price after tax** — type the price you want the job to land on, and Menaia works out the discount. **Final price after tax** only appears when the estimate is taxed (it has taxable items and a tax rate).
+
+Only the percentage is saved, so switching between these re-reads the same discount in the new terms. A job discount can only bring the price down: an amount or a target price higher than what the job already comes to is refused rather than applied.
+
+How much you can take off depends on your role:
+
+- **Admins, Ops Managers, and Sales Admins** can give any job discount, up to 100%.
+- **Everyone else** can give up to your branch's **Max Discount**. If you enter more, it's lowered to that limit. See [Branches](/guides/settings/branches) to set **Max Discount**.
+
+<Note>
+The job discount, like the lines and the tax, can only be changed while the estimate is **In Progress** and its proposal isn't signed. See [When the estimate locks](#when-the-estimate-locks).
+</Note>
 
 ## When the estimate locks
 
-You can add, edit, and remove lines and change the tax only while the estimate is **In Progress** and its proposal isn't signed. After that, the proposal shows a read-only Service Breakdown:
+You can add, edit, and remove lines and change the tax and discount only while the estimate is **In Progress** and its proposal isn't signed. After that, the proposal shows a read-only Service Breakdown:
 
 - **Sending the proposal** moves the estimate to **Released**, which locks it. To make more changes, move the estimate back to **In Progress** — see [Change an estimate's status](/guides/estimates/change-status) — then resend.
 - **A signed proposal** stays locked. To change the scope after the customer signs, reopen the estimate for a change order — see [Handle the customer's response](/guides/proposals/client-response#the-customer-signed-approved).
