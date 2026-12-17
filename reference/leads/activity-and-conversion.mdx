@@ -131,6 +131,7 @@ When an activity is published, the system does the following, in order:
 3. **Converts the contact** from a lead contact into a client contact.
 4. **Finds or creates a property** from the entered address (including city, state, and postal code if provided).
 5. **Finds or creates a project** linked to the lead, client, property, branch, organization, and the entered project name.
+6. **Carries the lead's comments onto the project** — only when a **new** project is created, the lead's entire **Comments** conversation (comments, replies, **@mentions**, reactions, attachments, and any answers from Meni) is copied onto the new project. Each comment keeps its original author and the time it was posted. A reused project (see Idempotency) is left as it is, so republishing never duplicates the conversation, and no notifications are sent for the carried-over comments.
 
 This is the lead-to-client conversion, and it is designed to be safe to run more than once (see Idempotency).
 
@@ -154,6 +155,7 @@ Re-publishing, or publishing a second activity for the same lead, will not creat
 - The conversion looks for an existing project for the lead first and reuses it if found.
 - It searches for an existing client by email and phone and reuses a match, reusing the lead's existing contact.
 - Re-saving an already-published activity skips conversion entirely.
+- The lead's comments are copied onto the project only when the project is **first created**, so republishing or publishing another activity never copies the conversation twice.
 
 It's safe to publish multiple activities for the same lead — the lead keeps a single converted client and project.
 
