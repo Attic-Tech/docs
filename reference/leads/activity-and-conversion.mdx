@@ -130,7 +130,7 @@ When an activity is published, the system does the following, in order:
 2. **Finds or creates a client** matching the lead's contact (first name, last name, email, phone), reusing the lead's existing contact so duplicates aren't created. A newly created client records the publishing user as its creator.
 3. **Converts the contact** from a lead contact into a client contact.
 4. **Finds or creates a property** from the entered address (including city, state, and postal code if provided).
-5. **Finds or creates a project** linked to the lead, client, property, branch, organization, and the entered project name.
+5. **Finds or creates a project** linked to the lead, client, property, branch, organization, and the entered project name. When this step creates a new project, the lead's **secondary contacts** (such as a spouse) are carried over too — added to the client and listed on the project — reusing anyone the client already has rather than duplicating them.
 
 This is the lead-to-client conversion, and it is designed to be safe to run more than once (see Idempotency).
 
