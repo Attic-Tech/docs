@@ -15,7 +15,7 @@ The page has these parts, from top to bottom:
 
 1. **Add number** and **Port a number**: buttons to get a new number or bring one over from another carrier.
 2. **Shared numbers & access**: every number your workspace has, grouped by branch, including numbers still being ported in. Click a line to open its own settings.
-3. **Workspace call settings**: greeting, phone menu, business hours, voicemail, forwarding, ringing, recording, and after-hours handling. These apply to every call your workspace receives. On workspaces in the call flow beta, this part is just the **Blocked Numbers** list (see [Workspace call settings](#workspace-call-settings)).
+3. **Blocked Numbers**: the one call setting that stays workspace-wide, because blocked callers are turned away before a call reaches any line. Everything else about how a call is handled — greeting, phone menu, ringing, voicemail, auto-text, and after-hours — lives in each line's own **call flow** (see [Blocked numbers](#blocked-numbers) and [Line settings](#line-settings)).
 4. **Lead source on incoming calls**: a card near the bottom that decides whether a caller's lead source shows while the phone rings. It appears for every workspace (see [Lead source on incoming calls](#lead-source-on-incoming-calls)).
 5. **Carrier calls**: a card at the very bottom that decides whether your team can place a customer call over their mobile carrier instead of through Menaia. It appears for every workspace (see [Carrier calls](#carrier-calls)).
 
@@ -41,7 +41,7 @@ Each row shows:
 
 Below the list, a note reminds you that people only see the calls, texts, and voicemails of the numbers they are on.
 
-On workspaces in the call flow beta, a line nobody is on shows "Nobody rings on this number. Calls go to voicemail or the AI receptionist, as its call flow says."
+A line nobody is on shows "Nobody rings on this number. Calls go to voicemail or the AI receptionist, as its call flow says."
 
 Line statuses:
 
@@ -129,7 +129,7 @@ Click a line to open its page. At the top you see the line's name with its badge
 - **Open inbox** takes you to the [inbox](/guides/calls/inbox).
 - **Test call** calls the line from your dialer.
 
-The line page has **General**, **People**, **Line hours**, and **Call handling** tabs. Workspaces in the call flow beta also get a **Call flow** tab and an **AI receptionist** tab (see [Call flow and AI receptionist](#call-flow-and-ai-receptionist)).
+The line page has **General**, **People**, **Line hours**, **Call flow**, **AI receptionist**, and **Call handling** tabs (see [Call flow and AI receptionist](#call-flow-and-ai-receptionist)).
 
 ### General
 
@@ -143,7 +143,7 @@ Change what you need, then click **Save Changes** at the bottom of the tab. A me
 | **Caller ID name** | What customers see when you call them. It's your workspace's name on caller ID, so it's the same on every line and is shown here without a box to edit. Click **Change it in the Trust center** to change it. See [Trust center](/guides/settings/trust-center#choose-or-change-your-caller-id-name). |
 | **Primary number of the branch** | New conversations start from this number. When you turn it on for one line, it turns off on any other line in the same branch, because each branch has one primary number. |
 
-Workspaces in the call flow beta also see these on the **General** tab:
+The **General** tab also has these:
 
 - **Greeting, voicemail, forwarding and auto-text** with an **Open call flow** button, because all call routing for the line lives in its call flow.
 - A **Call recording** card with **Record incoming calls** and **Record outgoing calls** for this line. Incoming callers hear "This call may be recorded for quality and training purposes." before they're connected, and people you call hear the shorter "This call is recorded." when they answer.
@@ -181,7 +181,7 @@ On workspaces in the call flow beta, you can't **Remove** a person or role while
 
 When someone calls a line that has people on it, Menaia rings down the **Ring order**:
 
-- **One slot at a time.** Each row is one slot. If nobody picks up, the call moves to the next slot. The ring time for each slot is **Wait before forwarding**, found under [Ring behaviour](#ring-behaviour).
+- **One slot at a time.** Each row is one slot. If nobody picks up, the call moves to the next slot. The ring time for each slot is the **Wait before forwarding** set in the line's [call flow](#call-flow-and-ai-receptionist).
 - **A role rings as a group.** A role's slot rings everyone in that role at the same time. If the line has a branch, only people in that branch are rung.
 - **Only some rows ring.** A row rings only if **Answer** and **Calls** are both on and **Masked** is off.
 - **Some people are skipped.** Anyone who has set themselves unavailable is skipped. Nobody is rung twice, even if they're on the line both by name and through a role. At most 10 people are rung per call.
@@ -194,11 +194,30 @@ If a line has nobody who can ring (no people at all, or no row with **Answer** a
 
 ### Line hours
 
-Set **Opens** and **Closes** for each day, or tick **Closed**. Then click **Save Changes**. This schedule belongs to the line and is separate from your workspace business hours.
+Set **Opens** and **Closes** for each day, or tick **Closed**. Then click **Save Changes**. This schedule belongs to the line, and the line's [call flow](#call-flow-and-ai-receptionist) uses it to tell business hours from after-hours.
 
 ### Call flow and AI receptionist
 
-These two tabs appear only for workspaces in the call flow beta. **Call flow** opens a visual editor for routing calls on that line — its greeting, phone menu, ringing, voicemail, and after-hours handling. **AI receptionist** sets up an AI that can answer the line's calls, take messages, qualify leads, and book estimates on the schedule. They're rolling out gradually, so if you don't see them they aren't turned on for your workspace yet.
+Every line has these two tabs. **Call flow** opens a visual editor for routing calls on that line — its greeting, phone menu, ringing (including the **Wait before forwarding** time and whether callers are held in a queue), voicemail, missed-call auto-text, and after-hours handling. **AI receptionist** sets up an AI that can answer the line's calls, take messages, qualify leads, and book estimates on the schedule.
+
+The **AI receptionist** tab lets you set:
+
+| Setting | What it does |
+| --- | --- |
+| **When it answers** | Choose **Off** (the receptionist never picks up), **Answer missed calls** (it steps in when nobody on your team picks up, and outside your business hours it answers right away), or **Answer every call** (it picks up every call immediately, day or night, including after hours and closed days). |
+| **Receptionist name** | How the receptionist introduces itself to callers, for example "Maya". Leave it blank and it introduces itself simply as the receptionist. |
+| **Voice** | The voice callers hear. Click the sample button next to it to listen. Samples always play in English, whatever language you pick. |
+| **Language** | **English** or **Spanish**. Calls use the language you pick. |
+| **Greeting & behavior instructions** | Free text that tells the receptionist how to greet callers and what to do, for example "Greet callers warmly, mention the business name, and offer to take a message or book an estimate." |
+| **Include a recording & AI disclosure in the greeting** | On by default. When on, the greeting tells callers the call may be recorded and that they're speaking with an AI. You can write your own **Disclosure line**, or leave it blank to use the default: "Just so you know, this call may be recorded, and you are speaking with an AI assistant." |
+| **Allowed actions** | Tick what the receptionist is allowed to do on a call: **Take a message**, **Capture the caller as a lead**, and **Transfer to a human**. |
+| **Transfer destination** | Appears when **Transfer to a human** is ticked. Choose **Ring everyone who takes calls** or **Ring specific people**. With **Ring specific people**, pick at least one person before you can save. |
+
+<Note>
+The receptionist draws from your workspace's Meni token balance. If that balance is empty, it can't answer, and the caller goes to voicemail instead. See [AI features and limits](/reference/platform/ai-features-and-limits).
+</Note>
+
+After the receptionist handles a call, it shows up in the [inbox](/guides/calls/inbox) as an **AI receptionist answered** entry with a short summary and the full transcript. When it takes a message, captures a lead, or transfers a caller, the people on the line are notified. See [Review calls and voicemails](/guides/calls/browse-and-review-calls#read-a-call-in-a-conversation).
 
 When booking is on, the **What it can do** card on the **AI receptionist** tab lets you set:
 
@@ -211,7 +230,7 @@ Even when the AI is set to book visits as published, it publishes a visit on its
 
 ### Call handling
 
-This tab has three cards.
+This tab has one card: **Call masking**. The line's greeting, voicemail, and the rest of its call routing live in its [call flow](#call-flow-and-ai-receptionist), and the blocked-number list is [workspace-wide](#blocked-numbers).
 
 **Call masking** applies to everyone marked **Masked** on the **People** tab. These settings save as soon as you change them.
 
@@ -221,31 +240,11 @@ This tab has three cards.
 | **Record masked calls** | Calls placed by masked people on this line are recorded automatically. |
 | **Masked texts** | Texts between a masked person and a client run through the same number. |
 
-**Greeting** holds the message callers hear when they first reach the line. Type it into **Greeting message** and click **Save Changes**.
+## Blocked numbers
 
-**Blocked Numbers** has a switch that turns number blocking on or off for the line. The list below it is shared across your whole workspace, so a number you add here also appears on the Communications page. See [Blocked numbers](#blocked-numbers).
+Blocked numbers are the one call setting that stays workspace-wide, in a card below the numbers list. Everything else about how a call is handled now lives on each line: its greeting, phone menu, ringing, voicemail, missed-call auto-text, and after-hours routing are set in the line's [call flow](#call-flow-and-ai-receptionist); its AI receptionist on the [AI receptionist](#call-flow-and-ai-receptionist) tab; its call recording and call intelligence on the [General](#general) tab; and its call masking on the [Call handling](#call-handling) tab.
 
-<Note>
-Right now, incoming calls follow your **workspace** greeting, business hours, and blocked-number switch, not the ones on a line's tabs. The same goes for masked texts: the per-line setting is saved but texting doesn't use it yet. On workspaces in the call flow beta, the **Call handling** tab shows only **Call masking**, because the line's call flow plays its own greetings. **What the client sees** and **Record masked calls** already apply to outgoing calls.
-</Note>
-
-## Workspace call settings
-
-Below the numbers list, a set of cards controls how your workspace handles calls. Change what you need, then click **Save Changes** at the bottom. The **Blocked Numbers** switch and list are the exception, since they save immediately.
-
-<Note>
-On workspaces in the call flow beta, each line handles its own calls through its [call flow](#call-flow-and-ai-receptionist), so these cards aren't shown. The only one left below the numbers list is [Blocked numbers](#blocked-numbers), because blocked callers are turned away before a call reaches any line.
-</Note>
-
-The cards appear in this order.
-
-### Greeting
-
-**Greeting message** is what callers hear when they first reach you. It plays together with the phone menu, so callers hear it when the phone menu is on.
-
-### Blocked numbers
-
-Use this to block specific numbers from calling and texting your business. A blocked number's calls hear a busy signal, and its texts are dropped — so you don't have to deal with spam on either channel.
+The **Blocked Numbers** card blocks specific numbers from calling and texting your business, and blocked callers are turned away before a call reaches any line — which is why this one setting stays workspace-wide. A blocked number's calls hear a busy signal, and its texts are dropped, so you don't have to deal with spam on either channel. The switch and list save immediately.
 
 - Use the switch in the card header to turn blocking on or off. It covers both calls and texts.
 - To block a number, click **Add Number**, enter the **Phone number** and an optional **Label/reason** (for example "Telemarketer"), then click **Block Number**. You can also block a number straight from a conversation in the [Communications inbox](/guides/calls/inbox) with **Mark as spam**.
@@ -253,100 +252,9 @@ Use this to block specific numbers from calling and texting your business. A blo
 - The list shows each **Phone Number**, its **Label/Reason**, and the **Date Added**. Click the trash icon to unblock a number.
 - Numbers blocked from the **Communications** inbox with **Mark as spam** also appear here, labeled **Marked as spam**. See [Mark a number as spam](/guides/calls/inbox#mark-a-number-as-spam).
 
-### Phone menu (IVR)
-
-A phone menu lets callers press a key to reach the right place. Tick **Enable the phone menu**, then click **Add menu option** for each key. Each option has:
-
-- **Digit**: a key from 0 to 9. Each digit can be used once.
-- **Action**: what happens when the caller presses that key. See the table below.
-- **Label**: a name for the option, for example "Sales".
-
-| Action | What happens |
-| --- | --- |
-| **Ring specific users** | Rings the people you pick in **Ring users**. From the phone menu, only Client Coordinators are rung, so pick from them. |
-| **Ring everyone** | Rings your Client Coordinators: the branch's coordinators first, or everyone in the role if the branch has none. |
-| **Send to voicemail** | Sends the caller straight to voicemail. |
-| **Play a message** | Plays the **Message** you write, then ends the call. |
-
-### Business hours
-
-Choose a **Timezone**, then set **Opens** and **Closes** for each day or tick **Closed**.
-
-<Note>
-Business hours and the **After-hours behavior** card are checked when the phone menu is on. Callers who reach you outside your hours get the after-hours treatment instead of the menu. When the phone menu is off, calls ring the same way at any hour.
-</Note>
-
-### Voicemail
-
-Tick **Enable voicemail** and write a **Voicemail greeting**. When nobody answers, callers hear the greeting and can leave a message. If voicemail is off, they hear that no one is available and the call ends.
-
-### Missed-call auto-text
-
-Turn this on to send a text back to callers you miss, so you don't lose the lead. Write the message in **Message template**. It can be up to 640 characters, and the counter shows your length against a single 160-character text. You can't save with the switch on and the message empty.
-
-<Warning>
-The template has buttons that insert **Caller first name**, **Business name**, **Booking link**, and **Missed-call time** placeholders. These placeholders aren't filled in when the text goes out yet. For now, write a message that reads well exactly as typed.
-</Warning>
-
-### Forward to phone
-
-Turn this on to send business calls to a cell phone, so calls still get answered when nobody is at a desk. Enter the number in **Forward to**. You can't save with the switch on and no number. Next to the number you'll see **Verified** once your workspace has an active business number. Because forwarding is a calling feature, it doesn't wait on carrier text-message registration — as soon as a line is active you can forward calls, even while that number's registration is still under carrier review. Until a line is active, you'll see "Not verified — activate a business number to forward calls".
-
-**If the forwarded call isn't answered either** offers **Send to business voicemail** and **Hand to the AI receptionist**.
-
-<Note>
-When forwarding is on and a call doesn't go through the phone menu, it goes straight to the forwarding number. If nobody answers there, the caller goes to your queue (if it's on) or to business voicemail. That happens whichever option you pick above.
-</Note>
-
-### AI receptionist
-
-The **AI receptionist** can answer business calls on its own: it greets callers, takes messages, captures callers as leads, and hands them to your team. Turn the section on with its switch, then set it up.
-
-| Setting | What it does |
-| --- | --- |
-| **When it answers** | Choose **Off** (the receptionist never picks up), **Answer missed calls** (it steps in when nobody on your team picks up, and outside the business hours you set it answers right away), or **Answer every call** (it picks up every call immediately, day or night, including after hours and closed days). |
-| **Receptionist name** | How the receptionist introduces itself to callers, for example "Maya". Leave it blank and it introduces itself simply as the receptionist. |
-| **Voice** | The voice callers hear. Click the sample button next to it to listen. Samples always play in English, whatever language you pick. |
-| **Language** | **English** or **Spanish**. Calls use the language you pick. |
-| **Greeting & behavior instructions** | Free text that tells the receptionist how to greet callers and what to do, for example "Greet callers warmly, mention the business name, and offer to take a message or book an estimate." |
-| **Include a recording & AI disclosure in the greeting** | On by default. When on, the greeting tells callers the call may be recorded and that they're speaking with an AI. You can write your own **Disclosure line**, or leave it blank to use the default: "Just so you know, this call may be recorded, and you are speaking with an AI assistant." |
-| **Allowed actions** | Tick what the receptionist is allowed to do on a call: **Take a message**, **Capture the caller as a lead**, and **Transfer to a human**. |
-| **Transfer destination** | Appears when **Transfer to a human** is ticked. Choose **Ring everyone who takes calls** or **Ring specific people**. With **Ring specific people**, pick at least one person before you can save. |
-
-<Note>
-The receptionist draws from your workspace's Meni token balance. If that balance is empty, it can't answer, and the caller goes to voicemail instead. See [AI features and limits](/reference/platform/ai-features-and-limits). On workspaces in the call flow beta, these workspace call settings aren't shown; set up the receptionist for each line on its [AI receptionist](#call-flow-and-ai-receptionist) tab instead.
-</Note>
-
-After the receptionist handles a call, it shows up in the [inbox](/guides/calls/inbox) as an **AI receptionist answered** entry with a short summary and the full transcript. When it takes a message, captures a lead, or transfers a caller, the people on the line are notified. See [Review calls and voicemails](/guides/calls/browse-and-review-calls#read-a-call-in-a-conversation).
-
-### Ring behaviour
-
-| Setting | What it does |
-| --- | --- |
-| **Ring strategy** | Choose **Ring the app and the phone together** or **Only forward if nobody answers in the app**. |
-| **Wait before forwarding** | How long each ring attempt lasts before the call moves on, from 5 to 45 seconds. On lines with people, this is the ring time for each slot in the ring order. |
-| **Hold callers in a queue** | When everyone is busy or unavailable, callers wait on hold and are connected to the next free person instead of going straight to voicemail. |
-| **Maximum wait time** | Appears when the queue is on. Set it from 30 seconds to 30 minutes. After this long on hold, the caller goes to voicemail. |
-
-### Incoming and outgoing call recording
-
-These are two separate cards. Turn one on to record every call in that direction automatically, with no action needed from your team.
-
-It's best practice, and required in some regions, to tell people a call is recorded. Each card has a **Custom message (optional)** box for this:
-
-- **Incoming**: callers hear the message as soon as they call in. Leave the box blank to use the default: "This call may be recorded for quality and training purposes."
-- **Outgoing**: the person you call hears it when they answer, before they're connected. Leave the box blank to use the shorter default: "This call is recorded."
-
-### After-hours behavior
-
-This card sets what happens when someone calls outside your business hours. Under **Behavior**, choose one:
-
-- **Send to voicemail**
-- **Play a message**, which plays the **After-hours message** you write and then ends the call.
-
 ## Lead source on incoming calls
 
-At the very bottom of the Phone page, the **Lead source on incoming calls** card controls whether a caller's lead source is shown while the phone rings. This card appears for every workspace, including those in the call flow beta.
+At the very bottom of the Phone page, the **Lead source on incoming calls** card controls whether a caller's lead source is shown while the phone rings. This card appears for every workspace.
 
 Turn on **Show lead source on incoming calls** and, when Menaia knows where a caller came from, a **Called via** tag — such as **Called via Yelp** or **Called via Google Ads** — shows under the caller's name on the ringing and active call screens, on the web and in the mobile app. It names the number the caller reached, and its source comes from one of two places:
 
