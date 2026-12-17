@@ -1,0 +1,68 @@
+---
+title: "Contracts"
+description: "Create a contract from your company's templates, sign it for your company, email it to the homeowner to sign online, and keep track of who still needs to sign."
+icon: "file-signature"
+---
+
+Contracts let you prepare a document such as a home improvement contract on a project, sign it for your company, and have the homeowner sign it online. Signed contracts and their change orders stay on the project, where you can download them or export their audit trail.
+
+<Note>
+Contracts are in the web app only. They're available when contracts are turned on for your workspace and your company has at least one contract template. See [Feature availability](/reference/platform/feature-availability#contracts). **Admins**, **Ops Managers**, **Sales Admins**, **Sales Members**, and **Client Coordinators** can create and send contracts. **Crew Leaders** can only view them. See the [permissions matrix](/reference/platform/permissions-roles-matrix).
+</Note>
+
+## Create a contract
+
+<Steps>
+  <Step title="Open the project's Contracts tab">
+    On the project, open the **Contracts** tab and click **New contract**. See [The Contracts tab](/guides/projects/work-a-project#the-contracts-tab).
+  </Step>
+  <Step title="Pick a template">
+    In **Contract Templates**, choose the template your company uses for this document and click **Next**.
+  </Step>
+  <Step title="Fill it in">
+    Type into the fields on the document. On a template with a payment schedule, **Copy from proposal** brings in the payments from the project's proposal. The deposit becomes the down payment, and you can edit everything afterwards.
+  </Step>
+  <Step title="Save as a draft">
+    Click **Save as Draft** to keep working on it later. A draft shows **Continue editing** on the Contracts tab.
+  </Step>
+</Steps>
+
+## Sign and send it
+
+<Steps>
+  <Step title="Sign for your company">
+    If the template has a line for your company, click **Sign as** that party, for example **Sign as Salesperson**. Sign, tick that you're authorized to sign on the company's behalf, and confirm. A template that needs your company's signature asks for it before you can send.
+  </Step>
+  <Step title="Email the document">
+    Click **Email Document**. The homeowner's line (**Owner** on a home improvement contract) is required and starts with the project contact's email address. You can change it. Whoever signs from that link signs as that party. Other signer lines are optional. Leave a line empty when nobody signs it.
+  </Step>
+  <Step title="Send it">
+    Click **Send Document**. Each address gets its own link by email. The link opens this document only and nothing else about the project.
+  </Step>
+</Steps>
+
+The homeowner also sees the contract in their [client portal](/guides/projects/client-portal), where they can **Review & sign** it. The owner can sign either from the emailed link or from the portal. Whichever they use first records the signature, and the other then shows the line as signed.
+
+## Track who still needs to sign
+
+While a contract is out, the editor lists each line still waiting. The owner's line reads, for example, "Sent to jane@example.com to sign as the Owner."
+
+- **Resend link** sends the signing link again. You can also correct the email address. The new link goes out right away, the link sent before stops working, and the change is recorded on the contract's audit trail. If the email can't be sent, nothing changes and the earlier link still works.
+- When the client has signed but another client line hasn't, the contract stays **Sent**. Click **Nobody else will sign** to complete it without that signature.
+
+When everyone has signed, the contract shows as **Signed**. From the contract or its card, you can **Download PDF**, **Print**, **Export audit trail**, or **Void** it.
+
+## Home improvement contract
+
+If your company uses the **Home Improvement Contract** template, keep these in mind:
+
+- **Second owner** — the contract has one owner signature by default. Click **Add signature row** to add a second owner, and the trash button to remove the row. Without that row, nobody waits on a second owner and **Email Document** doesn't ask for one.
+- **Description of work** — only the owner initials the description box.
+- **Receipt** — the line where the owner acknowledges receiving a completed copy shows the owner's signature.
+- **State Registration Number** — starts filled in with your contractor license number.
+- **Addendum** — its payment schedule grows as you add payments, like the one on page 1. Click **Copy from page 1** to bring over page 1's dates, price, down payment, and payments. If the addendum already has values, Menaia asks before it replaces them.
+- **Three-Day Right to Cancel** — if the date in "(Buyer) hereby acknowledge that on" is left empty, it fills in with the day the buyer signs that page, on screen and in the PDF. A date you type there stays as typed.
+
+<Note>
+Contracts sent before these changes print and sign the way they went out.
+</Note>

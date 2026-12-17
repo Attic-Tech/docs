@@ -28,7 +28,7 @@ When Menaia Pay is active, your team can:
 
 - **Accept payments anywhere** — customers pay online through a direct link on their invoice.
 - **Charge a card over the phone** — take a card payment straight from an invoice's **Record Payment** window while a client reads out their card, and keep it on file for next time. See [Charge a card now](/guides/billing/record-allocate-payment#charge-a-card-now).
-- **Take payments in person with Tap to Pay** — on an iPhone, collect a contactless card payment right on an invoice in the Menaia app, with no separate card reader. See [Tap to Pay on iPhone](#tap-to-pay-on-iphone).
+- **Take payments in person with Tap to Pay** — in the mobile app, the customer taps their contactless card or phone on the back of your phone to pay an invoice, with no card reader. See [Tap to Pay](#tap-to-pay).
 - **Collect deposits online** so jobs can start sooner.
 - **Add a service fee** to cover payment-processing costs.
 - **Speed up collection** and cut down on manual reconciliation.
@@ -87,38 +87,40 @@ Online payment collection is enabled **per branch**. If one of your branches can
 </Note>
 
 <Note>
-Connecting Menaia Pay also turns on **service plans** — recurring maintenance plans you can attach to a proposal and bill on a schedule, charged automatically or billed by invoice through your Menaia Pay account. Until Menaia Pay is set up, service plans aren't available. See [Feature availability](/reference/platform/feature-availability#service-plans).
+Connecting Menaia Pay also turns on **service plans** — recurring maintenance plans you can attach to a proposal and bill on a schedule, charged automatically or billed by invoice through your Menaia Pay account. Until Menaia Pay is set up, service plans aren't available. See [Service plans](/guides/billing/service-plans) and [Feature availability](/reference/platform/feature-availability#service-plans).
 </Note>
 
 <Tip>
 If a customer can't see a way to pay an invoice, check that your payment methods are turned on, that Menaia Pay still shows as active under **Integrations**, and that online payments are enabled for the invoice's branch.
 </Tip>
 
-## Tap to Pay on iPhone
+## Tap to Pay
 
-Once Menaia Pay is connected, your team can take a **contactless card payment in person** straight from an invoice — right on an iPhone, with no extra card reader. The customer taps their card or phone on the back of the iPhone to pay, and the payment records itself on the invoice.
+Once Menaia Pay is connected, your team can take a **contactless card payment in person** right from an invoice in the mobile app. The customer taps their contactless card, Apple Pay, or another digital wallet on the back of your phone, with no card reader needed. The payment is recorded on the invoice automatically.
 
 <Note>
-Tap to Pay works in the **Menaia app on iPhone**, not in the web app. Anyone who can record a payment on an invoice can use it. Set it up once on each phone from the app: open **Profile → Tap to Pay on iPhone** and follow the prompts. Tap to Pay is being rolled out business by business — if you don't see it in the app, it isn't turned on for your business yet.
+Tap to Pay is only in the **mobile app**, not on the web. It works on an **iPhone** running iOS 18 or later and on **Android phones** with NFC. It isn't available on iPad. Anyone whose role can record payments on invoices can use it. Menaia turns Tap to Pay on for each business. If you don't see it in the mobile app, contact Menaia.
 </Note>
 
+### Set it up
+
+Once Tap to Pay is on for your business, the web app's **Menaia Pay** page shows where to set it up, and the mobile app shows a one-time announcement with a **Set it up** button (**Get started** on iPhone).
+
 <Steps>
-  <Step title="Open the invoice in the app">
-    In the Menaia app on your iPhone, open the invoice the customer is paying. The invoice has to be able to take a payment — **Open** or **Partially Paid** — and it can't be one billed through a service plan.
+  <Step title="Open Tap to Pay in your profile">
+    In the mobile app, open your **Profile**. Under **Payments**, tap **Tap to Pay on iPhone** (just **Tap to Pay** on Android). The row shows whether the phone is ready: **Not set up yet**, **Ready**, or **Not ready — tap to see why**.
   </Step>
-  <Step title="Start the Tap to Pay payment">
-    Enter the amount to collect. You can charge up to the invoice's balance due, and card charges start at a small minimum.
+  <Step title="Set it up for your business">
+    On an iPhone, an **Admin** sets Tap to Pay up once for the whole business: tap **Set up Tap to Pay on iPhone**, allow location, and accept Apple's terms. Until an Admin does, everyone else sees **Ask an admin to set this up**. Once it's set up, it works for everyone in your business.
   </Step>
-  <Step title="Have the customer tap to pay">
-    Ask the customer to hold their contactless card or phone to the back of your iPhone. The balance is re-checked right before the card is charged, so you never collect more than what's still owed — if someone else recorded a payment in the meantime, Menaia tells you the new balance instead of overcharging.
+  <Step title="Let the phone get ready">
+    The first time a phone uses Tap to Pay, it takes a minute or two to get ready (**Setting up Tap to Pay on this phone**). This only happens once per phone. On iPhone, **How to use Tap to Pay on iPhone** on the same screen opens Apple's guide to how customers tap to pay.
   </Step>
 </Steps>
 
-Once it goes through, the payment lands on the invoice and the balance updates, the same as any other card payment. It appears in the invoice's **Transaction History** with a **Tap to Pay** label and a **Stripe** badge.
+If the phone can't take a payment, Tap to Pay tells you what's missing and what to do. For example, you might need to connect to the internet, turn on location or NFC, set a passcode, sign in with an Apple ID, update iOS, or turn off developer options on Android. If Menaia Pay isn't connected or is paused, an Admin needs to fix that on the web first.
 
-<Note>
-If the card is declined, **nothing is charged** and you can try again. You can also email the customer to let them know the payment was declined and that nothing was taken.
-</Note>
+To take a payment, see [Take a payment with Tap to Pay](/guides/billing/record-allocate-payment#take-a-payment-with-tap-to-pay).
 
 ## Charge clients a card processing fee
 

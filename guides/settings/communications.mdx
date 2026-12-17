@@ -139,7 +139,7 @@ Change what you need, then click **Save Changes** at the bottom of the tab. A me
 | --- | --- |
 | **Inbox name** | What your team sees in the inbox for this line, for example "Front desk". Leave it blank to show the number. |
 | **Branch** | The branch this line belongs to. Only people in this branch can be added on the **People** tab. Choose **No branch** to unassign. |
-| **Lead source** | Leads created from this line's calls and texts start with this source. |
+| **Lead source** | Leads created from this line's calls and texts start with this source, including the leads the AI receptionist captures on this line. |
 | **Caller ID name** | What customers see when you call them. It's your workspace's name on caller ID, so it's the same on every line and is shown here without a box to edit. Click **Change it in the Trust center** to change it. See [Trust center](/guides/settings/trust-center#choose-or-change-your-caller-id-name). |
 | **Primary number of the branch** | New conversations start from this number. When you turn it on for one line, it turns off on any other line in the same branch, because each branch has one primary number. |
 
@@ -174,7 +174,9 @@ Tick what each person or role can do on this number. Each row has these columns:
 **Masked** hides personal numbers both ways. When a masked person calls a client from a job, the client sees the line's masking number instead of the person's cell, and the masked person never sees the client's cell either. Turn it on for a role and everyone in that role is masked. A masked person has no inbox, so **Answer**, **Calls**, **Texts**, and **Voicemail** switch off and lock. Only **Recordings** stays available. You also can't set a ring order for a masked row. To choose which number clients see and whether masked calls are recorded, go to [Call handling](#call-handling).
 
 <Note>
-On workspaces in the call flow beta, you can't **Remove** a person or role while the line's **published call flow** rings them by name in a **Ring users** step. Removing them would break the whole flow, so Menaia refuses and names the step that chose them, for example "Ring users, During hours". Open the line's [Call flow](#call-flow-and-ai-receptionist) tab, change that step so it no longer rings them, publish, then remove them. A person or role the published flow doesn't name — or that only appears in a draft you haven't published — can be removed as usual.
+You can't **Remove** a person or role while the line's **published call flow** rings them by name in a **Ring users** step. Removing them would break the whole flow, so Menaia refuses and names the step that chose them, for example "Ring users, During hours". Open the line's [Call flow](#call-flow-and-ai-receptionist) tab, change that step so it no longer rings them, publish, then remove them. A person or role the published flow doesn't name — or that only appears in a draft you haven't published — can be removed as usual.
+
+In the call flow editor, a **Ring users** step that still picks someone who has left the line shows them as a badge — **Someone not on this number anymore** or **A role not on this number anymore** — and someone still on the line who can't take calls there (for example, because they're masked) reads "*name*, can't take calls here". Remove the badge and pick again before you publish.
 </Note>
 
 #### How ringing works
@@ -200,18 +202,14 @@ Set **Opens** and **Closes** for each day, or tick **Closed**. Then click **Save
 
 Every line has these two tabs. **Call flow** opens a visual editor for routing calls on that line — its greeting, phone menu, ringing (including the **Wait before forwarding** time and whether callers are held in a queue), voicemail, missed-call auto-text, and after-hours handling. **AI receptionist** sets up an AI that can answer the line's calls, take messages, qualify leads, and book estimates on the schedule.
 
-The **AI receptionist** tab lets you set:
+The **AI receptionist** tab sets up the receptionist for that line. To start from another line's setup, click **Copy from another number**. The tab has four cards, and **Save Changes** at the bottom saves them:
 
-| Setting | What it does |
+| Card | What you set |
 | --- | --- |
-| **When it answers** | Choose **Off** (the receptionist never picks up), **Answer missed calls** (it steps in when nobody on your team picks up, and outside your business hours it answers right away), or **Answer every call** (it picks up every call immediately, day or night, including after hours and closed days). |
-| **Receptionist name** | How the receptionist introduces itself to callers, for example "Maya". Leave it blank and it introduces itself simply as the receptionist. |
-| **Voice** | The voice callers hear. Click the sample button next to it to listen. Samples always play in English, whatever language you pick. |
-| **Language** | **English** or **Spanish**. Calls use the language you pick. |
-| **Greeting & behavior instructions** | Free text that tells the receptionist how to greet callers and what to do, for example "Greet callers warmly, mention the business name, and offer to take a message or book an estimate." |
-| **Include a recording & AI disclosure in the greeting** | On by default. When on, the greeting tells callers the call may be recorded and that they're speaking with an AI. You can write your own **Disclosure line**, or leave it blank to use the default: "Just so you know, this call may be recorded, and you are speaking with an AI assistant." |
-| **Allowed actions** | Tick what the receptionist is allowed to do on a call: **Take a message**, **Capture the caller as a lead**, and **Transfer to a human**. |
-| **Transfer destination** | Appears when **Transfer to a human** is ticked. Choose **Ring everyone who takes calls** or **Ring specific people**. With **Ring specific people**, pick at least one person before you can save. |
+| **Voice and language** | The **Voice** callers hear (click the sample button to listen) and the **Language**, **English** or **Spanish**. Voice samples always play in English. **Tell callers it is an AI** reads the recording and AI disclosure at the start of the call. Write your own **Disclosure line**, or leave it blank for the default: "Just so you know, this call may be recorded, and you are speaking with an AI assistant." |
+| **Greeting** | **When it answers** isn't set here: the line's call flow decides when the receptionist takes a call, and **Open the call flow** takes you there. **Greeting** is what it reads out before the caller starts talking. Leave it blank to use the default, and use the play button to hear it. |
+| **What it can do** | Turn on **Take a message**, **Qualify the lead**, and **Book an estimate on the schedule**. With booking on, **Book it as** chooses **Draft** (your team confirms drafts on the schedule) or **Published**. **Write the call into the lead** puts the summary, contact details, and next step on the lead record. **Take a payment** is marked **Soon**. |
+| **Hand-off** | **Hand the call to a person when** chooses **The caller asks, or it is stuck**, **Only when the caller asks**, or **Never**. **Transfer to** picks who rings when the call flow has no step after the hand-off; with nobody there, the caller goes to voicemail. **Offer to connect to a person** has the receptionist tell callers, after its greeting, that they can press 1 or ask for a person; if nobody answers, the call comes back to it to take a message. Change **What it says** or leave it blank for the default: "Press 1 or say 'agent' to check if someone is available to speak with you." |
 
 <Note>
 The receptionist draws from your workspace's Meni token balance. If that balance is empty, it can't answer, and the caller goes to voicemail instead. See [AI features and limits](/reference/platform/ai-features-and-limits).
@@ -219,7 +217,7 @@ The receptionist draws from your workspace's Meni token balance. If that balance
 
 After the receptionist handles a call, it shows up in the [inbox](/guides/calls/inbox) as an **AI receptionist answered** entry with a short summary and the full transcript. When it takes a message, captures a lead, or transfers a caller, the people on the line are notified. See [Review calls and voicemails](/guides/calls/browse-and-review-calls#read-a-call-in-a-conversation).
 
-When booking is on, the **What it can do** card on the **AI receptionist** tab lets you set:
+When booking is on, the **What it can do** card also lets you set:
 
 - **Appointment windows** — the arrival windows the AI offers callers.
 - **Service radius** — how far from the branch, in driving miles (1 to 500), the AI will book. The AI asks for the address first; if a caller is farther away, it takes a message instead of booking. Choose **No limit** to book any address.
@@ -261,7 +259,7 @@ Turn on **Show lead source on incoming calls** and, when Menaia knows where a ca
 - A **CallRail** tracking number the caller dialed, when you've connected CallRail. Each tracking number stands for a marketing channel, so the tag tells you which one brought the call. You choose which Menaia lead source each CallRail source maps to on the CallRail page — see [Match CallRail sources to lead sources](/guides/settings/integrations#match-callrail-sources-to-lead-sources).
 - Otherwise, the **Lead source** set on the line the caller reached, from the line's **General** tab (see [General](#general)).
 
-When the caller is already a lead or client whose own lead source differs from the number they dialed, a second grey **Lead source** tag shows it alongside **Called via**, so the person taking the call sees both the number the caller reached and where that person first came from.
+When the caller is already a lead or client whose own lead source differs from the number they dialed, a second grey tag with their own lead source — for example **Google Ads** — shows it alongside **Called via**, so the person taking the call sees both the number the caller reached and where that person first came from.
 
 The switch is on to start. Turning it off hides these tags only: callers and leads still get their lead source either way, and leads you create from those calls keep it.
 
@@ -276,7 +274,7 @@ Turn on **Offer carrier calls** and, when someone on your team calls a customer 
 
 Either way the customer sees your business number, and the call is recorded and logged to the customer just like a call through the app. To place a carrier call, a person needs a mobile number on their profile, because that's the number Menaia rings; if they don't have one, Menaia prompts them to add it first.
 
-The switch is off to start. While it's off, every call goes through the app with no choice offered. The choice only appears when someone is calling from their phone — Menaia in a phone's browser, or the mobile app. On a desktop, calls always go through the app. For how your team uses the choice, see [Call through the app or over your carrier](/guides/calls/use-the-dialer#call-through-the-app-or-over-your-carrier).
+The switch is off to start. While it's off, every call goes through the app with no choice offered. The choice only appears when someone is calling from their phone — Menaia in a phone's browser, or the mobile app. On a desktop or a tablet, calls always go through the app. For how your team uses the choice, see [Call through the app or over your carrier](/guides/calls/use-the-dialer#call-through-the-app-or-over-your-carrier).
 
 ## Port a number
 

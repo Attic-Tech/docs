@@ -31,7 +31,7 @@ A call button is grayed out when you can't call. Hover over it to see why:
 
 When you click a call button, the call screen opens and shows **Calling…**, then **Ringing…**, then a timer once the person answers.
 
-If the person doesn't take the call, you'll see a short message instead of the timer: **Line busy** when they're on another call or decline, or **No answer** when they don't pick up. Neither is an error — just try again later.
+If the person doesn't take the call, a short message tells you why instead of a call error: **Line busy** ("They're on another call or declined. Try again later.") or **No answer** ("They didn't pick up. Try again later."). The mobile app shows the same messages.
 
 ### Call any number from the keypad
 
@@ -42,6 +42,8 @@ To dial a number that isn't tied to a conversation — without starting one firs
 - **Choose which line to call from.** The **Call from** card shows the number the customer will see. When you're on more than one line, click it to pick a different one, grouped by branch. It starts on the number the list is filtered to. See [Which number the customer sees](#which-number-the-customer-sees).
 
 When the number is ready, click the **Call** button (the phone icon) to place the call. The keypad closes and the call screen takes its place. If the call can't go through, the reason shows under the button — for example "Enter all 10 digits." or "You're already on a call. End it first." Some roles call people only from their record and can't dial a raw number; for them the keypad says so instead of placing the call. While your workspace is out of tokens the **Call** button shows a lock; see [When your workspace is out of tokens](#when-your-workspace-is-out-of-tokens).
+
+The mobile app has the same keypad: tap the keypad button at the top of the inbox. There you can also **Paste** a number, and holding the delete key clears what you typed.
 
 ### Call through the app or over your carrier
 
@@ -54,7 +56,7 @@ Either way the customer sees your business number, and the call is recorded and 
 
 To place a carrier call you need a mobile number on your profile, because that's the number Menaia rings. If you don't have one, the confirmation shows **Add mobile number** to add it to your profile first. While Menaia is ringing your phone, the dialog walks you through answering and pressing **1**, and **Cancel call** stops the ring. If you've already answered, the call simply continues on your phone.
 
-On a desktop, calls always go through the app, so there's no choice to make. An admin turns the choice on in [Phone settings](/guides/settings/communications#carrier-calls).
+On a desktop or a tablet, calls always go through the app, so there's no choice to make. An admin turns the choice on in [Phone settings](/guides/settings/communications#carrier-calls).
 
 ### When your workspace is out of tokens
 
@@ -83,7 +85,7 @@ Incoming calls ring you in Menaia on whatever page you're on, as long as Menaia 
 - Click **Accept** to answer. While the call connects, the button changes to **Cancel**.
 - Click **Decline** to stop ringing.
 
-When your workspace has **Lead source on incoming calls** turned on and Menaia knows where the caller came from, a **Called via** tag — such as **Called via Yelp** or **Called via Google Ads** — shows under the caller's name, both as the phone rings and once you're on the call. It names the number the caller reached: a connected CallRail tracking number's source, or the line's own lead source. When the caller is already a lead or client whose own lead source is different, a second grey **Lead source** tag shows alongside it, so you can see both the number they dialed and where that person first came from. An admin controls this from [Phone settings](/guides/settings/communications#lead-source-on-incoming-calls).
+When your workspace has **Lead source on incoming calls** turned on and Menaia knows where the caller came from, a **Called via** tag — such as **Called via Yelp** or **Called via Google Ads** — shows under the caller's name, both as the phone rings and once you're on the call. It names the number the caller reached: a connected CallRail tracking number's source, or the line's own lead source. When the caller is already a lead or client whose own lead source is different, a second grey tag with their own lead source — for example **Google Ads** — shows alongside it, so you can see both the number they dialed and where that person first came from. An admin controls this from [Phone settings](/guides/settings/communications#lead-source-on-incoming-calls).
 
 Who a call rings, and what happens when nobody answers, is set by your admin. See [How ringing works](/guides/settings/communications#how-ringing-works). While you're already on a call, new calls don't ring you.
 

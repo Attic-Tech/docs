@@ -4,10 +4,10 @@ description: "Review every team member's performance bonus one month at a time, 
 icon: "award"
 ---
 
-The **Bonus Report** is where managers review performance bonuses, pay them, and keep a record of what's been paid. It shows the bonus each crew member earned on the jobs that **closed in a given month**, what was taken off, and what's left to pay — one month at a time, across every branch of your company. From here you can open any person's month job by job, export the figures, and mark people as paid.
+The **Bonus Report** is where Admins review performance bonuses, pay them, and keep a record of what's been paid. It shows the bonus each crew member earned on the jobs that **closed in a given month**, what was taken off, and what's left to pay — one month at a time, across every branch of your company. From here you can open any person's month job by job, export the figures, and mark people as paid.
 
 <Note>
-The Bonus Report lives under **Bonus Report** in the **Admin** section of the main navigation, and is available to managers and admins. If you don't see it, your role doesn't have access — that's expected for most team members. Individuals can always see their own bonuses on their **Wallet**. Opening Bonus Report takes you to the **Performance bonus** tab of **Reports**.
+The Bonus Report lives under **Bonus Report** in the **Admin** section of the main navigation, and only **Admins** can open it. If you don't see it, your role doesn't have access — that's expected for most team members. Individuals can always see their own bonuses on their **Wallet**. Opening Bonus Report takes you to the **Performance bonus** tab of **Reports**.
 </Note>
 
 Unlike your **Wallet**, which is personal, the Bonus Report covers **everyone**, in **every branch** — use the branch filter to narrow it to one location.
@@ -19,7 +19,7 @@ When the report opens you're looking at the current month. At the top is a row o
 - **Month** — the month you're viewing, with arrows on either side to step to the previous or next month.
 - **Branch** — defaults to **All branches**. Pick one or more branches to narrow the report.
 - **Crew member** — defaults to **Everyone**. Pick one or more people to focus on.
-- **Status** — filter to a single state: **Open**, **Paid**, **Changed after it was paid**, or **Carries to next month**.
+- **Status** — defaults to **All**. Filter to a single state: **Open**, **Paid**, **Changed after it was paid**, or **Carries to next month**.
 - **Only people with a reduction** — a switch that hides anyone whose bonus had nothing taken off.
 - **Export** and **Mark … as paid** — on the right (see below).
 
@@ -57,16 +57,16 @@ When you've paid out a month, record it so the report keeps your history straigh
 
 <Steps>
   <Step title="Press Mark … as paid">
-    The button reads **Mark *n* as paid**, where *n* is how many people still have something to pay. It settles everyone the table currently shows who can be paid. On a single person's page, use **Mark as paid** for just them.
+    The button reads **Mark *n* as paid**, where *n* is how many people still have something to pay. It settles everyone the table currently shows who can be paid. It doesn't appear on a month from before Menaia started tracking bonuses. On a single person's page, use **Mark as paid** for just them.
   </Step>
   <Step title="Fill in the payment">
-    Choose the **day it was paid** and a **method** — **Payroll**, **Check**, **Transfer**, **Cash**, or **Other**. You can add a **reference** (a payroll run, check number, or transfer ID — it shows on the report) and a private **note**.
+    Set **Paid on** (the day it was paid) and pick a **Method**: **Payroll**, **Check**, **Transfer**, **Cash**, or **Other**. You can add a **Reference** (a payroll run, a check number, or a transfer ID; it shows on the report) and an optional **Note**.
   </Step>
   <Step title="Review who's included">
     Anyone whose month comes to zero or less is left out and noted — there's nothing to pay, and a negative balance carries to the next month. If someone has an earlier open month, that one is settled first.
   </Step>
   <Step title="Confirm">
-    Press **Mark as paid**. Each person's payment is recorded for that month, and the report updates.
+    Press **Mark *n* as paid** (or **Mark as paid** on a single person's page). Each person's payment is recorded for that month, and the report updates. A job that changes later shows up as one line on the next month you haven't paid.
   </Step>
 </Steps>
 
@@ -74,7 +74,7 @@ Once every row shown is paid, the month switches to a paid view with **Paid** (w
 
 ### Undo a payment
 
-A payment that's a person's most recent can be undone. On the table, click **Undo** next to their status; on their own page, use **Undo payment**. Undoing removes the record so you can mark it again.
+A payment that's a person's most recent can be undone, by an Admin. On the table, click **Undo** next to their status; on their own page, use **Undo payment**. Type why you're undoing it (a reason is required) and press **Undo payment**. The month is **Open** again so you can mark it again, and the undone payment stays in the history with your reason.
 
 ## Statuses
 

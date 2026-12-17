@@ -1,0 +1,119 @@
+---
+title: "Statements and payouts"
+description: "Review each person's weekly commission statement, see how every job's commission was worked out, send the statement for them to agree to, and record the payout."
+icon: "file-invoice-dollar"
+keywords: ["commission statement", "statements", "payouts", "record payout", "send statement", "agree", "adjustment", "commission"]
+---
+
+Every week, Menaia puts each person's commission onto a **statement**: one per person, per branch, per week (Monday to Sunday, in the branch's time zone). A statement lists the jobs they earned on, the parts they paid for, the money they hold, and the one balance it all comes down to. You send it, they agree to it (or tell you something is wrong), and you record the payout. Statements cover team members, subcontractors, and lead referrals on a [commission plan](/guides/earnings/commission-plans).
+
+<Note>
+Statements and payouts are **Admin** only. They're on the **Reports** page, for the branch you're working in. If you're viewing all branches, switch to one branch to see its statements. See [Reports](/guides/earnings/reports).
+</Note>
+
+## Open Statements
+
+Go to **Dashboards**, click the **Reports** tab, then choose **Statements**. It opens on this week, with one row per person.
+
+At the top:
+
+- **Dates** — the week you're looking at, with arrows to step a week back or forward. Pick **This week**, **Last week**, **This month**, or **Last month**, or choose your own dates.
+- **Person** — defaults to **Everyone**. Pick one or more people.
+- **Type** — **Everyone**, **Team**, **Subcontractor**, or **Referral**.
+- **Status** — **All**, **Open**, **Sent**, **Agreed**, or **Paid**.
+- **Export CSV** — downloads what's on screen.
+
+The tiles show **You owe**, **They owe you**, and **Paid this week**. Each row shows the **Person**, their **Type**, **Jobs**, **Commission**, **Parts paid back**, **They hold** (money they collected and kept), the **Balance** (**You owe**, **They owe**, or **Even**), and the **Status**. A statement goes from **Open** to **Sent**, **Agreed**, and **Paid**.
+
+<Tip>
+A job is on one statement only. When a job changes after its statement is paid, the difference becomes a line on that person's next statement that isn't paid.
+</Tip>
+
+### Look at other dates
+
+Pick any dates other than one whole week (for example, **This month**) and Statements shows totals instead: one row per person with **Commission**, **Parts paid back**, **They hold**, **Paid**, **Still owed**, and the **Weeks** it covers. Pick a single person to see their weeks one by one. The range can't be longer than a year.
+
+## Read a statement
+
+Click a row to open that person's statement. The top line names their plan and rate, the week, and whether it's been sent (for example, "Not sent yet").
+
+- **Jobs** — each job with its **Date**, **Total**, **Collected** (and how), **Parts**, **Base**, **Rate**, and **Commission**. The base is the total, less sales tax, the card fee, and parts, as the person's plan sets it.
+- For a lead referral, the jobs come in sections: **Leads they sent you**, **Jobs they sent, collected by you**, and **Jobs they sent and already charged**, with **Rate**, **Their cut**, **They hold**, and **Balance**.
+- **Adjustments from earlier weeks** — changes to jobs on statements already paid.
+- The summary card adds it up: **Commission**, the parts they paid for, the cash (or money) they hold, and the bottom line: **You owe** them, they owe you, or **Nothing owed**.
+
+A subcontractor that also sends you leads shows a **Referral** badge, and their jobs both ways land on one balance.
+
+### Open a job
+
+Click a job to see how its commission was worked out: the **Total sold**, what was **Collected**, the **Commission**, and what **The company keeps**. For each person who earns on the job, you see where the base starts, what came off (payment method fees, parts and expenses, subcontractor expenses, sales tax), and how the rate was built (plan rate, self-generated lead, outside working hours, distance, rate tier, discount). Below that are the parts paid back, the money held, and every commission line written so far, with the statement each line is on. A note shows when a rate was changed as the job was closed, and who changed it.
+
+From here an Admin can:
+
+- **Recalculate** — work the job out again as it is today. If it comes out different, the difference is written as new lines. On a job that's closed and paid in full, you confirm first.
+- **Approve the discount** — shown when a discount is taking money off someone's commission. Add an optional note and press **Approve**; the amount comes back. **Undo approval** reverses it.
+- **Add a person** — pay someone who isn't on the job through their role. Pick the **Person**, a **Rate (%)**, the **Plan**, and an optional **Note**, then press **Add to the job**. **Remove from the job** takes them off again.
+- **Adjust this job** — add or take off a fixed amount for one person. Pick the **Type** and the person, enter the **Amount ($)** (for example, -50.00 takes off, 50.00 adds), add a **Note**, and press **Add adjustment**. You can **Remove** an adjustment later; that can't be undone.
+
+Nobody can change their own pay: you can't add yourself to a job or adjust your own commission, and you can't approve (or undo) a discount on a job you earn on. Ask another Admin.
+
+## Send a statement
+
+<Steps>
+  <Step title="Press Send statement">
+    On the statement, press **Send statement**.
+  </Step>
+  <Step title="Check the email">
+    The **Email** field is filled in from the person's record. If there's no email on file, type one, or use **Copy link** and send the link yourself.
+  </Step>
+  <Step title="Send">
+    Press **Send email**. The statement shows as **Sent**, with the date and address it went to.
+  </Step>
+</Steps>
+
+The link opens the statement with no login. If a link went to the wrong person, send again with **Turn off the link sent before** on; the old link stops working.
+
+### What the person sees
+
+The email reads "Your statement for" the week. The link opens their statement in their own words: **Jobs you did** (or **Leads you sent**), any **Changes to earlier jobs**, **Your share**, **Parts you paid for**, **Cash you hold**, and what your company owes them or they owe you. They can press **I agree**, or **Something is wrong** to type what's wrong and **Send** it. Agreeing confirms the jobs and amounts; it doesn't move any money.
+
+Back in Menaia, the statement shows "*Name* agreed to this statement" with the date, or "*Name* says something is wrong" with their message. If the balance changes after they agreed, the statement says so.
+
+## Record a payout
+
+When you've paid the person (or they've paid you), record it.
+
+<Steps>
+  <Step title="Open the payout">
+    On the statement, press **Record payout**. When the person owes you, the button reads **Record payment received**.
+  </Step>
+  <Step title="Fill in the payment">
+    Set **Paid on** and pick a **Method**: **Check**, **Transfer**, **Cash**, **Payroll**, or **Other**. Add a **Reference** (a check number, a transfer ID, or a payroll run; it shows on the statement) and an optional **Note**.
+  </Step>
+  <Step title="Save">
+    Press the button to save. You'll see "Payout *number* recorded".
+  </Step>
+</Steps>
+
+Recording a payout locks the statement's jobs: they can't go on another statement, and a later change to one of them becomes a line on next week's statement. A paid statement is read only. It offers **Download PDF**, **Send copy** (to send the paid statement again), and a **Changed after this payout** card for anything that changed since.
+
+### Undo a payout
+
+An Admin can press **Undo payout** on a paid statement. Type why (a reason is required) and confirm. The statement and its jobs open again, and the undone payout stays in the statement's **Payout history** with your reason.
+
+## Find a payout
+
+The **Payouts** tab on **Reports** lists every statement that was paid, newest first, for the last 60 days. Change the dates, or clear them to see every payout. Each row shows the **Payout** number, **Person**, **Week**, **Jobs**, **Amount**, when and how it was **Paid**, and whether they **Agreed** (or **No reply**). An undone payout is marked **Undone**. Nothing here can be edited; click a row to open its statement.
+
+To find which payout covered a job, type a job, a client, or a payout number in the search box. Each match says who it was paid to and in which payout, or that it's still on an open statement.
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Commission plans" icon="percent" href="/guides/earnings/commission-plans">
+    Set up the plans and rates that statements are built from.
+  </Card>
+  <Card title="Close out a job" icon="clipboard-check" href="/guides/jobs/close-out-form">
+    Record the payment, parts, and commission in one form when a job is done.
+  </Card>
+</CardGroup>

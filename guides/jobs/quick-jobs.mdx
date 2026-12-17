@@ -33,6 +33,16 @@ Quick jobs are available to every workspace. There's no setting to turn them on.
 
 Starting from a lead, project, client, or conversation fills in the client for you. From a conversation with a number no client matches yet, the form opens on **New client** with the name and phone number already filled in.
 
+### Quick job or estimate?
+
+A quick job is for small work done in one visit, like a lockout or a quick repair: the client signs nothing, and the crew prices it when they finish. Menaia says so wherever you book one:
+
+- On the Schedule's job form, the **Quick job** tab opens with "For small work done in one visit, like a lockout or a quick repair. The client signs nothing, and the crew prices it when they finish." and "Bigger job, or should the client sign first? **Create an estimate** instead." The **Existing job** tab reads "For a job that's already sold: the client signed the estimate and the price is set."
+- The quick job form opened from Jobs, a lead, a project, a client, or a conversation shows the same note at the top. **Create an estimate** opens **Create Estimate** with the project or client filled in. The note doesn't show when you edit a quick job that's already booked.
+- **Create New** → **New Quick Job** reads "One visit, priced by the crew when they finish", and the lead's **Quick Job** button and the Jobs page's **+ Quick Job** explain the same in a tooltip.
+
+The mobile app shows the same notes under the **Existing job** and **Quick job** tabs and under **Book quick job**.
+
 ### Fill in the form
 
 <Steps>
@@ -40,7 +50,7 @@ Starting from a lead, project, client, or conversation fills in the client for y
     Search for the client under **Client**, or choose **New client** to add one. A new client needs a contact, an address, and a **Lead source**, then press **Add client**. On the web, pick the **Property address** for the visit, or **Add a new address**. In the mobile app, the client's address on file is used, and you're asked for one only if there isn't one.
   </Step>
   <Step title="Pick the estimate (when booking from a project)">
-    Booking from a project puts the job on that project. Under **Estimate**, pick one of the project's estimates made from scratch that isn't sold yet, or **Start empty** for a new one. Estimates built from your price book aren't listed.
+    Booking from a project puts the job on that project. Under **Estimate**, pick one of the project's estimates made from scratch that isn't sold yet, or **Start empty** for a new one. Estimates built from your price book aren't listed. If you pick an estimate that's been sent but not signed, a warning says the client hasn't signed it yet: booking it as a quick job takes it out of the client portal, so the client can't sign it. You can still book it; to get a signature first, wait until it's signed, then schedule it under **Existing job**.
   </Step>
   <Step title="Set the job type, day, and time">
     **Job type** is optional. Set the **Job Date**, **Start Time**, and **End Time**. On the web, they start on today from 9:00 AM to 10:00 AM, or on the spot you clicked on the calendar.
@@ -62,7 +72,7 @@ The crew lead can only finish a quick job once its event is published. If you sa
 
 ## Finish a quick job
 
-When the work is done, the crew lead adds what they did and finishes the job. That sets the price and counts the sale.
+When the work is done, the crew lead adds what they did and finishes the job. That sets the price and counts the sale. Commission on the job is counted at the finish too, not at the booking; see [Commission plans](/guides/earnings/commission-plans#pays-on). Until the job is finished, its estimate's status can't be changed by hand.
 
 <Steps>
   <Step title="Open Finish quick job">
@@ -100,8 +110,8 @@ By default, finishing doesn't change the job's status. To move it on automatical
 | --- | --- |
 | No **Quick Job** button or **New Quick Job** item | Your role can't book quick jobs. Admin, Ops Manager, Sales Admin, Sales Member, and Client Coordinator can. Crew Leader and Crew Member can't. In the mobile app and in Communications on the web, you also need access to the **Schedule**. |
 | No **Quick job** tab on the Schedule's **Schedule New Job** form | Same reason: the form opens as the plain job form. |
-| "This project already has a sold estimate" | The project already has a sold job. Book the quick job from the client instead, so it gets its own project. |
-| "This project already has an active job" | The project already has a job underway. Book from the client instead. |
+| "This project already has a sold estimate. Schedule it from the calendar under Existing job." | The project already has a sold job. Schedule that job from the calendar under **Existing job**, or book the quick job from the client instead, so it gets its own project. |
+| "This project already has an active job. Schedule its next visit from the calendar under Existing job." | The project already has a job underway. Schedule its next visit under **Existing job**, or book from the client instead. |
 | "Pick a branch in the sidebar to create." | You're viewing all branches. Pick one branch first. |
 | No **Finish quick job** button | On the web, only the job's crew lead and people who can edit estimates can finish it. In the mobile app, only the job's crew lead sees the button. |
 | "Publish the job event before finishing the job." | The quick job is still a draft. Publish its event first. |
