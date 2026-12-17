@@ -145,7 +145,7 @@ Change what you need, then click **Save Changes** at the bottom of the tab. A me
 Workspaces in the call flow beta also see these on the **General** tab:
 
 - **Greeting, voicemail, forwarding and auto-text** with an **Open call flow** button, because all call routing for the line lives in its call flow.
-- A **Call recording** card with **Record incoming calls** and **Record outgoing calls** for this line. Callers hear "This call may be recorded for quality and training purposes." before they're connected.
+- A **Call recording** card with **Record incoming calls** and **Record outgoing calls** for this line. Incoming callers hear "This call may be recorded for quality and training purposes." before they're connected, and people you call hear the shorter "This call is recorded." when they answer.
 - A **Call intelligence** card with **Transcribe recorded calls** (a transcript for every recorded call, with each part labeled by who said it — the customer, a teammate, or the AI receptionist — when the call's two sides were recorded separately; recording must be on for that direction) and **AI call summary** (a short summary and next steps from the transcript; needs transcription on). These use Meni tokens.
 
 ### People
@@ -329,10 +329,8 @@ These are two separate cards. Turn one on to record every call in that direction
 
 It's best practice, and required in some regions, to tell people a call is recorded. Each card has a **Custom message (optional)** box for this:
 
-- **Incoming**: callers hear the message as soon as they call in.
-- **Outgoing**: the person you call hears it when they answer, before they're connected.
-
-If you leave the box blank, callers hear the default message: "This call may be recorded for quality and training purposes."
+- **Incoming**: callers hear the message as soon as they call in. Leave the box blank to use the default: "This call may be recorded for quality and training purposes."
+- **Outgoing**: the person you call hears it when they answer, before they're connected. Leave the box blank to use the shorter default: "This call is recorded."
 
 ### After-hours behavior
 
