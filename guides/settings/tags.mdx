@@ -7,7 +7,7 @@ icon: "tag"
 **Tags** are short, reusable labels you create once and then attach to records to group and organize them — for example to flag a referral, a priority lead, or where a project stands. Each tag has a **type** that decides what it can label: **Lead** tags go on leads, **Project** tags go on projects, and **Event** tags go on calendar events — lead visits, job days, and tasks on the Schedule. **Event** tags are the only ones that can carry a **color** and an **icon**. You manage the master list of tags from **Settings**, and your team applies them out in the workspace.
 
 <Note>
-Tags settings live in the admin **Settings** area, so creating, editing, and deactivating tags is available to admins. Once a tag exists, anyone on your team who works with the records it applies to can apply it.
+The Tags page lives in the admin **Settings** area, so managing the master list — renaming a tag or deactivating one — is available to admins. Creating a new tag is more open: as well as admins, Ops Managers, Sales Admins, Sales Members, and Client Coordinators can add one on the spot while tagging a record, on the web or in the mobile app, without coming to Settings. Crew Leaders and Crew Members can't. Once a tag exists, anyone on your team who works with the records it applies to can apply it.
 </Note>
 
 ## Open the Tags page
@@ -74,11 +74,11 @@ Your workspace starts with three built-in event tags — **Client Confirmed** (a
 
 ## Create an event tag while scheduling
 
-You don't have to come to Settings first to make an **Event** tag. If you can manage tags, you can create one without leaving a calendar entry — a lead visit, a job day, or a task — right from its **Tags** field:
+You don't have to come to Settings first to make an **Event** tag. If your role can apply tags, you can create one without leaving a calendar entry — a lead visit, a job day, or a task — right from its **Tags** field:
 
 <Steps>
   <Step title="Type a name no tag has">
-    In the entry's **Tags** field, type the label you want. When nothing on your list matches, a **Create tag "…"** row appears at the bottom of the dropdown. (For anyone who can't manage tags, the field only searches the tags an admin has already created.)
+    In the entry's **Tags** field, type the label you want. When nothing on your list matches, a **Create tag "…"** row appears at the bottom of the dropdown. (A role that can't create tags only searches the ones that already exist, with no such row.)
   </Step>
   <Step title="Open the Create Tag dialog">
     Click that row, or press **Enter**, to open the **Create Tag** dialog. The name is filled in for you and the **Type** is fixed to **Event** — calendar tags are always Event tags — so you only add an optional color and icon. A preview shows the tag on a calendar card and as it appears in the Tags dropdown.
@@ -133,7 +133,7 @@ There is no permanent delete for tags. Deactivating is the intended way to retir
 
 ## Apply tags to a lead
 
-Creating tags in Settings just builds the menu. Your team applies them while working a lead:
+Your team applies tags while working a lead, and can add a new one without leaving the record:
 
 <Steps>
   <Step title="Open a lead">
@@ -141,6 +141,9 @@ Creating tags in Settings just builds the menu. Your team applies them while wor
   </Step>
   <Step title="Use the Tags selector">
     Find the **Tags** field, start typing to search your active tags, and pick the ones that apply. You can attach several at once, and changes save on their own.
+  </Step>
+  <Step title="Create a tag you don't have yet">
+    If your role can apply tags and you type a name no tag has, a **Create tag "…"** row appears at the bottom of the list. Pick it to create that **Lead** tag and attach it to the lead at once — it joins the workspace's tags like any other. (Project tags work the same way from a project's **Tags** field.)
   </Step>
 </Steps>
 

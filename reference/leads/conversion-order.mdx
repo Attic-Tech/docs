@@ -43,6 +43,8 @@ The result is a linked client, project, and property.
 
 The lead's primary contact (name, email, phone) is carried over to the new client. Conversion reuses that same contact rather than creating a second one, so the contact's identity is preserved from lead to client.
 
+The lead's **secondary contacts** (a spouse, a tenant, a property manager) are carried over to the client as well — but only when conversion creates the project for the first time (see Rule 7).
+
 If the lead has no primary contact, conversion stops with an error ("Lead does not have a primary contact."). The project's primary contact is later set from the client's primary contact (Rule 7).
 
 **Worth knowing:** First name is optional when you capture a lead, but conversion requires the primary contact to have a **first name** (and a last name). If the primary contact has no first name, conversion fails — fill it in on the lead before publishing the appointment.
@@ -78,6 +80,7 @@ When a new project is created:
 - The client is re-checked (must still exist, be in the same organization, not be deleted, and have a primary contact).
 - The project name is the name you provided, or a fallback of `{First Last} - {date}`.
 - The project's primary contact comes from the client's primary contact, along with the organization, client, property, branch, and lead.
+- The lead's **secondary contacts** carry over too: each is added to the client and listed on the new project. Someone the client already has is reused instead of being added twice — matched to an existing client contact by the same email or phone — and if that reused person has no company on file yet, the lead contact's company fills it in. The project's own primary contact is never also listed as a secondary. This carry-over happens **only when the project is first created**, so re-publishing a lead never brings back a contact someone later removed from the project.
 
 ## Rule 8 — Publishing and conversion are all-or-nothing
 

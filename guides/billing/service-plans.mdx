@@ -1,0 +1,152 @@
+---
+title: "Service plans"
+description: "Set up recurring maintenance plans, sell them on the spot or on a proposal, and keep track of their visits, billing, renewals, and cancellations."
+icon: "repeat"
+---
+
+A **service plan** is a maintenance membership that a homeowner pays for on a schedule, such as a yearly AC tune-up billed monthly. Each plan belongs to one client project. It includes the visits you set up, bills by autopay or by invoice, and keeps billing until the homeowner cancels. Depending on how you set it up, it renews every 6, 12, or 24 months, or never needs renewing.
+
+<Note>
+Service plans run on **Menaia Pay**, so they're only available once [Menaia Pay](/guides/settings/menaia-pay) is connected. See [Feature availability](/reference/platform/feature-availability#service-plans). Service plans are in the web app only. The mobile app doesn't show them.
+</Note>
+
+## Who can do what
+
+- **Admins** set up the plans your company sells, under **Settings → Service Plans**.
+- **Admins**, **Ops Managers**, **Sales Admins**, **Sales Members**, and **Client Coordinators** can open the **Service Plans** page, sell plans, book and skip visits, change a plan's billing, and cancel a plan.
+- Refunding money when you cancel a plan also takes permission to record payments.
+
+## Set up a plan
+
+Go to **Settings → Service Plans** to see the plans your company sells, with their billing options, visits per year, active clients, and status. Click **New plan** to add one, or open a plan to edit it. Each row's menu also has **Duplicate**, **Change renewal price**, and **Archive** (or **Restore**).
+
+A plan has these sections:
+
+<Steps>
+  <Step title="Basics">
+    Enter the **Plan name** and a **Description**. The description is shown to homeowners on proposals, the sign-up page, and their portal. Turn **Active** off to archive the plan. Archived plans can't be sold, but clients already on them keep billing.
+  </Step>
+  <Step title="Term">
+    Choose how long the plan runs before it renews:
+
+    - **6 months** — renews automatically every 6 months.
+    - **12 months** — renews automatically every year.
+    - **24 months** — renews automatically every 2 years.
+    - **Forever** — never renews. It bills on the client's schedule until they cancel.
+
+    A 6-month plan can't bill **Yearly**, and a Forever plan can't be paid with **One upfront payment**. Picking one of those terms turns that billing option off.
+  </Step>
+  <Step title="Billing options">
+    Turn on each option you offer and set its price: **Monthly**, **Quarterly**, **Every 6 months**, **Yearly**, or **One upfront payment**. One upfront payment covers the whole term. Each client gets one option, picked by the seller or by the homeowner on a proposal.
+
+    Under **Extra coverage**, add a charge for when a client has more than the plan covers, such as a second AC unit. Click **Add extra** for each one, up to 10, and give it a **Name** and a **Price** per month. The seller picks how many of each a client gets.
+  </Step>
+  <Step title="Payment">
+    Choose how members can pay:
+
+    - **Allow autopay** — after signing, the client adds a card (or a bank account, when enabled) on Stripe's secure page, and each charge is taken automatically.
+    - **Allow pay by invoice** — Menaia emails the project's primary contact an invoice each period with a link to pay online. You can record checks and cash on the invoice.
+  </Step>
+  <Step title="Included visits">
+    Click **Add visit** for each visit the plan includes. Give each one a **Visit name**, a **Task type**, an **Est. duration**, and a **Checklist** that's copied to the tech's task. Under **When**, choose:
+
+    - **Fixed month** — every year in the month you pick.
+    - **Every N months from plan start**.
+    - **Anytime during the term** — a number of times per term, booked whenever suits.
+
+    Under **Unused visits at end of term**, choose **Expire** or **Carry over**. Carried-over visits roll over once, into the next term.
+  </Step>
+  <Step title="Terms">
+    Write the terms homeowners accept when they sign up. In **Cancellation policy**, you can write your own cancellation text. It replaces the default "There's no cancellation fee." Leave it empty to keep the default.
+
+    Under **Added automatically**, you see the lines Menaia adds for you from the plan's settings: how the plan renews (or that it has no end date), how to cancel and when coverage ends, what happens to unused visits, and the 3-business-day right to cancel for in-home sales.
+  </Step>
+  <Step title="Tax">
+    Turn on **Charge sales tax** if plan charges carry tax. The rate comes from the project's address, the same as on estimates and invoices.
+  </Step>
+  <Step title="Proposals">
+    Turn on **Suggest this plan in new proposals** to have new proposals come with this plan offered. Only one plan can be suggested at a time.
+  </Step>
+</Steps>
+
+Click **Save**. A new plan can be sold right away.
+
+<Note>
+Each save publishes a new **version** of the plan, and only new sales get it. Clients already on the plan keep the terms, visits, and prices they signed. To give a client the new version, cancel their plan and sell them the plan again. To raise what existing clients pay, use **Change renewal price** and **Apply at next renewal**. Each plan then renews at the new prices. An extra the seller sold at a custom price keeps that price.
+</Note>
+
+## Sell a plan
+
+You can sell a plan on its own or add it to a proposal.
+
+### On its own
+
+Click **Sell a plan** on the **Service Plans** page and pick the client and project. Or, on a project, open **Create New** and choose **New Service Plan**. Then fill in the **New Service Plan** panel:
+
+<Steps>
+  <Step title="Pick the plan and billing">
+    Choose the **Plan** and a **Billing option**. A line under the plan says how long it runs, for example **24-month term · renews automatically** or **Forever · never renews, bills until the client cancels**. If the plan has extra coverage, set how many of each extra the client gets. You can also change an extra's monthly price for this client. It then shows a **Custom price** badge and a **Use $…** link to put the price back.
+  </Step>
+  <Step title="Set the start and visits">
+    Choose the **Start Date**. If you're at the house today, you can tick **Count today's visit** as one of the plan's visits. Under **Visits from the plan**, **Change** moves fixed-month visits to other months for this client.
+  </Step>
+  <Step title="Choose how they pay and sign">
+    Under **How they pay**, choose **Autopay** or **Invoice each period**, from the options the plan allows. Under **Signing**, choose one:
+
+    - **Sign here on this device** — hand the screen to the homeowner to read the terms and sign. This counts as an in-home sale, so they can cancel within 3 business days for a full refund.
+    - **Create sign link** — Menaia gives you a link to copy into a text or email. Menaia never sends it for you. The link stays open for 30 days. If the homeowner doesn't sign by then, the offer is canceled and nothing is billed.
+  </Step>
+</Steps>
+
+Until the homeowner signs, the plan shows as waiting for their signature. On the plan you can **Copy sign link**, **Copy card link** (for autopay plans waiting on a card), or **Cancel offer**.
+
+### On a proposal
+
+Add a plan to a proposal with **Add service plan**, and choose which billing options the homeowner can pick. See [Offer a service plan](/guides/proposals/edit-notes-price-display#offer-a-service-plan). The homeowner adds the plan and picks how to pay before they sign. See [what the customer sees](/guides/proposals/client-view#adding-a-service-plan). A plan sold on a proposal uses autopay when the plan allows it. Otherwise it's billed by invoice.
+
+## What the homeowner sees and signs
+
+The sign page shows the plan, its price and any extra coverage, **What's included**, the **First charge** (or **First invoice**), when the plan renews (or **No end date** for a Forever plan), and the full **Terms**. To sign, the homeowner clicks **Review & sign**, ticks the box agreeing to how the plan renews and bills, types their full name, signs, and clicks **Sign**.
+
+- **Autopay** — the homeowner then clicks **Add a card or bank account** and adds a payment method on Stripe's secure page. The plan starts once the first charge goes through.
+- **Invoice each period** — the first invoice is emailed to them.
+
+After signing, the homeowner gets a welcome email with the signed terms attached, and they can download the signed terms from the sign page. The seller and your Admins are notified that the plan was signed. In the [client portal](/guides/projects/client-portal), the **Plan** tab shows the plan, its visits, and its payments.
+
+## Track plans
+
+Open **Service Plans** from the main navigation. It has four tabs:
+
+- **All plans** — every plan with its client, project, **Status** (**Pending**, **Active**, **Past due**, **Canceled**, or **Expired**), billing, next charge, next visit, renewal date (**Until canceled** for a Forever plan), and who sold it.
+- **Visits due** — visits that are due to be booked. Use **Assign day** to book one. This creates a task of the visit's task type on the schedule. You can also **Skip** a visit, then **Restore** it later. When a visit is due, Menaia emails the homeowner that your office will call to book it.
+- **Renewals** — plans renewing in the next 30 days, with their price and whether the renewal notice was sent. Homeowners get their renewal notice automatically 30 days ahead. A Forever plan shows **Not needed · Forever** unless its price or billing is changing.
+- **Billing issues** — failed charges, unpaid plan invoices, and cards that expire soon, each with its next step. From here you can **Record payment** for a check or cash, or **Copy update-card link** to send the client.
+
+Each project with a plan also has a **Service Plan** tab. It shows the plan's billing, price, start and renewal dates, terms version, next charge, and payment method. It also shows this term's visits (or this plan year's for a Forever plan) and the plan's **Billing history**. Use **Mark as done** for a visit done during other work at the house, and **Change visit months for this client** to move visits that aren't booked yet.
+
+## How billing works
+
+- **Autopay** charges the client's card or bank account on their billing schedule. If a charge fails, the client is emailed a link to update their card, and Stripe tries again. If the last try fails, the plan goes **Past due** and its visits are on hold until it's paid.
+- **Invoice each period** emails a plan invoice each period. A plan invoice that's 14 days or more past due puts the plan **Past due**, with visits on hold. An unpaid renewal invoice ends the plan 30 days after it was due.
+- When a plan goes **Past due**, the seller and the branch's Admins are notified.
+- Plan invoices show in **Invoices** with a **Service plan** badge. See [Browse invoices](/guides/billing/browse-invoices).
+
+To change how a plan bills, click **Change billing option** on the project's **Service Plan** tab and pick another of the plan's billing options or ways to pay. The change takes effect at the next date both options share, or at the renewal. There's no proration. To move a client to a different plan, cancel this one and sell the new one.
+
+## Cancel a plan
+
+Homeowners cancel by calling your office. On the project's **Service Plan** tab, click **Cancel plan**:
+
+<Steps>
+  <Step title="Choose when it ends">
+    Under **When**, choose **End of current period**, which keeps the plan and its booked visits active until the paid period ends, or **Today**, which ends it now.
+  </Step>
+  <Step title="Choose whether to refund">
+    **Refund the unused part** is only available when the plan ends today, and **No** is the default, per the signed terms. If the plan was sold in the home and you're still within the 3-business-day window, it ends today with a full refund, with no fee. If part of a refund was paid by check or cash, Menaia tells you how much to return by hand.
+  </Step>
+  <Step title="Choose which booked visits to keep">
+    For each booked visit, choose whether to keep it.
+  </Step>
+</Steps>
+
+Click **Cancel plan** to confirm. The homeowner is emailed when coverage ends, the final charge or refund, and what happens to their booked visits.

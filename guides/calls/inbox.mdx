@@ -52,7 +52,9 @@ Each list has a search box. Type part of a contact's name or phone number to nar
 While number blocking is turned on, conversations from a [blocked number](/guides/settings/communications#blocked-numbers) don't appear on any tab, and their unread messages aren't counted in the **Communications** badge. A number is blocked when someone adds it to **Blocked Numbers** in Communications settings or marks it as spam from a conversation (see [Mark a number as spam](#mark-a-number-as-spam)). Unblock it to see the conversation again.
 </Note>
 
-Each conversation in the list shows the contact's name (or their number if nobody matched), when the last activity happened, a preview, and an unread count. An icon marks conversations whose latest activity was a call, a missed call, a blocked call, or a voicemail. A small **Auto** tag marks a text Menaia sent automatically, such as a [missed-call auto-text](/guides/settings/communications#missed-call-auto-text).
+Each conversation in the list shows the contact's name (or their number if nobody matched), when the last activity happened, a preview, and an unread count. An icon marks conversations whose latest activity was a call, a missed call, a blocked call, or a voicemail. A small **Auto** tag marks a text Menaia sent automatically, such as a [missed-call auto-text](/guides/settings/communications#call-flow-and-ai-receptionist). When Menaia knows where a conversation came from — a call tracker, a marketplace, or an ad line a tracked call rang — a **Source** chip on the row names it, the same source shown in the open conversation's header, even before it becomes a lead. The mobile app's inbox rows show it too.
+
+When a number belongs to one of your own people — a teammate, or a [subcontractor](/guides/settings/subcontractors) you've saved — the conversation is named after that person and carries a **Team** or **Sub** tag beside the name, so you can tell a call or text from your own team apart from a customer's. The tag shows wherever the conversation appears: the **All**, **Messages**, **Calls**, and **Voicemails** lists, the conversation header, and the incoming-call screen. Any client or lead that happens to share the number stays linked as before, and a teammate or subcontractor is never flagged **Not a lead yet**. A teammate whose account has been blocked no longer counts as one of your people. The tags show the same way in the mobile app.
 
 <Note>
 If your role sees only the clients you work on (**Sales Member** or **Crew Leader**), the inbox shows conversations, calls, voicemails, and recordings only with the contacts of **your clients, leads, and projects** — on top of which phone lines you're on. A number that no client or lead is attached to stays visible to the team until someone else answers it, and you always keep the calls you personally made or answered.
@@ -102,6 +104,8 @@ The **Calls** tab has no number switcher — filter it by line with the **Line**
   </Step>
 </Steps>
 
+To call a number straight away without starting a conversation, use the **Keypad** button next to **New**. See [Call any number from the keypad](/guides/calls/use-the-dialer#call-any-number-from-the-keypad).
+
 <Note>
 If your workspace has run out of Meni tokens, **Start conversation** on the **New Number** tab shows a lock instead. Clicking it explains "Calls and texts are paused until your workspace gets more tokens." and offers a way to top up. Picking an existing contact still opens the conversation, where the message box shows the same lock. See [Meni tokens](/reference/platform/ai-features-and-limits#meni-tokens-power-ai-features).
 </Note>
@@ -116,7 +120,11 @@ On the wider desktop layout the conversation opens beside the list. Drag the div
 
 ### The header
 
-The header shows the contact's name and number. If you open a blocked number's conversation, for example from a link, a **Blocked** badge sits next to the name. Alongside you'll find:
+The header shows the contact's name and number, with a **Team** or **Sub** tag when the number belongs to one of your own people. If you open a blocked number's conversation, for example from a link, a **Blocked** badge sits next to the name.
+
+Next to the name, a **Source** field shows where the conversation came from — even before it becomes a lead. It names the source as a tag (an ad line, a call tracker, or a marketplace such as **Thumbtack** or **Yelp**) and, where it helps, how it reached you — for example "via CallRail tracking number (855) 710-5611" or "via" the line a tracked call rang. When nothing identifies where the conversation came from, the field reads **Not tracked**, so it always sits in the same place. This is the same source Menaia shows while the phone rings — see [Lead source on incoming calls](/guides/settings/communications#lead-source-on-incoming-calls).
+
+Alongside you'll find:
 
 - **Call**: calls this person. See [Make and take calls](/guides/calls/use-the-dialer).
 - **View Client Page**: opens the client this number belongs to. When the number doesn't match a client but a call in the conversation is tied to a lead, this button becomes **View Lead** and opens that lead — including when the lead is on an earlier call rather than the most recent one, so a repeat caller's conversation still links to their lead. It's grayed out, with "No client is linked to this number yet", only when there's neither a matching client nor a linked lead.
@@ -139,7 +147,7 @@ Click the **Details** button (the panel icon) in the header to open the conversa
 - The **Client** this number belongs to, with a **View Client Page** link — or a **Lead** section when the caller is, or could be, a lead, with **Create New Lead** and **Link to existing** when they aren't a lead yet.
 - **Notes** — a running list of notes your team keeps on this conversation. Only your team sees them. Type a note and click the **+** (or press Cmd/Ctrl+Enter) to add it. You can edit your own notes, and the author or an admin can delete one. If you create or link a lead from **Details**, the notes move to that lead.
 
-Just below the header, a **Tags** row labels the conversation. Click **Add tag**, then search your workspace's **Lead** tags and pick the ones that fit; admins can also create a new tag right there. These are the same tags a lead uses, so they carry over if the caller becomes a lead. Anyone who works the inbox can add or remove them, except **Crew Leaders**, who don't see the **Tags** row or the **Tag** filter.
+Just below the header, a **Tags** row labels the conversation. Click **Add tag**, then search your workspace's **Lead** tags and pick the ones that fit; if a tag you want doesn't exist yet, type its name and pick the **Create tag "…"** row to add it right there. These are the same tags a lead uses, so they carry over if the caller becomes a lead. Anyone who works the inbox can add, remove, or create them, except **Crew Leaders**, who don't see the **Tags** row or the **Tag** filter.
 
 ### Mark a number as spam
 
@@ -155,7 +163,8 @@ Type in the message box and press **Enter** to send. Press **Shift+Enter** for a
 
 - **Photos.** Click the paperclip to attach up to 10 images (JPEG, PNG, or GIF, up to 5 MB each). Wait for them to finish uploading before you send.
 - **The From line.** When a conversation is tied to one of your numbers, a **From** line above the message box shows that number with a lock. Hover over it to see why: the customer wrote to that line, so the conversation stays locked to it, and calls you place from the conversation go out on it too.
-- **Failed texts.** If a text doesn't go through, it's marked **Failed**. Click **Retry** to send it again.
+- **Long messages.** There's no length limit. Phone carriers deliver a long text in segments, and curly quotes, long dashes, and similar punctuation from a phone keyboard are sent as their plain versions so a text takes fewer segments. A very long message (more than about 1,600 characters) goes out as several texts instead, broken at a paragraph, line, sentence, or word so no word is cut, and they arrive in order. Each part shows as its own message in the thread, with its own delivery status, and any photos ride on the first one.
+- **Failed texts.** If a text doesn't go through, it's marked **Failed**. Click **Retry** to send it again. When a long message went out in parts and one part fails, the parts after it are marked **Failed** without being sent — so the customer never gets the end of a message whose start didn't go — and **Retry** sends them in order.
 - **Out of tokens.** On workspaces that use token billing, outbound texting pauses when the balance runs out. The send button becomes a lock; clicking it — or pressing **Enter** — explains "Calls and texts are paused until your workspace gets more tokens." and offers a way to top up. **Retry** on a failed text locks the same way, since a retry is a fresh send. Your draft stays in the box, and texting resumes once an Admin tops up the balance. See [Meni tokens](/reference/platform/ai-features-and-limits#meni-tokens-power-ai-features).
 
 ### Use the command menu
@@ -270,7 +279,7 @@ You only get these for conversations your role lets you read, and only if you've
 | Open Communications, read and send texts, mark conversations unread, use snippets and AI drafts, filter and save views, add conversation notes | Every role except Crew Member |
 | Tag a conversation, or filter by tag | Every role except Crew Leader and Crew Member |
 | Mark a number as spam, or unblock one you marked | Every role that works the inbox's texts or calls |
-| Create a tag from a conversation | Admin |
+| Create a tag from a conversation | Every role except Crew Leader and Crew Member |
 | Delete a voicemail | Admin, Ops Manager, Sales Admin, Client Coordinator |
 | Turn on texting | Admin |
 | Create a lead from a marketplace conversation | Admin, Sales Admin, Ops Manager, Client Coordinator |

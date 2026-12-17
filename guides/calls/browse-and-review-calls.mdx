@@ -13,7 +13,7 @@ Calls live in [Communications](/guides/calls/inbox), which is available to every
 
 ## Find a call
 
-Open **Communications** and click the **Calls** tab. It shows a table of individual calls, newest first. Each row has the **Caller**, the **Call** outcome (answered, missed, no answer, or voicemail), the **Direction** (**Inbound** or **Outbound**), who it was **Handled by** (a teammate or the AI receptionist), the **Line**, and the **Date** with the time the call started — for example "Yesterday 11:55 AM".
+Open **Communications** and click the **Calls** tab. It shows a table of individual calls, newest first. Each row has the **Caller**, the **Relationship** (a **Team** or **Sub** tag when the caller is one of your own people — a teammate or a subcontractor — and otherwise blank), the **Call** outcome (answered, missed, no answer, or voicemail), the **Direction** (**Inbound** or **Outbound**), who it was **Handled by** (a teammate or the AI receptionist), the **Line**, the **Lead source** (the linked lead's own source, a dash when there's none), and the **Date** with the time the call started — for example "Yesterday 11:55 AM".
 
 - **Search** by contact name or phone number. You can type the number in any format — with spaces, dashes, parentheses, or a leading `+` — and Menaia still matches it.
 - **Filter** the table by **Status**, **Direction**, **Date**, **Tag**, **Handled by**, or **Line**, and save a set of filters as a view. See [Filter the list](/guides/calls/inbox#filter-the-list).
@@ -32,7 +32,9 @@ Each call shows as an entry in the conversation:
 | **Missed call** | This person called and nobody answered. Has a **Call back** button. |
 | **Blocked call** | The number is on your blocked list, so the call didn't ring. See [Blocked numbers](/guides/settings/communications#blocked-numbers). |
 | **Transferred to** | The call was transferred to a teammate. |
-| **AI receptionist answered** | The [AI receptionist](/guides/settings/communications#ai-receptionist) took the call. The entry shows a tag for what it did (**Message taken**, **Lead captured**, **Transferred**, **Booked**, or **No action**), a short summary, and **View transcript**, which opens the full back-and-forth between the caller and the receptionist. |
+| **AI receptionist answered** | The [AI receptionist](/guides/settings/communications#call-flow-and-ai-receptionist) took the call. The entry shows a tag for what it did (**Message taken**, **Lead captured**, **Transferred**, **Booked**, or **No action**), a short summary, and **View transcript**, which opens the full back-and-forth between the caller and the receptionist. |
+
+Each call entry ends with an **(i)** button labeled **Call details**. Open it for the call's **Line**, how an incoming caller reached you (**Called via** a lead source or CallRail tracking number), the linked lead or client's own **Lead source** when it differs from that, and a **Linked to** link that opens the lead or client the call is tied to. Rows with nothing to show are left out, and a call with no details to list shows no **(i)**. In the mobile app, the same info icon opens a sheet with these details, plus **Placed by** on outgoing calls.
 
 If your workspace records calls and you have access to a line's recordings, a completed call shows a player so you can listen to the recording right in the conversation. See [who can hear recordings](/guides/settings/communications#people).
 
@@ -59,7 +61,7 @@ When a call to one of your lines goes unanswered, everyone on that line who can 
 
 Depending on your workspace's settings, a missed caller may also:
 
-- **Get a text back automatically.** It appears in the conversation with an **Auto** tag. See [Missed-call auto-text](/guides/settings/communications#missed-call-auto-text).
+- **Get a text back automatically.** It appears in the conversation with an **Auto** tag. See [Call flow and AI receptionist](/guides/settings/communications#call-flow-and-ai-receptionist).
 - **Leave a voicemail.** It appears in the conversation and on the **Voicemails** tab.
 
 ## Listen to voicemails
@@ -84,7 +86,7 @@ When a call comes in or goes out, Menaia connects it to the contact with that ph
   </Step>
 </Steps>
 
-If the caller isn't in Menaia yet, click **Create New Lead** in the same menu. The **Create Lead** form opens with the caller's number filled in, and the call is linked to the new lead when you save it. If **Link to existing** doesn't appear, no lead, client, or project has a contact with this number.
+If the caller isn't in Menaia yet, click **Create New Lead** in the same menu. The **Create Lead** form opens with the caller's number filled in (its **Lead source** starts empty when the caller is already a lead or client, rather than taking the line's source), and the call is linked to the new lead when you save it. If **Link to existing** doesn't appear, no lead, client, or project has a contact with this number.
 
 <Tip>
 Link calls to the project they're about. Linked calls show up on the project's **Recent Calls** card, so anyone opening the project can see the latest conversations with the customer.

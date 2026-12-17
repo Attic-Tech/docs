@@ -2,7 +2,7 @@
 title: "Make and take calls"
 description: "Call customers from Menaia, answer incoming calls in your browser, put callers on hold, bring in or transfer to a teammate, and control when calls ring you."
 icon: "phone-volume"
-keywords: ["make a call", "call a client", "answer a call", "incoming call", "decline call", "hold", "mute", "transfer a call", "warm transfer", "cold transfer", "add someone to a call", "three-way call", "keypad", "call recording", "availability", "unavailable", "on a call", "calls not ringing", "microphone", "out of tokens", "calls paused", "call button locked"]
+keywords: ["make a call", "call a client", "answer a call", "incoming call", "decline call", "hold", "mute", "transfer a call", "warm transfer", "cold transfer", "add someone to a call", "three-way call", "keypad", "call recording", "availability", "unavailable", "on a call", "calls not ringing", "microphone", "out of tokens", "calls paused", "call button locked", "line busy", "no answer", "didn't pick up", "declined", "call not taken", "carrier call", "call over carrier", "ring my phone", "app or carrier", "call from my phone"]
 ---
 
 Menaia has a built-in phone. You call customers from their conversation, answer incoming calls right in your browser, and hand calls to teammates without switching apps. Calls use your workspace's business numbers, so customers see your business, not your personal cell.
@@ -13,12 +13,13 @@ Calling is available to every role except **Crew Member**, once texting is set u
 
 ## Place a call
 
-Calls start from a call button in [Communications](/guides/calls/inbox):
+Calls start from [Communications](/guides/calls/inbox):
 
 - The **Call** button in a conversation's header.
 - **Call back** on a missed call or a voicemail in a conversation.
+- The **Keypad** button at the top of the inbox lists, to call any number — or someone on file by name — without opening a conversation. See [Call any number from the keypad](#call-any-number-from-the-keypad).
 
-To call someone you haven't talked to yet, start a conversation first. Click **New**, pick the contact or type the number on the **New Number** tab, then use the **Call** button in the header. See [Start a new conversation](/guides/calls/inbox#start-a-new-conversation).
+To call someone you haven't talked to yet, you can start a conversation first. Click **New**, pick the contact or type the number on the **New Number** tab, then use the **Call** button in the header. See [Start a new conversation](/guides/calls/inbox#start-a-new-conversation). Or, when you just want to place the call, use the keypad.
 
 A call button is grayed out when you can't call. Hover over it to see why:
 
@@ -30,9 +31,36 @@ A call button is grayed out when you can't call. Hover over it to see why:
 
 When you click a call button, the call screen opens and shows **Calling…**, then **Ringing…**, then a timer once the person answers.
 
+If the person doesn't take the call, a short message tells you why instead of a call error: **Line busy** ("They're on another call or declined. Try again later.") or **No answer** ("They didn't pick up. Try again later."). The mobile app shows the same messages.
+
+### Call any number from the keypad
+
+To dial a number that isn't tied to a conversation — without starting one first — use the keypad. Click **Keypad** (next to **New**) at the top of the **All**, **Messages**, or **Calls** list. The **Keypad** window opens, where you can:
+
+- **Type the number** on the dial pad or your keyboard, or paste it in. Menaia formats it as you go and shows **Valid number** once all 10 digits are in. Only US and Canada numbers can be called — a number from another country, text that isn't a number, or one with too many digits is shown in red with the reason. The `*` and `#` keys are there for the familiar layout but don't do anything, since no number starts with one.
+- **Search people by name** instead of typing. Start typing a name in the search box, then pick someone to drop their number onto the keypad and place the call under their name.
+- **Choose which line to call from.** The **Call from** card shows the number the customer will see. When you're on more than one line, click it to pick a different one, grouped by branch. It starts on the number the list is filtered to. See [Which number the customer sees](#which-number-the-customer-sees).
+
+When the number is ready, click the **Call** button (the phone icon) to place the call. The keypad closes and the call screen takes its place. If the call can't go through, the reason shows under the button — for example "Enter all 10 digits." or "You're already on a call. End it first." Some roles call people only from their record and can't dial a raw number; for them the keypad says so instead of placing the call. While your workspace is out of tokens the **Call** button shows a lock; see [When your workspace is out of tokens](#when-your-workspace-is-out-of-tokens).
+
+The mobile app has the same keypad: tap the keypad button at the top of the inbox. There you can also **Paste** a number, and holding the delete key clears what you typed.
+
+### Call through the app or over your carrier
+
+If an admin has turned on **Carrier calls** for your workspace and you're calling from your phone — Menaia in your phone's browser, or the mobile app — the call confirmation first asks how to place the call under **Call over**:
+
+- **App**: the call runs through Menaia on your phone, using its microphone and speaker. This is how calls have always worked.
+- **Carrier**: Menaia rings your own mobile. Answer it, press **1** on the keypad, and Menaia connects you to the customer. This is useful where your data signal is weak, because the call itself runs over your carrier's network.
+
+Either way the customer sees your business number, and the call is recorded and logged to them just the same. Your last choice is preselected next time.
+
+To place a carrier call you need a mobile number on your profile, because that's the number Menaia rings. If you don't have one, the confirmation shows **Add mobile number** to add it to your profile first. While Menaia is ringing your phone, the dialog walks you through answering and pressing **1**, and **Cancel call** stops the ring. If you've already answered, the call simply continues on your phone.
+
+On a desktop or a tablet, calls always go through the app, so there's no choice to make. An admin turns the choice on in [Phone settings](/guides/settings/communications#carrier-calls).
+
 ### When your workspace is out of tokens
 
-On workspaces that use token billing, outbound calls pause when the workspace runs out of Meni tokens. Every call button shows a lock instead of its phone icon: **Call** in a conversation's header, **Call back**, the call button on a client's contact details (and **Call** in the confirmation that follows it), and **Test call**. Hovering over it reads "Calls and texts are paused". Clicking it doesn't place the call. Instead it explains "Calls and texts are paused until your workspace gets more tokens." and offers a way to top up:
+On workspaces that use token billing, outbound calls pause when the workspace runs out of Meni tokens. Every call button shows a lock instead of its phone icon: **Call** in a conversation's header, **Call back**, the call button on a client's contact details (and **Call** in the confirmation that follows it), the **Call** button on the [keypad](#call-any-number-from-the-keypad), and **Test call**. Hovering over it reads "Calls and texts are paused". Clicking it doesn't place the call. Instead it explains "Calls and texts are paused until your workspace gets more tokens." and offers a way to top up:
 
 - **Upgrade plan** for an Admin on a trial.
 - **Buy tokens** for an Admin on a paid plan.
@@ -52,12 +80,12 @@ If an admin has marked you **Masked** on that line, the customer sees the line's
 
 ## Answer a call
 
-Incoming calls ring you in Menaia on whatever page you're on, as long as Menaia is open in your browser. An **Incoming call** screen covers the page with the caller's name, when their number matches a client contact or a Thumbtack lead, or their number if it doesn't.
+Incoming calls ring you in Menaia on whatever page you're on, as long as Menaia is open in your browser. An **Incoming call** screen covers the page with the caller's name, when their number matches a client contact or a Thumbtack lead, or their number if it doesn't. When the number belongs to one of your own people, the screen names the teammate or subcontractor and shows a **Team** or **Sub** tag beside the name.
 
 - Click **Accept** to answer. While the call connects, the button changes to **Cancel**.
 - Click **Decline** to stop ringing.
 
-When your workspace has **Lead source on incoming calls** turned on and Menaia knows where the caller came from, a lead source tag — such as **Yelp** or **Google Ads** — shows under the caller's name, both as the phone rings and once you're on the call. The source comes from a connected CallRail tracking number or from the line's own lead source. An admin controls this from [Phone settings](/guides/settings/communications#lead-source-on-incoming-calls).
+When your workspace has **Lead source on incoming calls** turned on and Menaia knows where the caller came from, a **Called via** tag — such as **Called via Yelp** or **Called via Google Ads** — shows under the caller's name, both as the phone rings and once you're on the call. It names the number the caller reached: a connected CallRail tracking number's source, or the line's own lead source. When the caller is already a lead or client whose own lead source is different, a second grey tag with their own lead source — for example **Google Ads** — shows alongside it, so you can see both the number they dialed and where that person first came from. An admin controls this from [Phone settings](/guides/settings/communications#lead-source-on-incoming-calls).
 
 Who a call rings, and what happens when nobody answers, is set by your admin. See [How ringing works](/guides/settings/communications#how-ringing-works). While you're already on a call, new calls don't ring you.
 
@@ -82,7 +110,7 @@ The call screen covers the page. To get back to work while you talk, click **Min
 
 ### Call recording
 
-If your workspace records calls, a note at the bottom of the call screen reads "This call is being recorded" with a timer, or "Recording of this call is paused." Recording is set by your admin and starts on its own, so there's nothing for you to start or stop. Callers may hear a short message telling them the call is recorded. See [Incoming and outgoing call recording](/guides/settings/communications#incoming-and-outgoing-call-recording).
+If your workspace records calls, a note at the bottom of the call screen reads "This call is being recorded" with a timer, or "Recording of this call is paused." Recording is set by your admin and starts on its own, so there's nothing for you to start or stop. Callers may hear a short message telling them the call is recorded. See [call recording on the line's General tab](/guides/settings/communications#general).
 
 ## Transfer a call
 
@@ -136,6 +164,7 @@ Admins can check a number works by opening it in [Communications settings](/guid
 
 - **"Microphone unavailable"**: allow microphone access for Menaia in your browser, then try again.
 - **"Calling unavailable" / "The dialer is not ready yet. Try again in a moment."**: your phone is still connecting. Wait a few seconds and click the call button again.
+- **"Line busy" / "No answer"**: the person didn't take the call — they were on another call, declined, or didn't pick up. This isn't an error; try again later.
 - **"Call failed"**: the call couldn't be completed. Try again.
 - **A lock on the call button**: your workspace is out of tokens, so calls are paused. Click the lock to top up or ask your admin. See [When your workspace is out of tokens](#when-your-workspace-is-out-of-tokens).
 - **Calls aren't ringing you**: check that your availability is **Active** and that Menaia is open in your browser. If it still doesn't ring, ask your admin whether you're on the number that's being called.

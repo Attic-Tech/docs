@@ -1,0 +1,125 @@
+---
+title: "Commission plans"
+description: "Set up reusable commission plans, put your team, subcontractors, and referral partners on them, and learn who earns on a job and when the commission is counted."
+icon: "percent"
+keywords: ["commission", "commissions", "commission plan", "rate", "pays on", "commission base", "rate tiers", "referral rate", "self-generated lead"]
+---
+
+A **commission plan** is a reusable set of rules for what someone earns on a job: the default rate, when it's paid, what the rate applies to, and what adds to it or takes from it. You build a plan once, then put the people who earn that way on it, each with their own rate if they need one. Commissions land on weekly [statements](/guides/earnings/commission-statements), where you settle up with each person.
+
+<Note>
+Commissions are **Admin** only. No other role can see a plan, a rate, or what anyone earns. You'll find plans under **Settings → Commissions**, in the **Sales & Operations** group.
+</Note>
+
+## Find your plans
+
+Go to **Settings** and, under **Sales & Operations**, choose **Commissions**. The list shows each plan's **Name**, **Default rate**, **Assigned to** (how many people are on it), and **Status** (**Active** or **Inactive**). Click a plan to edit it.
+
+## Create a plan
+
+<Steps>
+  <Step title="Start a new plan">
+    On the **Commissions** page, click **Create New**.
+  </Step>
+  <Step title="Name it and set the default rate">
+    Enter a **Plan name** (for example, "Field tech standard") and a **Default rate (%)** from 0 to 100. Anyone on the plan without a rate of their own earns this rate. Leave **Is active** on so the plan can be picked.
+  </Step>
+  <Step title="Choose the rules">
+    Work down the sections below. Only **Pays on** and **Commission base** are always used; the rest are optional.
+  </Step>
+  <Step title="Check the example">
+    The **Example** panel beside the form works out a sample job (outside working hours, a few miles from the branch, paid by one of your payment methods, with a part) using the rules as you set them. Use it to check the plan does what you expect before you save.
+  </Step>
+  <Step title="Save">
+    Click **Create plan**. When editing a plan, click **Save Changes**.
+  </Step>
+</Steps>
+
+### Pays on
+
+When the commission is counted:
+
+- **Sold Estimate** — when the estimate is marked as sold.
+- **Payment Schedule** — each time a payment is collected.
+- **Fully Collected and Closed** — once the job is closed and paid in full.
+- **Part at Sale, Rest at Close** — a share when the estimate is marked as sold, the rest once the job is closed and paid in full. Set **Share paid at the sale (%)** from 1 to 99. The rest is paid at close, adjusted to the job's final figures.
+
+Whatever the plan pays on, once a job is closed and paid in full its commission is adjusted to the job's final figures. A difference is written as a new line on the person's next statement.
+
+<Note>
+Commission is only counted on a job whose estimate is sold, and never on a cancelled job. A [quick job](/guides/jobs/quick-jobs) counts as sold only when the crew finishes it, not when it's booked, so nothing is paid on a quick job until it's finished, whatever the plan pays on.
+</Note>
+
+### Commission base
+
+What the rate applies to. **Starts from** is **Amount collected**, **Total invoiced**, or **Total sold**. Under **Taken off before the rate**, choose what comes off first: **Parts and expenses on the job**, **Subcontractor expenses on the job**, and **Sales tax**. On a plan that pays part at the sale, nothing is collected yet at the sale, so that part is worked out on the total sold; at close, the plan's own base applies.
+
+### Working hours
+
+Turn on **Outside branch working hours** and enter how many percentage points to add when the job starts outside the branch's working hours. The added points go on top of the person's own rate.
+
+### Self-generated leads
+
+Turn on **The salesperson brought the lead** and enter the points to add when the lead names the job's salesperson as the sales person who brought it.
+
+### Discounts
+
+Optional. Turn on **Take part of the discount off the commission** when a discount deeper than the plan allows should cost the salesperson part of their commission. Set the **Share of the discount (%)** that comes off and **Free up to (% of the price)**, the discount allowed before anything comes off (with 0, every dollar of discount counts). The price is the price before discount, and the commission never goes below $0.00. An Admin can approve a discount for one job from the job's breakdown; see [Statements and payouts](/guides/earnings/commission-statements#open-a-job).
+
+### Job total
+
+Optional. Turn on **Use a rate by job total** and click **Add range** to pay a different rate on jobs whose total falls in a range (for example, from $1,000 to $2,499.99). Turn on **and up** on the last range to leave it open-ended. On a job in a range, the range rate takes the place of the person's rate; working hours and distance still add on top.
+
+### Distance from the branch
+
+Click **Add distance band** to add points by driving miles from the branch to the property. Each band starts where the one above ends, so bands can't overlap, and a last row covers anything over the final band. The grid shows the **Rate on this plan** for each band: for example, 35% plus 5% is 40%.
+
+### Payment method
+
+A fee percent for each of your branches' payment methods, taken off each payment before the split. If no payment methods are set up in your branches yet, the section says so.
+
+### Rate tiers
+
+Optional. Turn on **Use rate tiers** to add points once what a person has counted in a period passes a threshold. Choose what it's **Counted over** (**Calendar year**, **Quarter**, or **Month**), then click **Add rate tier** for each threshold. Each tier's points go on top of the person's own rate, not on top of the previous tier. Under **The higher rate applies to**, choose **Only the amount above the threshold** or **Everything in the period**.
+
+## Put people on a plan
+
+A plan pays nobody until you assign it. You can put three kinds of people on a plan, each with their own **Rate (%)** (leave it blank to use the plan's default):
+
+- **Team members** — on the person's **Edit User** window under **Settings → Users**. See [Set a commission plan](/guides/settings/users#set-a-commission-plan).
+- **Subcontractors** — on the subcontractor's edit form, after turning on **This subcontractor works on commission**. See [Set their commission](/guides/settings/subcontractors#set-their-commission).
+- **Lead referrals** — the companies and people that send you leads, on the **Lead Referrals** tab under **Settings → Leads**. See [Set up lead referrals](/guides/settings/lead-sources#set-up-lead-referrals).
+
+Team members and subcontractors can also have **Rates on referral jobs**: a different rate on jobs that came from a given lead referral. Jobs from any other referral pay their normal rate.
+
+<Warning>
+Nobody can change their own pay. An Admin who tries to change their own plan, rate, or commission on a job sees "Nobody can change their own pay. Ask another admin to make this change."
+</Warning>
+
+## Who earns on a job
+
+On each job, these people earn, as long as they're on a commission plan:
+
+- **The salesperson** on the job's estimate.
+- **The crew lead** of the job. Someone who is both the salesperson and the crew lead earns once, as the salesperson.
+- **Subcontractors** on the project's **Assigned Team** whose record has **This subcontractor works on commission** turned on.
+- **The lead referral** the job's lead came from.
+- **Anyone an Admin added to the job by hand**, at the rate typed for them. See [Statements and payouts](/guides/earnings/commission-statements#open-a-job).
+
+## Change the commission on one job
+
+A plan sets the usual rate, but a single job can pay differently:
+
+- When a job is marked done with the [close-out form](/guides/jobs/close-out-form), an Admin can change each person's rate for that job, or pay a fixed amount instead.
+- From a job's breakdown on a statement, an Admin can recalculate the job, approve its discount, add a person, or add an adjustment. See [Statements and payouts](/guides/earnings/commission-statements#open-a-job).
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Statements and payouts" icon="file-invoice-dollar" href="/guides/earnings/commission-statements">
+    Review each person's weekly statement, send it, and record the payout.
+  </Card>
+  <Card title="Close out a job" icon="clipboard-check" href="/guides/jobs/close-out-form">
+    Record the payment, parts, and commission in one form when a job is done.
+  </Card>
+</CardGroup>

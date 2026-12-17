@@ -19,7 +19,7 @@
             "guides/leads/overview",
             { "group": "Leads", "pages": ["guides/leads/create-a-lead", "guides/leads/edit-and-contacts", "guides/leads/source-confidence-referral", "guides/leads/browse-filter-map", "guides/leads/qualify-a-lead", "guides/leads/schedule-a-site-visit", "guides/leads/turn-lead-into-client"] },
             { "group": "Clients & Properties", "pages": ["guides/clients/manage-clients", "guides/clients/properties", "guides/clients/contacts"] },
-            { "group": "Projects", "pages": ["guides/projects/work-a-project", "guides/projects/client-portal", "guides/projects/comments", "guides/projects/edit-details", "guides/projects/media", "guides/projects/expenses"] }
+            { "group": "Projects", "pages": ["guides/projects/work-a-project", "guides/projects/client-portal", "guides/projects/contracts", "guides/projects/comments", "guides/projects/edit-details", "guides/projects/media", "guides/projects/expenses"] }
           ]},
           { "group": "Communications", "pages": ["guides/calls/inbox", "guides/calls/use-the-dialer", "guides/calls/browse-and-review-calls", "guides/calls/call-center"] },
           { "group": "Estimates & Proposals", "pages": [
@@ -32,7 +32,7 @@
           ]},
           { "group": "Jobs & Production", "pages": [
             "guides/jobs/overview",
-            { "group": "Jobs", "pages": ["guides/jobs/browse-pipeline", "guides/jobs/quick-jobs", "guides/jobs/open-and-assign-crew-lead", "guides/jobs/profile-metrics-review", "guides/jobs/forms-and-checklists", "guides/jobs/reopen-or-cancel"] },
+            { "group": "Jobs", "pages": ["guides/jobs/browse-pipeline", "guides/jobs/quick-jobs", "guides/jobs/close-out-form", "guides/jobs/open-and-assign-crew-lead", "guides/jobs/profile-metrics-review", "guides/jobs/forms-and-checklists", "guides/jobs/reopen-or-cancel"] },
             { "group": "Job plans", "pages": ["guides/jobs/build-a-plan", "guides/jobs/add-crew-equipment-vehicles", "guides/jobs/submit-and-approve"] },
             { "group": "Inspections", "pages": ["guides/jobs/complete-inspection-report"] }
           ]},
@@ -46,12 +46,14 @@
             "guides/billing/overview",
             { "group": "Invoices", "pages": ["guides/billing/browse-invoices", "guides/billing/create-an-invoice", "guides/billing/send-and-resend", "guides/billing/preview-download-pdf"] },
             { "group": "Payments & credits", "pages": ["guides/billing/record-allocate-payment", "guides/billing/project-financial-summary", "guides/billing/add-a-credit", "guides/billing/refund-a-customer", "guides/billing/void-an-invoice"] },
-            { "group": "Deposits & automation", "pages": ["guides/billing/auto-deposit-invoices"] }
+            { "group": "Deposits & automation", "pages": ["guides/billing/auto-deposit-invoices"] },
+            { "group": "Service plans", "pages": ["guides/billing/service-plans"] }
           ]},
           { "group": "Earnings & Recognition", "pages": [
             "guides/earnings/overview",
             { "group": "Performance", "pages": ["guides/earnings/performance-dashboard", "guides/earnings/leaderboard"] },
             { "group": "Wallet & bonuses", "pages": ["guides/earnings/wallet", "guides/earnings/bonus-report"] },
+            { "group": "Commissions & reports", "pages": ["guides/earnings/commission-plans", "guides/earnings/commission-statements", "guides/earnings/reports"] },
             { "group": "Badges & wins", "pages": ["guides/earnings/badges", "guides/earnings/win-feed", "guides/earnings/manage-groups", "guides/earnings/create-ai-win-post", "guides/earnings/comment-react"] },
             { "group": "Reviews", "pages": ["guides/earnings/customer-review", "guides/earnings/branch-review"] }
           ]},

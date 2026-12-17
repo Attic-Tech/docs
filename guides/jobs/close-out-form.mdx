@@ -1,0 +1,60 @@
+---
+title: "Close out a job"
+description: "Mark a job as done with one form: record the payment and who collected it, add the parts used, and check each person's commission, on the web or in the mobile app."
+icon: "clipboard-check"
+keywords: ["close out", "close-out form", "mark job as done", "collected by", "parts", "commission", "pending payment", "closed job"]
+---
+
+The **close-out form** turns "the job is done" into one step. Instead of only changing the job's status, it asks for the payment, who collected it, the parts used, and shows the commission, then moves the job on for you.
+
+## Turn on the close-out form
+
+The form is off by default and is set per branch. An Admin turns it on under **Settings → Branch Configuration**: edit the branch and, under **System Customization**, turn on **Job close-out form**. See [Branches](/guides/settings/branches#system-customization).
+
+## When the form opens
+
+With the form on in the job's branch, it opens when you move an open job to **Pending Payment** or **Closed Job** (whatever your company calls those statuses):
+
+- **Web**: from the **Status** dropdown on the **Jobs** list, or the job status on the project page.
+- **Mobile app**: from the job status picker on the project's screen. The form opens full screen.
+
+You get the form only if you can record payments and create invoices. If the job has nothing left to pay, or the form is off, the status simply changes as usual.
+
+## Fill in the form
+
+The form is titled **Mark job as done** and names the job and client, and the lead referral when the job's lead came from one.
+
+<Steps>
+  <Step title="Payment">
+    **Amount collected** starts at what's still owed; change it if a different amount was collected. Pick the **Method**, then who it was **Collected by**: someone **On site** (the tech or a subcontractor), the **Office**, or the **Referral**. A referral is listed only when the job's lead came from one; it shows "already charged the customer", the money stays with them and counts against what you owe them, and no method is needed.
+  </Step>
+  <Step title="Parts and expenses">
+    Optional. Click **Add** to record a part used on the job, with its **Part or expense** name, **Cost**, and **Expense type** (it's also saved in the project's **Expenses** tab under that type). Choose who it was **Supplied by**: **Our stock** or **The tech**. When more than one crew lead or subcontractor earns on the job, a part the tech supplied also asks who it was **Bought by**, so the right person is paid back for it on their statement. Click **Add another** for more, or **Remove** to drop one.
+  </Step>
+  <Step title="Commission">
+    Lists everyone who earns a commission on the job. **Admins** see each person's rate and amount, and what your company keeps after parts, the payment method fee, and commissions. Every other role sees the names only. If nobody on the job is on a commission plan, the section says so.
+  </Step>
+  <Step title="Mark as done">
+    Press **Mark as done**. If the job is now paid in full, you'll see **Job marked as done** and the job is closed. If money is still owed, you'll see **Payment recorded** with the amount still owed, and the job moves to **Pending Payment**.
+  </Step>
+</Steps>
+
+### Change a commission for this job
+
+An Admin can change what one person earns on this job only; their usual rate stays as it is.
+
+- **Web**: type a new rate in the person's row, or click **Pay a fixed amount instead** to enter an amount (and **Pay a rate instead** to switch back). The row is marked **Changed** and shows what their plan would have paid. **Back to** their plan rate undoes the change.
+- **Mobile app**: tap the person, choose **Rate** or **Fixed amount**, and tap **Done**.
+
+Add an optional **Note**. It's saved with your name and shown on the job and on the person's statement. You can't change your own commission. See [Commission plans](/guides/earnings/commission-plans) and [Statements and payouts](/guides/earnings/commission-statements).
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Statements and payouts" icon="file-invoice-dollar" href="/guides/earnings/commission-statements">
+    See the commission from closed jobs on each person's weekly statement.
+  </Card>
+  <Card title="Browse the job pipeline" icon="list" href="/guides/jobs/browse-pipeline">
+    Find jobs and change their status from the Jobs list.
+  </Card>
+</CardGroup>

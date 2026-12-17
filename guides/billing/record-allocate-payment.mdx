@@ -9,7 +9,7 @@ When a customer pays you, you record that payment on the invoice so the balance 
 This guide covers recording a payment, sending a receipt, fixing a payment you already entered, and spreading a single payment across several invoices.
 
 <Note>
-Recording a payment usually marks money you've **already received** (cash, check, card, transfer, and so on) and logs it for your records. If **Menaia Pay** is connected and you pick the **Credit Card** method, you can also charge the client's card right from this window while they're on the phone — see [Charge a card now](#charge-a-card-now). With any other method, or when you choose **Already charged elsewhere**, recording a payment just logs it and doesn't move any money.
+Recording a payment usually marks money you've **already received** (cash, check, card, transfer, and so on) and logs it for your records. If **Menaia Pay** is connected and you pick the **Credit Card** method, you can also charge the client's card right from this window while they're on the phone — see [Charge a card now](#charge-a-card-now). With any other method, or when you choose **Already charged elsewhere**, recording a payment just logs it and doesn't move any money. In person, you can also take a contactless card payment in the mobile app with [Tap to Pay](#take-a-payment-with-tap-to-pay).
 </Note>
 
 <Note>
@@ -104,9 +104,44 @@ Charging a card by phone is turned on for each company separately. Before your f
 If a charge is declined, the window shows **"This card wasn't charged"** with the bank's reason and invites you to try another card. If the bank needs the client to confirm the charge themselves (something they can't do on a call), you're told to send the client the invoice so they can pay online instead — see [Send or resend an invoice](/guides/billing/send-and-resend).
 </Note>
 
+## Take a payment with Tap to Pay
+
+When **Menaia Pay** is connected and Tap to Pay is set up, you can take a contactless card payment in person on an invoice in the **mobile app**. The customer taps their card or phone on the back of your phone. You don't need a card reader. This works on iPhone and Android phones, not on the web. To set it up, see [Tap to Pay](/guides/settings/menaia-pay#tap-to-pay).
+
+<Steps>
+  <Step title="Open the invoice in the mobile app">
+    Open the invoice the customer is paying. The **Tap to Pay** button appears at the top when the invoice is **Open** or **Partially Paid** and has a balance of at least $0.50. An invoice that a service plan charges automatically can't be paid this way.
+  </Step>
+  <Step title="Choose the amount">
+    Tap **Tap to Pay**. Under **Amount to charge**, keep **Full balance** or choose **Partial amount** and type an amount. You can't charge more than the **Balance due**, and the minimum is $0.50.
+  </Step>
+  <Step title="Charge the card">
+    Tap **Charge $…**, then ask the customer to hold their contactless card or phone to the back of your phone. The customer is charged exactly the amount on the button. A [card processing fee](/guides/settings/menaia-pay#charge-clients-a-card-processing-fee) isn't added to Tap to Pay payments.
+  </Step>
+  <Step title="Send a receipt and finish">
+    When the payment goes through, you see **Payment received** with the invoice's remaining balance, or **Paid in full**. **Send a receipt to** the client is ticked when the client has an email on file. You can change the address or untick it. Tap **Done**. The receipt is emailed then.
+  </Step>
+</Steps>
+
+The payment lands on the invoice and the balance updates, the same as any other card payment. In **Transaction History**, its method shows **Tap to Pay** with a **Stripe** badge.
+
+<Note>
+Menaia checks the balance again just before the card is charged. If someone recorded another payment on the invoice in the meantime, the customer isn't charged and you see the new balance, with a **Use $…** link to charge that instead.
+</Note>
+
+### When a card isn't charged
+
+If the card is declined, isn't supported, or can't be read, you see **Card declined**, **Card not supported**, or **Couldn't read the card**. The customer isn't charged.
+
+- Tap **Try again** to have them tap again, or use another card or phone.
+- To let the customer know, tick **Send a receipt to** the client and tap **Back to invoice**. They get a **Payment not completed** email saying the payment didn't go through, no money was taken, and the invoice is still open. The box starts unticked, and nothing is sent when you tap **Try again**.
+- If the connection drops during a payment, the app checks whether it went through before letting you charge again. If it can't confirm, you see **We couldn't confirm this payment**. Check the invoice's transactions before you charge again, because the customer may already have paid.
+
+If a Tap to Pay payment isn't approved while the mobile app is in the background or closed, the person who took it gets a **Tap to Pay payment not approved** push notification with the amount and invoice number. Tap it to open the invoice and try again. You can't turn this notification off.
+
 ## See recorded payments
 
-Every payment, credit, and refund for an invoice is listed in the **Transaction History** section on the invoice. Each row shows the **Date**, the **Type** (Payment, Refund, or Credit Note), the **Method** (payments taken online show the card or payment type with a **Stripe** badge; under it, a payment notes who took it — **Charged by** for a card charged through Menaia, or **Recorded by** for one you entered), a **Status** badge, the **Credit Reason** for credits, a **View Note** link when there's an internal note, the **Amount**, and the **Invoice** it applies to. Refund and credit amounts are shown as negative. This is your running record of what's been collected and when.
+Every payment, credit, and refund for an invoice is listed in the **Transaction History** section on the invoice. Each row shows the **Date**, the **Type** (Payment, Refund, or Credit Note), the **Method** (payments taken through Menaia Pay show the card or payment type, or **Tap to Pay**, with a **Stripe** badge; under it, a payment notes who took it — **Charged by** for a card charged through Menaia, or **Recorded by** for one you entered), a **Status** badge, the **Credit Reason** for credits, a **View Note** link when there's an internal note, the **Amount**, and the **Invoice** it applies to. Refund and credit amounts are shown as negative. This is your running record of what's been collected and when.
 
 A refund row appears when you record a refund in Menaia, or automatically when an online payment is refunded in Stripe. Refund rows are a record only, with no actions menu of their own. To give money back on a payment, see [Refund a customer](/guides/billing/refund-a-customer).
 
