@@ -2,7 +2,7 @@
 title: "Make and take calls"
 description: "Call customers from Menaia, answer incoming calls in your browser, put callers on hold, bring in or transfer to a teammate, and control when calls ring you."
 icon: "phone-volume"
-keywords: ["make a call", "call a client", "answer a call", "incoming call", "decline call", "hold", "mute", "transfer a call", "warm transfer", "cold transfer", "add someone to a call", "three-way call", "keypad", "call recording", "availability", "unavailable", "on a call", "calls not ringing", "microphone", "out of tokens", "calls paused", "call button locked"]
+keywords: ["make a call", "call a client", "answer a call", "incoming call", "decline call", "hold", "mute", "transfer a call", "warm transfer", "cold transfer", "add someone to a call", "three-way call", "keypad", "call recording", "availability", "unavailable", "on a call", "calls not ringing", "microphone", "out of tokens", "calls paused", "call button locked", "line busy", "no answer", "didn't pick up", "declined", "call not taken"]
 ---
 
 Menaia has a built-in phone. You call customers from their conversation, answer incoming calls right in your browser, and hand calls to teammates without switching apps. Calls use your workspace's business numbers, so customers see your business, not your personal cell.
@@ -30,6 +30,8 @@ A call button is grayed out when you can't call. Hover over it to see why:
 | "You are already on a call" | Finish your current call first. |
 
 When you click a call button, the call screen opens and shows **Calling…**, then **Ringing…**, then a timer once the person answers.
+
+If the person doesn't take the call, you'll see a short message instead of the timer: **Line busy** when they're on another call or decline, or **No answer** when they don't pick up. Neither is an error — just try again later.
 
 ### Call any number from the keypad
 
@@ -147,6 +149,7 @@ Admins can check a number works by opening it in [Communications settings](/guid
 
 - **"Microphone unavailable"**: allow microphone access for Menaia in your browser, then try again.
 - **"Calling unavailable" / "The dialer is not ready yet. Try again in a moment."**: your phone is still connecting. Wait a few seconds and click the call button again.
+- **"Line busy" / "No answer"**: the person didn't take the call — they were on another call, declined, or didn't pick up. This isn't an error; try again later.
 - **"Call failed"**: the call couldn't be completed. Try again.
 - **A lock on the call button**: your workspace is out of tokens, so calls are paused. Click the lock to top up or ask your admin. See [When your workspace is out of tokens](#when-your-workspace-is-out-of-tokens).
 - **Calls aren't ringing you**: check that your availability is **Active** and that Menaia is open in your browser. If it still doesn't ring, ask your admin whether you're on the number that's being called.
