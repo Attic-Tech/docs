@@ -151,6 +151,14 @@ This page covers every rule that blocks, disables, warns, or requires permission
 
 ---
 
+### Why can't I change the status of a quick job's estimate? ("Finish the quick job instead")
+
+- **Symptom:** Changing the status of a quick job's estimate is rejected with "This quick job's estimate changes when the job is finished. Finish the quick job instead."
+- **Cause:** When you book a quick job, its estimate is marked **Sold** right away, but the sale doesn't count until the crew finishes the job — the sold date is stamped then. Moving the status by hand before the job is finished would count the sale early, so it's blocked. This applies even with management-level permissions.
+- **Resolution:** Finish the quick job instead: the crew lead adds what they did and presses **Finish job**, which sets the price and counts the sale. See [Quick jobs](/guides/jobs/quick-jobs#finish-a-quick-job).
+
+---
+
 ### Why can't I set certain statuses (Released / Sold / Lost / Secondary)? (Ops Manager)
 
 - **Symptom:** As an Ops Manager you can edit estimates, but the status dropdown won't let you set **Released**, **Sold**, **Lost**, **Secondary Estimate**, or **Deleted**.

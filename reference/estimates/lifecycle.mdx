@@ -43,7 +43,7 @@ The table below shows the allowed moves between statuses, the condition for each
 | In Progress | Sold | Anyone allowed to set Sold. Creates the job and work order. Blocked if another estimate in the same project is already Sold or still has an active (not closed or cancelled) job. Where inspection reports are turned on, a price-book estimate also needs a completed inspection report. |
 | In Progress | Released / Lost / Secondary Estimate / Deleted | Anyone allowed to set that target status. Ops Manager is specifically not allowed to set these. Where inspection reports are turned on, moving a price-book estimate to Released needs a completed inspection report. |
 | Released | Sold | Anyone allowed to set Sold. Because the estimate was previously released, the existing job (if any) is reactivated. Blocked if another estimate in the same project is already Sold or still has an active (not closed or cancelled) job, or (where inspection reports are turned on) if a price-book estimate's inspection report isn't complete. |
-| Sold | any other status | Requires management-level permissions: Sales Admin, Ops Manager, or Admin. |
+| Sold | any other status | Requires management-level permissions: Sales Admin, Ops Manager, or Admin. Blocked entirely — for everyone — while this is a booked quick job's estimate that hasn't been finished yet (its sale hasn't counted): finish the quick job instead. |
 | Sold | Lost | As above, plus an extra rule: blocked if the related job is already Closed. On success the related job is cancelled. |
 | Sold | In Progress (to re-edit) | Management-level permissions only. If the proposal is signed, the user must confirm the reopen in **Start a change order?** and enter required **Change order notes**; re-editing then removes the signature. |
 | any (except Sold) | Deleted | Through the delete action only. Blocked if the estimate is Sold, if its proposal is signed, or if it still has an active (not closed or cancelled) job. |
@@ -74,6 +74,10 @@ Attempting to set a status the role is not allowed to set is rejected.
 ### Leaving Sold requires management-level permissions
 
 Once an estimate is Sold, moving it to any other status requires management-level permissions: Sales Admin, Ops Manager, or Admin. A Sales Member can mark an estimate Sold but cannot later move it out of Sold.
+
+### A booked quick job's estimate can't be moved out of Sold by hand
+
+When a quick job is booked, its estimate is marked Sold straight away, but the sale doesn't count until the crew finishes the job — the sold dates are stamped at the finish, not the booking. Until then, changing that estimate's status is rejected (for everyone, including management-level roles) with "This quick job's estimate changes when the job is finished. Finish the quick job instead.", because moving it by hand would count the sale early. Finishing the quick job is what moves the estimate on. Once the quick job is finished (so the first sold date is set), the estimate behaves like any other Sold estimate.
 
 ### Sold to Lost is blocked when the job is Closed
 
