@@ -52,7 +52,7 @@ Each list has a search box. Type part of a contact's name or phone number to nar
 While number blocking is turned on, conversations from a [blocked number](/guides/settings/communications#blocked-numbers) don't appear on any tab, and their unread messages aren't counted in the **Communications** badge. A number is blocked when someone adds it to **Blocked Numbers** in Communications settings or marks it as spam from a conversation (see [Mark a number as spam](#mark-a-number-as-spam)). Unblock it to see the conversation again.
 </Note>
 
-Each conversation in the list shows the contact's name (or their number if nobody matched), when the last activity happened, a preview, and an unread count. An icon marks conversations whose latest activity was a call, a missed call, a blocked call, or a voicemail. A small **Auto** tag marks a text Menaia sent automatically, such as a [missed-call auto-text](/guides/settings/communications#missed-call-auto-text).
+Each conversation in the list shows the contact's name (or their number if nobody matched), when the last activity happened, a preview, and an unread count. An icon marks conversations whose latest activity was a call, a missed call, a blocked call, or a voicemail. A small **Auto** tag marks a text Menaia sent automatically, such as a [missed-call auto-text](/guides/settings/communications#missed-call-auto-text). When Menaia knows where a conversation came from — a call tracker, a marketplace, or an ad line a tracked call rang — a **Source** chip on the row names it, the same source shown in the open conversation's header, even before it becomes a lead.
 
 When a number belongs to one of your own people — a teammate, or a [subcontractor](/guides/settings/subcontractors) you've saved — the conversation is named after that person and carries a **Team** or **Sub** tag beside the name, so you can tell a call or text from your own team apart from a customer's. The tag shows wherever the conversation appears: the **All**, **Messages**, **Calls**, and **Voicemails** lists, the conversation header, and the incoming-call screen. Any client or lead that happens to share the number stays linked as before, and a teammate or subcontractor is never flagged **Not a lead yet**.
 
@@ -120,7 +120,11 @@ On the wider desktop layout the conversation opens beside the list. Drag the div
 
 ### The header
 
-The header shows the contact's name and number, with a **Team** or **Sub** tag when the number belongs to one of your own people. If you open a blocked number's conversation, for example from a link, a **Blocked** badge sits next to the name. Alongside you'll find:
+The header shows the contact's name and number, with a **Team** or **Sub** tag when the number belongs to one of your own people. If you open a blocked number's conversation, for example from a link, a **Blocked** badge sits next to the name.
+
+Next to the name, a **Source** field shows where the conversation came from — even before it becomes a lead. It names the source as a tag (an ad line, a call tracker, or a marketplace such as **Thumbtack** or **Yelp**) and, where it helps, how it reached you — for example "via CallRail tracking number (855) 710-5611" or "via" the line a tracked call rang. When nothing identifies where the conversation came from, the field reads **Not tracked**, so it always sits in the same place. This is the same source Menaia shows while the phone rings — see [Lead source on incoming calls](/guides/settings/communications#lead-source-on-incoming-calls).
+
+Alongside you'll find:
 
 - **Call**: calls this person. See [Make and take calls](/guides/calls/use-the-dialer).
 - **View Client Page**: opens the client this number belongs to. When the number doesn't match a client but a call in the conversation is tied to a lead, this button becomes **View Lead** and opens that lead — including when the lead is on an earlier call rather than the most recent one, so a repeat caller's conversation still links to their lead. It's grayed out, with "No client is linked to this number yet", only when there's neither a matching client nor a linked lead.
