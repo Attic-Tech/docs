@@ -172,6 +172,10 @@ Tick what each person or role can do on this number. Each row has these columns:
 
 **Masked** hides personal numbers both ways. When a masked person calls a client from a job, the client sees the line's masking number instead of the person's cell, and the masked person never sees the client's cell either. Turn it on for a role and everyone in that role is masked. A masked person has no inbox, so **Answer**, **Calls**, **Texts**, and **Voicemail** switch off and lock. Only **Recordings** stays available. You also can't set a ring order for a masked row. To choose which number clients see and whether masked calls are recorded, go to [Call handling](#call-handling).
 
+<Note>
+On workspaces in the call flow beta, you can't **Remove** a person or role while the line's **published call flow** rings them by name in a **Ring users** step. Removing them would break the whole flow, so Menaia refuses and names the step that chose them, for example "Ring users, During hours". Open the line's [Call flow](#call-flow-and-ai-receptionist) tab, change that step so it no longer rings them, publish, then remove them. A person or role the published flow doesn't name — or that only appears in a draft you haven't published — can be removed as usual.
+</Note>
+
 #### How ringing works
 
 When someone calls a line that has people on it, Menaia rings down the **Ring order**:
