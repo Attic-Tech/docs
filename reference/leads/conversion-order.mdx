@@ -36,6 +36,7 @@ When the appointment is published, conversion performs its steps in this exact o
 3. **Find or create the Client** (this also changes the contact's type to "client" — see Rules 4 and 5).
 4. **Find or create the Property** under that client.
 5. **Find or create the Project** for that lead and client.
+6. **Carry the lead's comments onto the project** — only when a **new** project is created (see Rule 11).
 
 The result is a linked client, project, and property.
 
@@ -90,6 +91,12 @@ Conversion runs as part of the same save that publishes the appointment. If any 
 Once a project exists for the lead, the lead page shows a **"This lead has been converted into a client."** banner. The banner includes a **View Project Summary** link to the new project.
 
 The banner text is visible to anyone viewing the lead. The **View Project Summary** button only appears if the viewer has access to the lead's branch, and following it may prompt a branch switch first.
+
+## Rule 11 — A new project inherits the lead's conversation
+
+When conversion creates a **new** project, the lead's whole **Comments** thread is copied onto it: every comment and reply, their **@mentions**, reactions, and attached photos and videos, plus any answers from Meni. Each copied comment keeps its original author and the time it was posted, and replies stay grouped under the comment they answer.
+
+This copy runs **only when the project is first created**. If conversion **reuses** an existing project for the lead (Rule 7), the conversation is not copied again — so publishing more than one appointment for the same lead never duplicates the comments. Carrying the conversation over sends **no notifications**: people who were **@mentioned** on the lead are not notified a second time.
 
 ## Rule 10 — The address is saved to the lead before conversion reads it
 
