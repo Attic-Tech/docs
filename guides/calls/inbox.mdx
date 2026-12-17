@@ -2,7 +2,7 @@
 title: "Use the Communications inbox"
 description: "Text clients, keep every call, voicemail, and marketplace message with the person it belongs to, and reply faster with snippets and AI drafts."
 icon: "inbox"
-keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details", "call summary", "call transcript"]
+keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details", "which line is this conversation on", "line chip", "which number did this come in on", "call summary", "call transcript"]
 ---
 
 The **Communications** inbox is where your team talks to customers. Texts, calls, and voicemails with the same person land in one conversation, and messages from marketplaces such as Thumbtack or Yelp show up here too. You can reply, call back, and turn a promising conversation into a lead without leaving the page.
@@ -83,6 +83,8 @@ If you're on one or more of your workspace's phone lines, the **All** and **Mess
 
 Click it to pick a single number and see only that number's conversations. Numbers are grouped by branch, and each one shows its unread count. A number that belongs to a different branch than the one you're working in is labeled "Outside your current branch".
 
+While you're on **All my numbers**, each conversation's row shows which of your lines it came in on — a small colored chip with the line's name (its number when the line has no label), and the line's branch on hover. The chip reflects the conversation's latest activity, so a number you were texted on one line but called from another shows the line of whichever came last. Pick a single number, or filter to one **Line**, and the chip drops away, since every conversation shown is then on the same line.
+
 On the **All** tab, the switcher also has a **Lead requests** entry just below **All my numbers**, labeled "Thumbtack, Angi, Zapier and web forms". Pick it to see only your lead requests — the conversations that come from marketplaces and other outside lead sources rather than one of your own numbers. It has its own unread count, which is also included in the **All my numbers** total. Lead requests are text only and show only on the **All** tab. See [Messages from marketplaces](#messages-from-marketplaces).
 
 The **Calls** tab has no number switcher — filter it by line with the **Line** filter instead (see [Filter the list](#filter-the-list)).
@@ -108,7 +110,7 @@ If your workspace has run out of Meni tokens, **Start conversation** on the **Ne
 
 ## Work a conversation
 
-Click a conversation to open it. Texts, calls, and voicemails with that person appear in order, grouped by day.
+Click a conversation to open it. Texts, calls, and voicemails with that person appear in order, grouped by day. The header names the line the whole conversation is on (see [The header](#the-header)), so a call card stays quiet about its line unless that call rang a different one — then it notes **On _line name_** so you can tell the two apart.
 
 A recorded call can show an AI **Call summary** with **Next steps** and a **View transcript** link, on the web and in the Menaia mobile app. See [Read a call's AI summary](/guides/calls/browse-and-review-calls#read-a-calls-ai-summary).
 
@@ -116,7 +118,7 @@ On the wider desktop layout the conversation opens beside the list. Drag the div
 
 ### The header
 
-The header shows the contact's name and number. If you open a blocked number's conversation, for example from a link, a **Blocked** badge sits next to the name. Alongside you'll find:
+The header shows the contact's name and number. If you open a blocked number's conversation, for example from a link, a **Blocked** badge sits next to the name. Beside the name, a colored chip names the line this conversation is on, and an **(i)** button opens **Conversation details** — the line (with its number and branch), how the conversation reached you (**Called via** and **Lead source**), and the lead or client it's linked to. Rows with nothing to show are left out, and a conversation with no line of its own — a marketplace lead request, say — shows neither the chip nor the **(i)**. Alongside you'll find:
 
 - **Call**: calls this person. See [Make and take calls](/guides/calls/use-the-dialer).
 - **View Client Page**: opens the client this number belongs to. When the number doesn't match a client but a call in the conversation is tied to a lead, this button becomes **View Lead** and opens that lead — including when the lead is on an earlier call rather than the most recent one, so a repeat caller's conversation still links to their lead. It's grayed out, with "No client is linked to this number yet", only when there's neither a matching client nor a linked lead.
