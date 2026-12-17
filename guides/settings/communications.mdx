@@ -2,7 +2,7 @@
 title: "Communications"
 description: "Set up your workspace's phone lines: apply for or port a number, choose who each line rings and in what order, mask personal numbers, and configure greetings, voicemail, forwarding, queues, and call recording."
 icon: "phone"
-keywords: ["phone settings", "phone lines", "business phone number", "set up your phone", "phone setup wizard", "apply for number", "add a number", "toll-free number", "local number", "carrier registration", "trust center", "register local numbers", "caller ID name", "AI receptionist", "port a number", "transfer my number", "ring order", "who gets calls", "call masking", "hide personal number", "voicemail settings", "call forwarding", "call queue", "call recording", "phone menu", "IVR", "missed call text", "blocked numbers"]
+keywords: ["phone settings", "phone lines", "business phone number", "set up your phone", "phone setup wizard", "apply for number", "add a number", "toll-free number", "local number", "carrier registration", "trust center", "register local numbers", "caller ID name", "AI receptionist", "port a number", "transfer my number", "ring order", "who gets calls", "call masking", "hide personal number", "voicemail settings", "call forwarding", "call queue", "call recording", "phone menu", "IVR", "missed call text", "blocked numbers", "carrier calls", "offer carrier calls", "call over carrier", "ring my phone"]
 ---
 
 **Communications** is where you set up your business phone in Menaia. You get a phone number (or bring one you already own), decide who each line rings, and choose what callers hear when they call in. Your team then calls and texts from the [inbox](/guides/calls/inbox) and the [dialer](/guides/calls/use-the-dialer).
@@ -16,7 +16,8 @@ The page has these parts, from top to bottom:
 1. **Add number** and **Port a number**: buttons to get a new number or bring one over from another carrier.
 2. **Shared numbers & access**: every number your workspace has, grouped by branch, including numbers still being ported in. Click a line to open its own settings.
 3. **Workspace call settings**: greeting, phone menu, business hours, voicemail, forwarding, ringing, recording, and after-hours handling. These apply to every call your workspace receives. On workspaces in the call flow beta, this part is just the **Blocked Numbers** list (see [Workspace call settings](#workspace-call-settings)).
-4. **Lead source on incoming calls**: a single card at the very bottom that decides whether a caller's lead source shows while the phone rings. It appears for every workspace (see [Lead source on incoming calls](#lead-source-on-incoming-calls)).
+4. **Lead source on incoming calls**: a card near the bottom that decides whether a caller's lead source shows while the phone rings. It appears for every workspace (see [Lead source on incoming calls](#lead-source-on-incoming-calls)).
+5. **Carrier calls**: a card at the very bottom that decides whether your team can place a customer call over their mobile carrier instead of through Menaia. It appears for every workspace (see [Carrier calls](#carrier-calls)).
 
 Where your texting and caller ID stand with the phone carriers has its own page in Settings, the **Trust center**. See [Carrier registrations](#carrier-registrations).
 
@@ -356,6 +357,19 @@ When the caller is already a lead or client whose own lead source differs from t
 
 The switch is on to start. Turning it off hides these tags only: callers and leads still get their lead source either way, and leads you create from those calls keep it.
 
+## Carrier calls
+
+At the very bottom of the Phone page, the **Carrier calls** card decides whether your team can place a customer call over their own mobile carrier instead of through Menaia. It's aimed at the field, where a weak data signal can make a call placed over the internet drop or sound rough.
+
+Turn on **Offer carrier calls** and, when someone on your team calls a customer from their phone, they can choose how the call goes out:
+
+- **App**: the call runs through Menaia on their phone, as before.
+- **Carrier**: Menaia rings their mobile. They answer, press **1**, and Menaia connects them to the customer.
+
+Either way the customer sees your business number, and the call is recorded and logged to the customer just like a call through the app. To place a carrier call, a person needs a mobile number on their profile, because that's the number Menaia rings; if they don't have one, Menaia prompts them to add it first.
+
+The switch is off to start. While it's off, every call goes through the app with no choice offered. The choice only appears when someone is calling from their phone — Menaia in a phone's browser, or the mobile app. On a desktop, calls always go through the app. For how your team uses the choice, see [Call through the app or over your carrier](/guides/calls/use-the-dialer#call-through-the-app-or-over-your-carrier).
+
 ## Port a number
 
 Use **Port a number** to bring a number you already own over from your current carrier. The **Port a number** button sits next to **Add number** at the top of the page.
@@ -416,6 +430,8 @@ Being on a line through a role counts. If the caller is **Masked** on the chosen
 | --- | --- |
 | Open Communications, manage lines, people, and call settings | Admin |
 | Set up your phone, buy numbers, and manage carrier registrations in the [Trust center](/guides/settings/trust-center) | Admin |
+| Turn **Carrier calls** on or off | Admin |
+| Choose App or Carrier when calling a customer from a phone | Anyone who can place calls |
 | Port a number | Admin, once texting is turned on for your workspace |
 
 ## What's next
