@@ -43,7 +43,7 @@ The summary cards double as quick filters. Click a card — for example **Overdu
 
 Just above the list is a set of tabs, each with a live count so you can see how many invoices sit in each state:
 
-- **All** — every invoice.
+- **All** — every invoice except voided ones. A voided invoice drops off the **All** tab (and its count) and shows only under the **Voided** tab.
 - **Draft** — started but not yet sent.
 - **Open** — sent and awaiting payment.
 - **Partially Paid** — some payment received, a balance remains.
@@ -59,6 +59,10 @@ Use the search box above the list to jump straight to one invoice. Search **by n
 <Tip>
 If you only know the invoice number, you can also use the **Invoice ID** field inside the filters panel to match it exactly.
 </Tip>
+
+<Note>
+A search by name or invoice number looks through voided invoices too, so a voided invoice you need can still be found by its number even though it's hidden from the **All** tab.
+</Note>
 
 ## Narrow the list with filters
 
