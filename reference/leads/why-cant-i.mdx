@@ -60,11 +60,12 @@ Roles referenced below: **Admin, Ops Manager, Sales Admin, Sales Member, Client 
 
 ### B4. "Why can't I change a lead's branch?"
 - **Symptom:** The branch selector is disabled with a tooltip, or the change is rejected.
-- **Cause (interface disabled):** A Lead Activity is scheduled on the calendar → the selector is disabled with the tooltip: *"This branch can't be changed because a Lead Activity is scheduled on the calendar. Delete the event(s) to change the branch."* It is also disabled while a save is in progress.
-- **Cause (save rejected):** When assigning a branch, you must be a member of the **target** branch. If not, the save is rejected with "You do not have access to this branch."
+- **Cause (interface disabled):** The lead already has a **proposal** → the selector is disabled with the tooltip: *"This branch can't be changed because the lead already has a proposal."* Once a proposal exists the lead stays in its branch, and a save is rejected with "This lead already has a proposal, so it stays in its branch."
+- **What happens with upcoming visits:** If the lead has upcoming or draft site visits, changing its branch opens a **"Move this lead to [branch]"** dialog. The visits move with the lead, keeping their date, time, and notes, and you must pick someone from the new branch to take each one before you can confirm. Anyone on a visit who isn't in the new branch is removed from it, and the dialog names them. Past visits, texts, and calls stay with the old branch. You can't set a lead with upcoming visits to **Unassigned** — "This lead has upcoming visits, so it needs a branch."
+- **Cause (save rejected):** When assigning a branch, you must be a member of the **target** branch (and, when visits move, of the branch the lead is leaving). If not, the save is rejected with "You do not have access to this branch." Moving a lead whose visits need reassigning also requires permission to assign people to visits; otherwise it's refused with "You cannot move this lead."
 - **Side-effect:** Changing the branch can automatically clear the assigned Client Coordinator if that coordinator can't serve the new branch. (Client Coordinators are organization-wide; other assignees must belong to the branch.)
 - **Who can:** Lead-management roles, and you can only assign branches you belong to.
-- **Resolution:** Delete the scheduled Lead Activity first; pick a branch you're a member of.
+- **Resolution:** If the lead has a proposal, it can't change branch. Otherwise pick a branch you're a member of, and choose who takes each upcoming visit in the new branch.
 
 ### B5. "Why can't I assign a particular Client Coordinator to a lead?"
 - **Symptom:** Save fails with a validation message.

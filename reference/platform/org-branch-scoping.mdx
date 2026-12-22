@@ -55,7 +55,7 @@ If you belong to **more than one branch**, the sidebar branch selector offers an
 While **All branches** is picked:
 
 - **Lists span all your branches.** Lists like Clients, Jobs, Estimates, Invoices, Payments, Shifts, and the Schedule show records from every branch you belong to, and add a **Branch** column (or, on the Schedule, group rows by branch) so you can tell them apart.
-- **Creating is paused until you pick a branch.** Because a new record has no single branch to land in, most create buttons are disabled and prompt **"Pick a branch in the sidebar to create."** On the Schedule, creating a new event instead asks **"Which branch?"** so you can choose where it is saved. Switch the selector back to a single branch (or pick that branch when prompted) to create.
+- **Creating asks which branch first.** Because a new record has no single branch to land in, a create button first opens a short **"Create the … in"** menu listing the branches you belong to, with your last single-branch choice marked **"Last used."** Pick one and the record is created in that branch; the create form then shows a **"Creating in [branch]"** note where you can switch the branch (with the pencil) before you save. On the Schedule, creating a new event asks **"Which branch?"** the same way.
 - **Record pages still open.** Opening a record from any of your branches works without switching first; the record loads its own branch's details (pickers, timezone, payment methods).
 
 Behind the scenes your last single-branch choice is remembered, so switching **All branches** off returns you to that branch.
@@ -131,7 +131,7 @@ Whenever an action targets a specific branch — assigning a record's branch, fi
 - **Branch = soft filter.** It scopes most lists and stamps new records, but isn't a security wall.
 - **One active workspace** at a time; for your branch, one active branch, or **All branches** if you belong to more than one. All are remembered between sessions.
 - **A stale branch falls back to a default** instead of erroring.
-- **All branches** widens most lists to span every branch you belong to; while it's on, creating pauses until you pick a single branch.
+- **All branches** widens most lists to span every branch you belong to; while it's on, creating first asks which branch the new record goes to.
 - **Cross-branch visibility is the exception** — granted by the cross-branch sales-reporting permission on Sales Overview, automatically on the Schedule for multi-branch users, by the **All branches** option, and by the **Branch** filter on the Clients list — and only ever across branches you belong to.
 
 ## Related references
