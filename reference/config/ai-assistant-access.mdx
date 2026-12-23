@@ -1,0 +1,70 @@
+---
+title: "What connected AI assistants can do"
+description: "What an AI assistant connected to Menaia can look up and change, which permission each one needs, and how your role limits it."
+keywords: ["mcp", "mcp tools", "mcp permissions", "ai assistant permissions", "claude permissions", "chatgpt permissions", "connected ai apps", "oauth permissions"]
+---
+
+This reference covers AI apps, such as Claude or ChatGPT, that you connect to Menaia yourself. To set one up, see [Connect an AI assistant](/guides/meni/connect-ai-assistant).
+
+## How access is decided
+
+An assistant can do something only when all of these are true:
+
+- Your workspace is on the **Pro** or **Scale** plan.
+- Your own role and branches allow it. An assistant never has more access than you do.
+- You left the matching permission ticked when you approved the connection.
+
+If customer phone numbers are hidden from you in Menaia, they're hidden from your assistant too.
+
+## What an assistant can look up
+
+| Area | What it can find | Permission |
+| --- | --- | --- |
+| Leads | Leads, their details, activities, and appointments | **View leads** |
+| Clients | Clients and their contact details | **View clients** |
+| Projects | Projects, their timeline, and linked records | **View projects** |
+| Photos and files | Photos and files on a project, with download links | **View project media** |
+| Estimates and proposals | Estimates, their status, and the attached proposal | **View estimates and proposals** |
+| Jobs | Production jobs, their status, and recorded shifts | **View jobs** |
+| Schedule | Scheduled job shifts and tasks | **View the schedule** |
+| Invoices and payments | Invoices, payments, refunds, credit notes, and balances | **View invoices** |
+| Expenses | Project expenses | **View expenses** |
+| Texts | Text conversations with customers | **View text conversations** |
+| Calls | Recent calls with the customer on a project | **View calls** |
+| Comments | Comments and replies on projects and leads | **View comments** |
+| Forms | Form templates and filled-in forms | **View forms** |
+| Ride-alongs | Ride-along recordings and their analysis summary | **View ride alongs** |
+| Reviews | The customer review on a project | **View customer reviews** |
+
+Some answers combine areas, so they can need more than one permission. For example, calls on a project need both **View calls** and **View projects**.
+
+## What an assistant can change
+
+| Action | Good to know | Permission |
+| --- | --- | --- |
+| Create a lead | Needs at least one contact, with a name and an email or phone number | **Manage leads** |
+| Update a lead | Status, coordinator, tags, source, confidence, notes, or address | **Manage leads** |
+| Schedule a lead activity | Books or updates an appointment, visit, or follow-up | **Manage leads** |
+| Update a client | Contacts and billing address | **Manage clients** |
+| Post a comment | On a project or lead, including replies | **Post comments** |
+| Send a text | Only in an existing text conversation. The customer gets it right away | **Send text messages** |
+
+## What an assistant can't do
+
+Connected assistants have no action for anything outside the table above. For example, they can't:
+
+- Create or edit estimates, proposals, invoices, or jobs.
+- Record payments or issue refunds.
+- Delete records.
+- Start a new text conversation.
+- Add or edit team members, or change workspace settings.
+
+<Note>
+The approval screen can also list permissions such as **Manage expenses**, **Manage team members**, or **Manage workspace settings**. AI assistants have no action that uses these yet, so you can untick them.
+</Note>
+
+## Related references
+
+- [Permissions and roles matrix](/reference/platform/permissions-roles-matrix)
+- [Integration lifecycle](/reference/config/integration-lifecycle)
+- [AI features and limits](/reference/platform/ai-features-and-limits)
