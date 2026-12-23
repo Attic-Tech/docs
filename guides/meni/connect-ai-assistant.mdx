@@ -1,0 +1,147 @@
+---
+title: "Connect an AI assistant"
+description: "Connect Claude, ChatGPT, or another AI app to Menaia so you can ask about your leads, projects, jobs, and invoices, and make simple updates from a chat."
+icon: "plug"
+keywords: ["mcp", "mcp server", "connect claude", "connect chatgpt", "claude connector", "custom connector", "ai assistant", "model context protocol", "api.menaia.com/mcp", "disconnect claude"]
+---
+
+You can connect an AI app you already use, such as Claude or ChatGPT, to your Menaia workspace. Then you can ask it questions about your work and have it make simple updates, without leaving the chat.
+
+The connection uses **MCP** (Model Context Protocol), a standard way for AI apps to work with other tools. You only need this address:
+
+```text
+https://api.menaia.com/mcp
+```
+
+Once you're connected, try asking:
+
+- "Show me the new leads from this week."
+- "Which invoices are overdue?"
+- "What jobs are scheduled for tomorrow?"
+- "Summarize the latest activity on the Smith project."
+- "Add a comment to the Smith project saying the permit was approved."
+
+<Note>
+Looking for the assistant built into Menaia? See [Ask Meni](/guides/meni/ask-meni). It needs no setup.
+</Note>
+
+## Before you start
+
+- **Your Menaia plan.** Connecting an AI assistant is included in the **Pro** and **Scale** plans. It isn't part of the free trial.
+- **Your own Menaia login.** Each person connects with their own account. The assistant only sees what that person's role and branches allow.
+- **An AI app that supports custom MCP servers.** Which plans include this is up to the app, and it can change.
+
+## Connect your AI app
+
+Do this on a computer, in your web browser. These apps change often, so a button may have a slightly different name.
+
+<Tabs>
+  <Tab title="Claude">
+    <Steps>
+      <Step title="Open your connectors">
+        Sign in to Claude and go to [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
+      </Step>
+      <Step title="Add a custom connector">
+        Click **+ Add**, then **Add custom connector**. Enter `https://api.menaia.com/mcp` and click **Continue**.
+      </Step>
+      <Step title="Choose how to sign in">
+        Name the connector **Menaia** and choose **OAuth** as the sign-in method. If Claude asks which OAuth client to use, choose **Automatic registration (DCR)**. Click **Add**.
+      </Step>
+      <Step title="Approve the connection">
+        Sign in to Menaia and approve the connection. See [Approve the connection in Menaia](#approve-the-connection-in-menaia).
+      </Step>
+      <Step title="Turn it on in a chat">
+        In a chat, click **+**, choose **Connectors**, and make sure Menaia is on.
+      </Step>
+    </Steps>
+
+    **On Claude Team or Enterprise,** an owner adds Menaia for everyone first: go to **Organization settings > Connectors**, click **Add**, then **Custom**, then **Web**, and enter the same address and sign-in method. After that, each person opens their connectors page and clicks **Connect** next to Menaia.
+  </Tab>
+  <Tab title="ChatGPT">
+    OpenAI offers custom MCP servers on ChatGPT **Business**, **Enterprise**, and **Edu**, on the web. On these plans, an admin or owner usually sets up the connection.
+
+    <Steps>
+      <Step title="Add a custom MCP server">
+        In ChatGPT, go to **Plugins**, click the plus button, then **Add custom MCP server**.
+      </Step>
+      <Step title="Enter the Menaia details">
+        Name it **Menaia**. Under **Connection**, enter `https://api.menaia.com/mcp`, and choose OAuth for authentication.
+      </Step>
+      <Step title="Create it">
+        Select **I understand and want to continue**, then click **Create as a plugin**.
+      </Step>
+      <Step title="Approve the connection">
+        When you're sent to Menaia, sign in and approve the connection. See [Approve the connection in Menaia](#approve-the-connection-in-menaia).
+      </Step>
+      <Step title="Use it in a chat">
+        In a new chat, type **@** and select Menaia.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Other apps">
+    Add a remote MCP server in your app's settings and enter `https://api.menaia.com/mcp`. The app needs to support:
+
+    - **Remote MCP servers** over HTTP (also called "streamable HTTP").
+    - **OAuth sign-in** with automatic client registration (also called "dynamic client registration" or "DCR").
+
+    You don't need an API key or a client ID. The app opens Menaia in your browser so you can sign in and approve the connection.
+  </Tab>
+</Tabs>
+
+## Approve the connection in Menaia
+
+<Steps>
+  <Step title="Sign in">
+    Use your usual Menaia login. If you're already signed in, you skip this step.
+  </Step>
+  <Step title="Choose your organization">
+    If you belong to more than one organization, pick the one to connect and click **Continue**. Each connection works with one organization.
+  </Step>
+  <Step title="Review the permissions">
+    Every permission starts ticked. Untick anything the assistant shouldn't do. For example, untick **Send text messages** if it should never text a customer. You only see permissions your own role has.
+  </Step>
+  <Step title="Approve">
+    Check the email address you're connecting as, then click **Approve**. You go back to your AI app.
+  </Step>
+</Steps>
+
+For what each permission lets an assistant do, see [What connected AI assistants can do](/reference/config/ai-assistant-access).
+
+## Use it safely
+
+<Warning>
+An assistant can text your customers and change your records if you leave those permissions ticked. A text is sent right away and can't be taken back.
+</Warning>
+
+- **Review before you allow.** Check the customer, the wording, and the details before you let the assistant send or change anything.
+- **Check important numbers.** AI assistants can make mistakes. Confirm totals and dates in Menaia before you act on them.
+- **Know where your data goes.** What the assistant looks up is shared with the AI app you connected, under that app's own terms.
+- **Don't share a connection.** Anything done through it is done as you.
+
+## Disconnect
+
+Remove Menaia from the AI app you connected. In Claude, open your connectors page, select Menaia, open the three-dot menu, and click **Remove**.
+
+To change the permissions you gave, remove the connection and add it again.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| **This authorization link has expired** | Close the window and start again from your AI app. |
+| **Start the connection again** | The request was approved before an organization was chosen. Add the connection again from your AI app. |
+| **Authorization is temporarily unavailable** | Something went wrong on Menaia's side. Try again later, or contact support if it keeps happening. |
+| You approved the connection, but the assistant can't load anything from Menaia | Ask an admin whether your workspace is on the **Pro** or **Scale** plan. |
+| The assistant can't find a record you expect | Check that you can open it in Menaia yourself, and that you connected the right organization. |
+| The assistant says it isn't allowed to do something | The permission may be unticked, or your role may not include it. Remove the connection and add it again to change permissions. |
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="What connected AI assistants can do" icon="list-check" href="/reference/config/ai-assistant-access">
+    See everything an assistant can look up and change.
+  </Card>
+  <Card title="Ask Meni" icon="sparkles" href="/guides/meni/ask-meni">
+    Use the assistant built into Menaia.
+  </Card>
+</CardGroup>
