@@ -1,10 +1,10 @@
 ---
 title: "Performance periods"
-description: "How performance periods are bucketed by timeframe and level, what feeds their metrics, when they recompute, and who can read or regenerate them."
-keywords: ["performance periods", "leaderboard metrics", "production per hour", "regenerate performance periods", "weekly monthly quarterly"]
+description: "How performance periods are bucketed by timeframe and level, what feeds their metrics, when they recompute, and who can read them."
+keywords: ["performance periods", "leaderboard metrics", "production per hour", "weekly monthly quarterly"]
 ---
 
-This reference explains how performance periods are organized, what data feeds their metrics, when those metrics recompute, and who can view or rebuild them.
+This reference explains how performance periods are organized, what data feeds their metrics, when those metrics recompute, and who can view them.
 
 Performance periods are the pre-aggregated numbers behind your leaderboards and the home dashboard. They roll up closed-job production, bonus, and customer-review metrics, grouped by timeframe and by level. They are never edited by hand — they are rebuilt ("regenerated") from the underlying jobs, bonus payouts, and reviews.
 
@@ -82,7 +82,7 @@ When several people work the same job, Branch and Company job totals count that 
 
 ## When metrics recompute
 
-There are two ways a period rebuilds. Both **delete the affected period rows and re-insert them** — there is no in-place editing of a metric.
+A period rebuilds automatically, in the background. Each rebuild **deletes the affected period rows and re-inserts them** — there is no in-place editing of a metric.
 
 ### Automatic, after a job or review changes
 
@@ -90,16 +90,7 @@ When a customer review is recorded on a job, the affected periods recompute in t
 
 Because this runs in the background, updated numbers appear a short time after the change rather than in the same instant, and during busy periods rebuilds complete one after another. See [Background processing](/reference/platform/background-processing) for the timing and retry behavior.
 
-### Manual bulk regeneration
-
-A regeneration control lets an authorized user rebuild periods in bulk. The rebuild can be scoped by **date range**, by **level**, and by **timeframe**, and can be run as a **dry run**:
-
-- **Dry run** returns an estimate only — how many periods, roughly how long, and how many jobs and payouts are affected. Nothing is written.
-- **Live run** deletes the matching periods (by level, timeframe, optional date range, and optional workspace), re-inserts them from the job and bonus data, links the bonus payouts and reviews, then runs the follow-up passes below. It reports how many periods were deleted and rebuilt and how long it took.
-
-Leaving the date range empty rebuilds the entire history.
-
-### Follow-up passes (both ways)
+### Follow-up passes
 
 After the base rebuild, two passes update the new rows:
 
@@ -116,7 +107,7 @@ There is no scheduled "close the period, open the next one" step. Periods are no
 
 Instead, a job's closed date deterministically maps it to its bucket, and that bucket is (re)built whenever the job — or a review on it — changes. A new week, month, quarter, or year row simply comes into existence the first time a qualifying closed job falls into it.
 
-To correct history — for example after a back-dated job or a fixed time zone — re-run the manual regeneration over the affected date range. That deletes and rebuilds those buckets from current data.
+To correct history — for example after a back-dated job — change the underlying job or record a review on it, and the affected buckets rebuild automatically, deleting and re-inserting those rows from current data.
 
 ## Reading periods
 
@@ -124,9 +115,9 @@ Periods are scoped to your workspace and can be filtered by level, timeframe, ti
 
 For Personal periods, blocked users and people without a qualifying role are filtered out of results.
 
-## Who can view and regenerate
+## Who can view
 
-Performance periods are available to signed-in employees and are governed by role.
+Performance periods are read-only and are available to signed-in employees, governed by role.
 
 <Card title="Rule: viewing your own vs. others' data">
 A person who can read performance data but not all of it is limited to their **own** Personal rows. Requesting another person's Personal data returns "You do not have permission to view other users' performance data." A request that isn't from an employee account returns "Performance periods require an employee principal."
@@ -136,12 +127,12 @@ A person who can read performance data but not all of it is limited to their **o
 Filtering by a branch you don't have access to returns "You do not have access to this branch."
 </Card>
 
-- **Admin** — full access, including manual regeneration.
-- **Ops Manager** — can create, read, update, and delete performance data across the workspace.
+- **Admin** — can read all performance data across the workspace.
+- **Ops Manager** — can read all performance data across the workspace.
 - **Crew Leader** — can read performance data, including others' (for leaderboards).
 - **Crew Member** — can read their own Personal data only.
 
-Bulk regeneration is restricted to **Admin** only. Ops Manager can create, read, update, and delete performance data but cannot bulk-regenerate it. See [Roles and permissions matrix](/reference/platform/permissions-roles-matrix) for the full breakdown, and [Org and branch scoping](/reference/platform/org-branch-scoping) for how workspace and branch filters apply.
+See [Roles and permissions matrix](/reference/platform/permissions-roles-matrix) for the full breakdown, and [Org and branch scoping](/reference/platform/org-branch-scoping) for how workspace and branch filters apply.
 
 ## Quick reference
 
@@ -149,7 +140,7 @@ Bulk regeneration is restricted to **Admin** only. Ops Manager can create, read,
 - **Only Closed Jobs with a branch, a closed date, and a bonus payout feed periods.** Jobs with no estimated labor hours get no bonus payout, so they stay out of Personal periods (Branch and Company job totals still include them).
 - **Buckets use local calendar time** — branch time zone for Personal and Branch, workspace time zone for Company. The "week" is a week-of-month (1 to 5).
 - **Stored metrics** (production per hour, bonus per hour, average time savings, average jobs per user) are computed at rebuild time, not on read.
-- **Two rebuild paths:** automatic (after a review or job change, targeted to that job's buckets) and manual bulk regeneration (scopable, with a dry-run option).
+- **Rebuilds are automatic** — after a review or job change, targeted to that job's buckets.
 - **No scheduled rollover** — buckets materialize when a qualifying closed job falls into them.
 - **Only Crew Member and Crew Leader count toward personal metrics.**
-- **Regenerate:** Admin only. **Read others' data:** Admin, Ops Manager, Crew Leader. **Read own data:** Crew Member.
+- **Read others' data:** Admin, Ops Manager, Crew Leader. **Read own data:** Crew Member.
