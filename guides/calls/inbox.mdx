@@ -2,7 +2,7 @@
 title: "Use the Communications inbox"
 description: "Text clients, keep every call, voicemail, and marketplace message with the person it belongs to, and reply faster with snippets and AI drafts."
 icon: "inbox"
-keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details", "call summary", "call transcript"]
+keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "text from your own number", "number tabs", "texts per number", "numbers this customer was texted from", "no number to text from", "move texts to another number", "also texted from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details", "call summary", "call transcript"]
 ---
 
 The **Communications** inbox is where your team talks to customers. Texts, calls, and voicemails with the same person land in one conversation, and messages from marketplaces such as Thumbtack or Yelp show up here too. You can reply, call back, and turn a promising conversation into a lead without leaving the page.
@@ -30,7 +30,7 @@ Once setup is submitted, the carriers review it — usually a few days for a tol
 | The carriers didn't approve it, or it needs attention | "Texting from this number stays off until its registration is sorted out." |
 | The number isn't registered for texting | "This number cannot send texts yet. It can still make and receive calls." |
 
-If a conversation's own number can't text yet but you're on another number that can, a **Reply from another number** button lets you move the whole conversation — texts and calls — to that number. Marketplace conversations keep their own reply box the whole time, since they don't go through your texting number.
+If the number you have open can't text yet but you're on another number that can, a **Reply from another number** button appears under the message box. When the customer has only ever been texted on that one number, it moves the whole conversation — texts and calls — to the number you pick. When the customer has texts on more than one of your numbers (see [Texts per number](#texts-per-number)), it moves only the texts on the open number, and texts on your other numbers stay where they are. Either way Menaia asks you to confirm first, since the customer sees your next text come from the new number. Marketplace conversations keep their own reply box the whole time, since they don't go through your texting number.
 
 Once a number's registration is approved, the message box turns on and you can text from that number. To add more numbers, choose who each one rings, or set up voicemail and call recording, see [Communications settings](/guides/settings/communications).
 
@@ -107,6 +107,10 @@ The **Calls** tab has no number switcher — filter it by line with the **Line**
 To call a number straight away without starting a conversation, use the **Keypad** button next to **New**. See [Call any number from the keypad](/guides/calls/use-the-dialer#call-any-number-from-the-keypad).
 
 <Note>
+You text from a number you're on, so if you aren't on any of your workspace's phone lines there's no number to send from. **New** is then turned off and reads "You have no number to text from. Ask an admin to add you to a phone line." An admin adds you to a line under [People on a number](/guides/settings/communications#people). If you're on numbers but none of them is approved for texting yet, **New** instead reads "None of your numbers can send texts yet."
+</Note>
+
+<Note>
 If your workspace has run out of Meni tokens, **Start conversation** on the **New Number** tab shows a lock instead. Clicking it explains "Calls and texts are paused until your workspace gets more tokens." and offers a way to top up. Picking an existing contact still opens the conversation, where the message box shows the same lock. See [Meni tokens](/reference/platform/ai-features-and-limits#meni-tokens-power-ai-features).
 </Note>
 
@@ -117,6 +121,18 @@ Click a conversation to open it. Texts, calls, and voicemails with that person a
 A recorded call can show an AI **Call summary** with **Next steps** and a **View transcript** link, on the web and in the Menaia mobile app. See [Read a call's AI summary](/guides/calls/browse-and-review-calls#read-a-calls-ai-summary).
 
 On the wider desktop layout the conversation opens beside the list. Drag the divider between them to give either side more room — double-click it, or press **Enter** when it's focused, to go back to the default width. The width you set is remembered the next time you open the inbox.
+
+### Texts per number
+
+A customer can be texted on — and reply to — more than one of your workspace's numbers, and each number keeps its own thread of texts inside the one conversation. When you can see texts on two or more of your numbers for the same customer, a row of **tabs** appears at the top of the conversation, one per number, labeled "Numbers this customer was texted from." Each tab shows that number's own texts and its own unread count, and the tab you have open is the number you reply from. When the tabs don't all fit, the row scrolls sideways to the open one. Tabs show on the web and in the Menaia mobile app.
+
+You only get a tab for a number you're on. If a teammate has also texted this customer from a number you can't see, a line below the thread tells you so — for example "Dana also texted this customer from another number." — along with when their last text was, but never what they wrote.
+
+The tab you have open also decides which number a new lead, a quick job, or the [conversation details](#details-notes-and-tags) use, so they're right even for a number you don't normally work. If the open tab's number can't text — its [registration](#turn-on-texting) is still being set up, or it's a number you aren't on — the message box tells you why, the same as on a single-number conversation, and offers another number to [reply from](#turn-on-texting) when one of yours can text.
+
+<Note>
+These per-conversation tabs are separate from the [number switcher](#switch-between-your-numbers) above the list, which filters which conversations you see rather than which number you reply on.
+</Note>
 
 ### The header
 
@@ -162,7 +178,7 @@ Anyone who works the inbox's texts or calls can mark a number as spam. It isn't 
 Type in the message box and press **Enter** to send. Press **Shift+Enter** for a new line.
 
 - **Photos.** Click the paperclip to attach up to 10 images (JPEG, PNG, or GIF, up to 5 MB each). Wait for them to finish uploading before you send.
-- **The From line.** When a conversation is tied to one of your numbers, a **From** line above the message box shows that number with a lock. Hover over it to see why: the customer wrote to that line, so the conversation stays locked to it, and calls you place from the conversation go out on it too.
+- **The From line.** A **From** line above the message box shows the number you're replying on, with a lock. Hover over it to see why: your texts and calls to this customer go out on that number. A customer can be texted on more than one of your numbers — each on its own [tab](#texts-per-number) — and the From line follows the tab you have open, so switch tabs to reply from a different number.
 - **Long messages.** There's no length limit. Phone carriers deliver a long text in segments, and curly quotes, long dashes, and similar punctuation from a phone keyboard are sent as their plain versions so a text takes fewer segments. A very long message (more than about 1,600 characters) goes out as several texts instead, broken at a paragraph, line, sentence, or word so no word is cut, and they arrive in order. Each part shows as its own message in the thread, with its own delivery status, and any photos ride on the first one.
 - **Failed texts.** If a text doesn't go through, it's marked **Failed**. Click **Retry** to send it again. When a long message went out in parts and one part fails, the parts after it are marked **Failed** without being sent — so the customer never gets the end of a message whose start didn't go — and **Retry** sends them in order.
 - **Out of tokens.** On workspaces that use token billing, outbound texting pauses when the balance runs out. The send button becomes a lock; clicking it — or pressing **Enter** — explains "Calls and texts are paused until your workspace gets more tokens." and offers a way to top up. **Retry** on a failed text locks the same way, since a retry is a fresh send. Your draft stays in the box, and texting resumes once an Admin tops up the balance. See [Meni tokens](/reference/platform/ai-features-and-limits#meni-tokens-power-ai-features).
