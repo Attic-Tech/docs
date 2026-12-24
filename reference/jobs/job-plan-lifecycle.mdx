@@ -1,43 +1,42 @@
 ---
 title: "Job plan lifecycle"
-description: "The three job-plan statuses (Draft, Complete, Approved), how a plan is built, submitted, and approved, who can do each, and how the job's status follows along."
+description: "The two job-plan statuses (Draft, Complete), how a plan is built and submitted, who can do each, and how the job's status follows along."
 keywords:
   - "what are the job plan statuses"
   - "how do I submit a job plan"
-  - "who can approve a job plan"
+  - "who can submit a job plan"
   - "why can't I submit the plan"
   - "why is the plan read only"
-  - "what happens to the job when the plan is approved"
-  - "how do I edit an approved plan"
+  - "how does a submitted plan get the job ready to schedule"
+  - "how do I edit a submitted plan"
 ---
 
-This reference explains the job plan: the crew-facing breakdown of a job into phases, each with its days, employees, subcontractors, vehicles, equipment, and work-item allocations. It covers the three statuses a plan moves through, who can build, submit, and approve it, what must be true before each step, and how the parent job's status follows along.
+This reference explains the job plan: the crew-facing breakdown of a job into phases, each with its days, employees, subcontractors, vehicles, equipment, and work-item allocations. It covers the two statuses a plan moves through, who can build and submit it, what must be true before each step, and how the parent job's status follows along.
 
 The user-facing roles referenced below are: **Admin**, **Ops Manager**, **Sales Admin**, **Sales Member**, **Client Coordinator**, **Crew Leader**, and **Crew Member**.
 
 ## The plan statuses
 
-A job has at most one plan, and that plan is always in one of exactly three statuses:
+A job has at most one plan, and that plan is always in one of exactly two statuses:
 
 - **Draft** — the plan is being built and is editable. This is the status every new plan starts in.
 - **Complete** — the plan has been submitted. ("Submit" is the action that moves a plan here.)
-- **Approved** — a manager has signed off on the submitted plan.
 
 A plan always starts as **Draft** when it is first created.
 
 ### Statuses move forward, not back
 
-In normal use a plan moves Draft to Complete to Approved, one step at a time. The submission checks and the "submitted" timestamp only apply when a plan first becomes Complete; the approval stamp only applies when a plan first becomes Approved. Re-running these steps is safe and won't overwrite the original record.
+In normal use a plan moves Draft to Complete, one step at a time. The submission checks and the "submitted" timestamp only apply when a plan first becomes Complete. Re-submitting is safe and won't overwrite the original record.
 
-## Who builds, submits, and approves
+## Who builds and submits
 
-Building, saving a draft, submitting, and approving a plan are all the same level of access. The roles that can do all of them are:
+Building, saving a draft, and submitting a plan are all the same level of access. The roles that can do all of them are:
 
 - **Admin**
 - **Ops Manager**
 - **Crew Leader**
 
-These roles can create a plan, save drafts, submit, and approve.
+These roles can create a plan, save drafts, and submit.
 
 Everyone else with access to the job can **view** the plan but not change it:
 
@@ -46,9 +45,9 @@ Everyone else with access to the job can **view** the plan but not change it:
 - **Client Coordinator** — view only
 - **Crew Member** — view only
 
-### Approving needs no special permission
+### Signing off is a job-status action, not a plan status
 
-There is no separate "approver" role or approve permission. Approving a plan requires the same access as editing it. The person who approves is recorded automatically from who is signed in — it is not chosen from a list. Note, though, that there is currently no approve action in the app itself — see [Approving](#approving-complete-to-approved) below.
+There is no "approved" plan status and no separate approve step on the plan itself. A plan stops at **Complete**. A reviewer signs off by advancing the **job's** status from **Pending Review** to **Requires Scheduling** on the jobs list — see [How the job's status follows the plan](#how-the-jobs-status-follows-the-plan) below and the [Submit and approve](/guides/jobs/submit-and-approve) guide.
 
 For the full role-by-area breakdown, see [/reference/platform/permissions-roles-matrix](/reference/platform/permissions-roles-matrix). For how jobs and plans are limited to your organization and branch, see [/reference/platform/org-branch-scoping](/reference/platform/org-branch-scoping).
 
@@ -56,7 +55,6 @@ For the full role-by-area breakdown, see [/reference/platform/permissions-roles-
 
 - **Created by** — recorded when the plan is first created.
 - **Submitted** — a timestamp recorded when the plan becomes Complete. The plan card shows the plan's creator as the submitter.
-- **Approved by / approved on** — the approver and a timestamp, recorded when the plan becomes Approved.
 
 ## Building and saving a draft
 
@@ -136,31 +134,26 @@ On submit, any pending work-order changes are acknowledged before the plan flips
 
 ### After a successful submit
 
-- A successful submit can contribute to the **Plan Captain** badge, which unlocks after a user has ten distinct submitted-or-approved plans they created.
+- A successful submit can contribute to the **Plan Captain** badge, which unlocks after a user has ten distinct submitted plans they created.
 - You're returned to the jobs list.
 - If submit fails, you'll see "Failed to submit plan".
 
-## Approving (Complete to Approved)
+## Signing off after review
 
-Approving moves a submitted plan to **Approved**. When this happens, the approver and the approval date are recorded automatically from who is signed in.
-
-The stamps are recorded only the first time a plan is approved — approving again won't overwrite the original approver or date.
-
-**There is currently no approve action in the app.** Nothing on the plan or the job moves a plan from **Complete** to **Approved**. In practice a reviewer signs off by advancing the job's status from **Pending Review** to **Requires Scheduling** on the jobs list — that advances the job, but the plan itself stays **Complete**. The **Approved** status and its stamps remain part of the lifecycle and behave as described here whenever a plan does reach it.
+A submitted plan stops at **Complete**. There is no separate "approve" action on the plan, and nothing moves the plan past Complete. A reviewer signs off by advancing the **job's** status from **Pending Review** to **Requires Scheduling** on the jobs list — that advances the job, while the plan itself stays **Complete**. See the [Submit and approve](/guides/jobs/submit-and-approve) guide for both sides of that flow.
 
 ## How the job's status follows the plan
 
-When the plan's status actually changes, the parent job's status updates in lockstep, as part of the same action, so the plan and the job can never disagree:
+When the plan is submitted, the parent job's status updates in lockstep, as part of the same action, so the plan and the job can never disagree:
 
 - Plan becomes **Complete** — job moves to **Pending Review**.
-- Plan becomes **Approved** — job moves to **Requires Scheduling**.
-- Any other change — the job status is left alone.
+- Any other plan change — the job status is left alone.
 
-The link runs one way. Changing the job's status directly — for example, a reviewer setting a **Pending Review** job to **Requires Scheduling** — does not change the plan; it stays **Complete**.
+Getting the job to **Requires Scheduling** is a separate, manual step: a reviewer sets the **Pending Review** job to **Requires Scheduling** directly on the jobs list. That job-status change does not change the plan; it stays **Complete**.
 
 ## What locks editing
 
-There is no hard freeze on a Complete or Approved plan — a manager can always re-open and edit it. Instead, "done" plans are shown read-only by default, and you step back into edit mode deliberately.
+There is no hard freeze on a Complete plan — a manager can always re-open and edit it. Instead, "done" plans are shown read-only by default, and you step back into edit mode deliberately.
 
 ### Read-only view
 
@@ -168,7 +161,7 @@ On the project's **Job Plan** tab:
 
 - no plan — an empty state with **Create Plan**,
 - **Draft** — a "Plan saved as draft" state with a draft action,
-- **Complete** or **Approved** — the plan renders read-only.
+- **Complete** — the plan renders read-only.
 
 The read-only view shows the submitter's name and the submitted date, and only an **Edit Plan** link — no Submit or Save Draft buttons. The **Edit Plan** link returns you to the editable builder, so a manager can always re-enter edit mode. The lock is presentational, not a permanent freeze.
 
@@ -186,14 +179,13 @@ The plan card, on the **Job Plan** tab of the job's project page, shows status-s
 - no plan — "No Plan Found" / **Create Plan**
 - **Draft** — "Draft in Progress" / **Continue Planning** (shows creator and created date)
 - **Complete** — "Plan Complete" / **View Plan** (shows creator and submitted date)
-- **Approved** — "Plan Approved" / **View Plan** (shows approver and approved date; since there's currently no in-app approve action, plans normally stop at "Plan Complete")
 
 ## Quick reference
 
-- **Statuses:** Draft to Complete (submit) to Approved, moving forward one step at a time.
-- **Build / submit / approve:** Admin, Ops Manager, Crew Leader. Everyone else is view-only.
-- **Approving** records the approver automatically and needs no special permission — but there is currently no in-app approve action; reviewers advance the job's status and the plan stays Complete.
+- **Statuses:** Draft to Complete (submit) — the two statuses a plan moves through.
+- **Build / submit:** Admin, Ops Manager, Crew Leader. Everyone else is view-only.
+- **Signing off:** there is no approve action on the plan; a reviewer advances the job's status from Pending Review to Requires Scheduling and the plan stays Complete.
 - **Submission requires** acknowledged crew notes, at least one employee or subcontractor, at least one assigned item, every phase with at least one day, every day complete, and no allocation shortfall.
 - **Employee hours** must be between 0.5 and 24 per day, in half-hour steps.
-- **Job status follows the plan:** Complete to Pending Review, Approved to Requires Scheduling.
-- **Editing isn't frozen** — non-Draft plans show read-only, and **Edit Plan** re-opens the builder.
+- **Job status follows the plan:** Complete to Pending Review. Requires Scheduling is reached by a reviewer advancing the job manually.
+- **Editing isn't frozen** — a Complete plan shows read-only, and **Edit Plan** re-opens the builder.
