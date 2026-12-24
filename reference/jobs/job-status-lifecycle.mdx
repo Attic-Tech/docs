@@ -13,7 +13,7 @@ The user-facing roles referenced below are: **Admin**, **Ops Manager**, **Sales 
 
 A job is the unit of operational work created when an estimate is sold. Every job carries exactly one status. A workspace starts with ten default statuses and can rename, recolor, reorder, add, and turn off statuses under **Settings → Jobs** (the **Job statuses** page), so the exact names and the set of statuses differ by company (see [Status config vs usage](/reference/config/status-config-vs-usage#configuring-job-statuses)). Each status keeps a fixed **type** — Crew lead, Planning, Plan review, Scheduling, Active, Closed, or Cancelled — and it's the type, not the name, that drives every rule on this page. A job moves between statuses two ways:
 
-- **Automatically**, in response to upstream events (a crew lead being assigned, a plan being approved, a schedule being published, an estimate being lost, and so on).
+- **Automatically**, in response to upstream events (a crew lead being assigned, a plan being submitted, a schedule being published, an estimate being lost, and so on).
 - **Manually**, when a user changes the status from the Jobs list.
 
 A [quick job](/guides/jobs/quick-jobs) skips the planning steps: it starts at the first status of the **Active** type that's on (**Pre-Production** by default).
@@ -26,8 +26,8 @@ Every workspace ships with these ten statuses. The table shows each one's name a
 |---|---|---|
 | **Requires Crew Lead** | Crew lead | The job exists but has no crew lead assigned yet. This is the starting status of every newly created job, when the Crew lead type is on. |
 | **Plans In Progress** | Planning | A crew lead is assigned and the job plan is being built. |
-| **Pending Review** | Plan review | The job plan is complete and waiting to be reviewed and approved. |
-| **Requires Scheduling** | Scheduling | The plan is approved; the job now needs shifts scheduled on the calendar. |
+| **Pending Review** | Plan review | The job plan is complete and waiting to be reviewed. |
+| **Requires Scheduling** | Scheduling | The plan has been reviewed and signed off; the job now needs shifts scheduled on the calendar. |
 | **Pre-Production** | Active | Shifts have been published; the job has a scheduled date and is ready to run. |
 | **In Production** | Active | Work is underway on site. |
 | **Production Complete** | Active | Field work is finished. |
@@ -61,12 +61,13 @@ Manually setting a job back to **Requires Crew Lead** resets the job: it clears 
 
 Because this can't be undone, choosing **Requires Crew Lead** from a job's status dropdown on the **Jobs** page opens a confirmation dialog — **Move this job back to Requires Crew Lead?** — spelling out that it permanently deletes the job plan, the crew's logged hours, the assigned crew, and the scheduled date. The job's status doesn't change until you confirm with **Delete plan and hours**; choosing **Cancel** leaves the job exactly as it was. The prompt only appears when the job is moving *into* **Requires Crew Lead** from another status — a job already in that status has nothing left to clear.
 
-### Completing and approving the plan advances the job
+### Completing the plan advances the job
 
-As the job's plan progresses, the job advances automatically:
+When the job's plan is submitted, the job advances automatically:
 
 - When the plan is marked **complete**, the job moves to **Pending Review**.
-- When the plan is **approved**, the job moves to **Requires Scheduling**.
+
+Moving on from **Pending Review** to **Requires Scheduling** is not automatic — a reviewer signs off by setting the job's status to **Requires Scheduling** directly on the jobs list. See [Submit and approve](/guides/jobs/submit-and-approve).
 
 ### Publishing the schedule advances to Pre-Production
 
