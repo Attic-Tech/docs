@@ -520,6 +520,63 @@ To turn replies back off, click **Remove API key** on the card. CallRail text co
 
 Open the CallRail page again and click **Disconnect**. It takes effect right away, with no confirmation step. Menaia stops accepting calls from CallRail and forgets the signing key, so you'll paste a fresh one from CallRail if you reconnect later. Ad clicks already saved on your calls and leads stay put.
 
+## Telegram
+
+**Telegram** brings your crews' and subcontractors' Telegram job groups into Menaia — you'll find it under the **Automations** category. Many crews already run each job in a Telegram group; add the **Menaia bot** to a group and that group becomes a conversation in your **Communications** inbox, where every message, photo, file, and voice message shows up and your office can reply. You can also send a job's details straight to a crew's group and let them accept or reject it. Telegram is free to connect.
+
+<Note>
+Telegram is set up from the Integrations page, which is an **admin** area. Each admin links their own Telegram account once, and from then on any group they add the bot to shows up in the inbox. You then choose, per group, which teammates (of any role) can see it and reply to it — they work it from the [Communications inbox](/guides/calls/inbox#telegram-groups), not from this page.
+</Note>
+
+### Link your Telegram and add a group
+
+<Steps>
+  <Step title="Link your Telegram">
+    From the marketplace, open the **Telegram** card and click **Link my Telegram** in the **Get Started** panel. A **Link your Telegram** window opens — click **Open Telegram**, then in the chat that opens press **Start** and **Confirm**. The link works once and stops working after 10 minutes; if it expires, click **Get a new link**. Once you confirm, you'll see a **Telegram linked** message and a **Connected** badge.
+  </Step>
+  <Step title="Add the bot to a group">
+    In the **Groups** card, click **Add to a group**. Telegram opens its own list of your groups and you pick one there — or, in Telegram itself, open the group and add the Menaia bot as a member. The group appears in the **Groups** card within a few seconds.
+  </Step>
+  <Step title="Choose who sees it">
+    A new group is seen only by the person who added it until you add more people. Open the group (the **Manage** control) to add teammates and roles and to decide who can reply — see [Set up a group](#set-up-a-group).
+  </Step>
+</Steps>
+
+<Note>
+Only messages sent **after** the bot joins come into Menaia — earlier messages in the group don't. A group only connects when someone from your company adds the bot, so nobody outside can point a group at your account.
+</Note>
+
+### Set up a group
+
+Open a group from the **Groups** card to manage it. Admins always see every group; everyone else sees only the groups they're added to.
+
+- **Jobs for** — match the group to one **crew lead** or one **subcontractor**. Jobs you send to that person from a job page go to this group. Each person has at most one group.
+- **People in this group** — add teammates and whole roles so they can see the group in their inbox, and switch **reply** on or off for each. Someone with reply off can read the group but not answer it.
+- **Disconnect group** — removes the Menaia bot from the group. You'll be asked to confirm. Messages sent in Telegram after that don't come into Menaia and nobody can reply, but the old messages stay in the inbox. To reconnect, add the bot to the group again.
+
+### Set the job message
+
+The Telegram page has a **Job message** card — one format for every job your company sends to a group. Admins can click **Edit job message** to change it:
+
+- **Message** — the text a crew gets, built from a job's fields with the **Insert** buttons: **Client name**, **Phone**, **Address**, **Job type**, **Appt time**, **Tags**, **Project note**, and a **Note when sending** that the sender can add for a single send. A field the job has nothing for reads "Not set"; an empty note prints nothing.
+- **Buttons** — switch on the buttons that appear under the message in Telegram: **Accept job**, **Reject job**, and **Open address** (opens the job's address in Google Maps). Rejecting a job removes the message from the group.
+- **Job status** — optionally move the job to a status you choose when it's sent, when it's accepted, and when it's rejected. A job only moves while it's still in the status the previous step left it in. Closed, cancelled, crew-lead, and Pending Payment statuses are never used for an automatic move.
+
+### What changes once connected
+
+- **Your groups appear in the inbox.** Each connected group becomes a conversation in the **Communications** inbox, with its Telegram name, picture, and member count, and a **Telegram** source badge. You can filter to just these from the inbox's number switcher under **Telegram groups**. See [Telegram groups in the inbox](/guides/calls/inbox#telegram-groups).
+- **Replies go out as the Menaia bot.** Anyone you've given reply rights can answer from the inbox. Replies show in Telegram as the Menaia bot, with the name of the person who wrote them at the start. You can send text, photos, PDFs, videos (MP4, MOV), and audio (MP3, M4A, WAV).
+- **You can send jobs to a crew's group.** On a job's page, a **Telegram** row shows whether the job was sent, what the crew answered, and a **Send to Telegram** button. Anyone who can reply in the matched crew lead's or subcontractor's group can send it. The row then shows who it was sent to and whether it's still waiting, was **Accepted**, or was **Rejected**, and lets you send it again, move it to someone else, or delete it from the group.
+- **The office is notified of answers.** When a crew lead or subcontractor accepts or rejects a job, the office — and the person who sent it — can be told. Choose who with a notification rule, and how it's delivered in notification preferences. See [Notification rules](/guides/settings/notification-rules) and [Notification preferences](/guides/settings/notification-preferences).
+
+### Linked accounts
+
+The **Linked accounts** card lists everyone who has linked their Telegram. An admin can unlink a teammate from here; that person then can't add the bot to new groups until they link again, but groups they already connected stay in the inbox.
+
+### Unlink your Telegram
+
+To stop, open the Telegram page and click **Unlink my Telegram**, then confirm. You won't be able to add the bot to new groups until you link again, but groups you already connected stay in the inbox. To stop receiving a particular group, open it from the **Groups** card and use **Disconnect group** instead.
+
 ## Data Sources
 
 **Data Sources** connects the tools your business already runs on — QuickBooks, Stripe, Salesforce, Google Sheets and hundreds more — so Meni can answer questions that span all of your business data. You'll find it under the **Data** category.

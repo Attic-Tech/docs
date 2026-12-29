@@ -2,7 +2,7 @@
 title: "Use the Communications inbox"
 description: "Text clients, keep every call, voicemail, and marketplace message with the person it belongs to, and reply faster with snippets and AI drafts."
 icon: "inbox"
-keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details", "call summary", "call transcript"]
+keywords: ["communications", "inbox", "texting", "text a client", "sms", "mms", "send a photo by text", "turn on texting", "phone setup", "texting pending", "registration under review", "reply from another number", "snippets", "saved replies", "ai reply", "voicemail", "thumbtack messages", "yelp messages", "convert to lead", "create new lead", "create a lead from a conversation", "ask meni about this thread", "schedule new event from inbox", "unread messages", "mark as unread", "mark conversation unread", "number switcher", "lead requests", "angi messages", "zapier messages", "web form leads", "notifications", "out of tokens", "mark as spam", "block a number", "unblock", "conversation notes", "tag a conversation", "filter conversations", "saved filters", "conversation details", "call summary", "call transcript", "telegram", "telegram groups", "telegram job group", "reply in telegram", "send a photo in telegram", "menaia bot"]
 ---
 
 The **Communications** inbox is where your team talks to customers. Texts, calls, and voicemails with the same person land in one conversation, and messages from marketplaces such as Thumbtack or Yelp show up here too. You can reply, call back, and turn a promising conversation into a lead without leaving the page.
@@ -251,6 +251,20 @@ When a marketplace conversation is worth pursuing, open **More actions** (the th
 </Steps>
 
 Once the lead is created, **Create New Lead** disappears from the conversation. For Thumbtack conversations, the header then links to **View Lead**, or to **View Client Page** once the lead has a client. The request category, the customer's location, and the platform's answers are copied into the lead's notes, and the lead is credited to the matching lead source. For who can do this and which branch the lead lands in, see [Lead capture rules](/reference/leads/capture-rules#converting-an-inbox-conversation-to-a-lead).
+
+## Telegram groups
+
+If your workspace has connected [Telegram](/guides/settings/integrations#telegram), your crews' and subcontractors' Telegram job groups show up here too. These aren't lead requests or a customer's thread — they're your own job groups, where the whole crew can see every message, photo, file, and voice message that comes through.
+
+A Telegram group shows in the inbox with its own name, picture, and a **Telegram** source badge; its row says how many people are in the group rather than naming a caller. You see a group only if you're on its people list — admins always see every group. To look at just your groups, open the [number switcher](#switch-between-your-numbers) and pick **Telegram groups** ("Groups the Menaia bot is in").
+
+Open a group to read it. Because a group isn't a caller, there's no number to copy or call, no lead to create, and nothing to block.
+
+- **Reply if you're allowed to.** If an admin has given you reply rights for the group, the message box is open. Your replies go out as the Menaia bot, with your name at the start, so the crew knows who answered. Alongside text, you can attach photos, PDFs, videos (MP4, MOV), and audio (MP3, M4A, WAV). You can also reply to a specific message in the group.
+- **Read-only otherwise.** If you can see the group but not reply, the box says so and points you to ask an admin to turn replies on. An admin sets who sees and who replies from **Integrations → Telegram** — see [Set up a group](/guides/settings/integrations#set-up-a-group).
+- **If the bot leaves the group**, the conversation shows a **Bot removed** badge, the message box closes, and messages sent in Telegram after that don't come in. The old messages stay in the inbox. To reconnect, add the Menaia bot to the group again.
+
+Jobs you send to a crew's group from a job page appear in the conversation too, and the crew's answer (accepted or rejected) comes back there. See [Telegram](/guides/settings/integrations#telegram).
 
 ## Voicemails
 
