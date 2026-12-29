@@ -68,6 +68,8 @@ As the job's plan progresses, the job advances automatically:
 - When the plan is marked **complete**, the job moves to **Pending Review**.
 - When the plan is **approved**, the job moves to **Requires Scheduling**.
 
+This fires every time a plan is submitted, so re-submitting an edited plan can move a job *back* to **Pending Review** even if it had already progressed — for example, from **Requires Scheduling** or **In Production**. If the Plan review type is turned off, a submitted plan lands the job on the next type that's on (for example, **Requires Scheduling**) instead.
+
 ### Publishing the schedule advances to Pre-Production
 
 When shifts are published for a job, the job advances to **Pre-Production** and its scheduled date is set to the latest published shift's start time. This advance only happens when the job is currently at **Requires Scheduling**, so publishing a schedule never overrides a status the job has already moved past.
