@@ -129,13 +129,15 @@ Someone who has hit their daily limit isn't offered that day. Their badge moves 
 
 ### Pick a person
 
-Click a person to assign them. Best Match then fills in the time for you:
+Click a person to assign them. This only sets who goes — it **doesn't** change the **Date**, **Start Time**, or **End Time** you've chosen. Instead, a note under the box tells you whether that person is free at the time you've set, and offers to move the visit to their next opening:
 
-- **Start Time** is set to their next opening, with a note that it was auto-filled from that person's next available slot.
-- If that opening is on a different day, **Date** changes too, with a note that it moved to their next available day.
-- **End Time** only changes if the new start would land at or after it. Otherwise it stays where it was, so check it before you save.
+- While it checks, you'll see "Checking if [first name] is free [day and time]…" If the check can't finish — for example, you're offline — it reads "Couldn't check if [first name] is free [day and time]."
+- If they're **busy** then, a warning shows "[first name] is busy [day and time]," followed by their **Next free [day and time]** and a **Use this time** link.
+- If they're free then but their next opening is at a different time, you'll see "[first name] is next free [day and time]" with a **Use this time** link.
 
-Picking someone marked **Unavailable** assigns them without changing the date or time. If you change the date or start time yourself afterward, the auto-fill notes go away.
+**Use this time** moves the visit to that opening: it fills in the **Start Time** and **End Time**, and, when the opening is on another day, the **Date**. A note then appears by those fields — "Auto-filled from [name]'s next available slot," and, if the day changed, "Date changed to [name]'s next available day" — along with a **Visit moved to [day and time]** note and an **Undo** link that puts the time back the way it was. The notes clear once you edit the date or time yourself, or switch to a different person.
+
+Someone marked **Unavailable** has no opening to offer, so no **Use this time** link appears for them; they're simply assigned at the time you've set.
 
 If you can [put more than one person on a visit](#put-more-than-one-person-on-a-visit), clicking people in Best Match **adds** them rather than replacing — the first is the primary and the rest join beside them. Everyone you've picked appears as chips under **Assigned to**, where the primary is marked with a star; use the star to **Make primary** on someone else, or the ✕ to remove anyone.
 
