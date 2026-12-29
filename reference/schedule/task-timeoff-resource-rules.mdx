@@ -49,6 +49,7 @@ A scheduled task appears on the calendar, is assigned to **one or more people** 
 - **What you can see depends on your role.** Branch management roles see **all** tasks in their organization and branches. Everyone else sees only the tasks **assigned to them**.
 - **Draft tasks** are visible only to the person who created them and to managers. Other people see only published tasks on the calendar.
 - **Crew Member** has no ability to create or edit tasks — the schedule page is read-only for them.
+- **A task with recorded hours can't be deleted by anyone**, regardless of role. Once someone has clocked time against the task — whether its shift tracked time on its own or rolled up to a job — deleting it is blocked with "This task has recorded hours and can't be deleted. Remove its time entries first." Those shifts must be reset to clear the recorded time before the task can be removed.
 
 ### Assignment rules
 
@@ -129,6 +130,7 @@ Equipment and vehicles are catalog records kept under **Settings → Resources**
 - **Manage task types (create/edit/delete):** Admin only.
 - **Create/edit/delete tasks:** branch management plus Sales Member and Crew Leader. Crew Member is read-only.
 - **Non-managers can only have themselves on a task, and can only edit or delete a task assigned to them alone.** Managers can share a task with several people (up to 50) or leave it unassigned.
+- **A task with recorded hours can't be deleted by anyone** — reset its shifts to clear the time first.
 - **Create/edit/delete time off:** branch management only. Non-managers, only for themselves.
 - **Manage equipment, vehicles, and their types:** Admin only, under Settings. Everyone else read-only.
 - **The default "Task" type can't be renamed, deleted, or duplicated by name.**
