@@ -92,7 +92,7 @@ Submitting runs a set of checks, acknowledges any work-order changes, and then m
 
 ### When the Submit button is available
 
-The **Submit** button is enabled when there are unsaved changes to commit and no save or submit is already running. Pressing it only submits the plan when it's fully ready; otherwise it lists what's still needed. "Fully ready" means all of:
+The **Submit** button is enabled when the work-order quantities still match and no save or submit is already running, and either the plan has unsaved changes or it is a saved **Draft** — a saved draft can be submitted as it is, without touching anything first. A plan that's already been submitted (**Complete**) needs a fresh change before Submit re-enables, because re-submitting moves the job back to review and notifies the reviewers again. Pressing Submit only submits the plan when it's fully ready; otherwise it lists what's still needed. "Fully ready" means all of:
 
 - crew notes have been acknowledged (if the work order has any),
 - every plan day is marked complete,
@@ -134,6 +134,14 @@ If submission is refused for another reason, you'll see:
 
 On submit, any pending work-order changes are acknowledged before the plan flips to Complete; if that acknowledgement fails, the plan is not submitted. On a draft save, the acknowledgement happens only after the breakdown saves successfully, so a "work order has changed" reload prompt won't hide the notices banner.
 
+### Confirm before it sends
+
+When the plan is ready, pressing **Submit Plan** opens a short **Submit this plan?** confirmation first — on both the desktop and the phone. It names where the job will move (for example, "The job moves to Pending Review and managers are notified") and reminds you that you can edit the plan again afterwards. If submitting wouldn't move the job — for example, it's already in review — the dialog just notes that managers are notified. The plan is only submitted once you confirm with **Submit plan**.
+
+### Re-submitting a plan you already submitted
+
+Editing isn't blocked once a plan is **Complete** (see [What locks editing](#what-locks-editing)). While you edit a Complete plan, a banner reminds you: "You're editing a submitted plan. Submit it again to keep your changes." Submitting it again first returns the plan to **Draft** and then straight back to **Complete** — only a plan going from Draft to Complete moves the job to review and notifies the reviewers, so this is what moves the job back to review when it had already progressed. If the re-submit fails after the plan was returned to Draft, your edits are still saved but the plan is left as a draft, and you'll see: "Your changes are saved, but the plan went back to Draft. Submit it again." Saving a draft instead of submitting also returns the plan to **Draft**, and it has to be submitted again.
+
 ### After a successful submit
 
 - A successful submit can contribute to the **Plan Captain** badge, which unlocks after a user has ten distinct submitted-or-approved plans they created.
@@ -156,6 +164,8 @@ When the plan's status actually changes, the parent job's status updates in lock
 - Plan becomes **Approved** — job moves to **Requires Scheduling**.
 - Any other change — the job status is left alone.
 
+Because the job's move fires every time the plan becomes **Complete**, re-submitting an edited plan can move the job back to review even if it had already progressed past it — for example, from **Requires Scheduling** or **In Production** back to **Pending Review**. If your workspace has turned the plan-review stage off, a first submit lands the job on the next stage that's on instead; see [Job status lifecycle](/reference/jobs/job-status-lifecycle).
+
 The link runs one way. Changing the job's status directly — for example, a reviewer setting a **Pending Review** job to **Requires Scheduling** — does not change the plan; it stays **Complete**.
 
 ## What locks editing
@@ -170,12 +180,12 @@ On the project's **Job Plan** tab:
 - **Draft** — a "Plan saved as draft" state with a draft action,
 - **Complete** or **Approved** — the plan renders read-only.
 
-The read-only view shows the submitter's name and the submitted date, and only an **Edit Plan** link — no Submit or Save Draft buttons. The **Edit Plan** link returns you to the editable builder, so a manager can always re-enter edit mode. The lock is presentational, not a permanent freeze.
+The read-only view shows the submitter's name and the submitted date, and only an **Edit Plan** button — no Submit or Save Draft buttons. Pressing **Edit Plan** opens an **Edit this submitted plan?** confirmation that explains the plan stays submitted while you edit, that you submit it again to keep your changes, that this can move the job back to review, and that saving a draft instead returns the plan to **Draft** (so it has to be submitted again). Confirming with **Edit plan** returns you to the editable builder, so a manager can always re-enter edit mode. The lock is presentational, not a permanent freeze.
 
 ### Other safeguards on the builder
 
 - **Save Draft** is disabled when there are no changes or while a save is running.
-- **Submit** is available whenever the plan has unsaved changes, isn't already processing, and the work-order quantities still match. It doesn't wait for the plan to be complete: pressing Submit on a plan that isn't ready lists what's still needed instead of submitting.
+- **Submit** is available whenever it isn't already processing, the work-order quantities still match, and either the plan has unsaved changes or it's a saved **Draft** (a saved draft can be submitted as it is). A **Complete** plan needs a fresh change first. It doesn't wait for the plan to be complete: pressing Submit on a plan that isn't ready lists what's still needed instead of submitting, and pressing it on a ready plan opens a confirmation before it sends.
 - Navigating away with unsaved edits warns you first.
 - A plan can only point at a job in your own organization; trying otherwise reports the job as not found.
 
@@ -195,5 +205,6 @@ The plan card, on the **Job Plan** tab of the job's project page, shows status-s
 - **Approving** records the approver automatically and needs no special permission — but there is currently no in-app approve action; reviewers advance the job's status and the plan stays Complete.
 - **Submission requires** acknowledged crew notes, at least one employee or subcontractor, at least one assigned item, every phase with at least one day, every day complete, and no allocation shortfall.
 - **Employee hours** must be between 0.5 and 24 per day, in half-hour steps.
-- **Job status follows the plan:** Complete to Pending Review, Approved to Requires Scheduling.
-- **Editing isn't frozen** — non-Draft plans show read-only, and **Edit Plan** re-opens the builder.
+- **Job status follows the plan:** Complete to Pending Review, Approved to Requires Scheduling. Re-submitting an edited plan moves the job back to review even from a later stage.
+- **Submit button:** on whenever the plan has unsaved changes or is a saved Draft; a submitted (Complete) plan needs a fresh change first. Pressing Submit on a ready plan asks you to confirm before it sends.
+- **Editing isn't frozen** — non-Draft plans show read-only, and **Edit Plan** (after a confirmation) re-opens the builder. Re-submitting an edited plan returns it to **Draft** and back to **Complete**.
