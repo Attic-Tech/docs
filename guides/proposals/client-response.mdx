@@ -50,7 +50,7 @@ When the proposal included a [service plan](/guides/billing/service-plans) and t
 </Note>
 
 <Note>
-A signed proposal is a record. Re-editing the underlying estimate reopens it for a **change order** and removes the signature, so a **Start a change order?** dialog asks you to fill in **Change order notes** describing what's changing first — they're required and visible to your client. The signed proposal is preserved as a read-only earlier version, so you don't lose the record — see [Version history and change details](#version-history-and-change-details). Don't reopen a signed estimate unless you truly need to change the scope.
+A sold proposal — signed, or marked Sold by hand — is a record. Reopening the sold estimate starts a **change order**: a **Start a change order?** dialog asks you to fill in a required **What is changing** note first — it's visible to your client — and, if the proposal was signed, confirming removes the signature. The agreed proposal is preserved as a read-only earlier version, so you don't lose the record — see [Version history and change details](#version-history-and-change-details) and [Sending, declining, and cancelling a change order](#sending-declining-and-cancelling-a-change-order). Don't reopen a sold estimate unless you truly need to change the scope.
 </Note>
 
 ## The customer requested changes
@@ -89,6 +89,10 @@ You're notified that the proposal was **rejected**, along with the reason and an
 <Tip>
 A rejection isn't always the end. The note often tells you what to fix — adjust the proposal and **Resend** to give them an updated version, or follow up directly to talk it through.
 </Tip>
+
+<Note>
+Declining a **change order** is different from rejecting a first proposal. When the customer declines a change order (their buttons read **Decline change order** / **Request changes** rather than **Reject Proposal**), the project **stays sold** as the version they already agreed to — the estimate is not moved to Lost and its job isn't cancelled. From there you can edit the change order and send it again, or cancel it. See [Sending, declining, and cancelling a change order](#sending-declining-and-cancelling-a-change-order).
+</Note>
 
 ## The link expired
 
@@ -153,18 +157,31 @@ When your branch presents change orders as an **addendum**, what the customer is
 
 ### The change order banner
 
-While a signed estimate is reopened for a change order, the top of the proposal shows a banner: "Signature removed — this estimate was reopened for a change order." It names who signed the earlier version and when, the version it was saved as, and your change order notes. When your branch presents change orders as an addendum, the banner adds a line: *"The client will sign this change order as an addendum."*
+While a change order is being edited, the top of the proposal shows a **Change order N in progress** banner. It explains to edit the estimate as usual and tells you what the customer will sign — only what changes from the agreed version, or the full updated proposal, depending on your branch's setting — and that the agreed version stays saved. It also shows the **What is changing** note, which a manager can update with **Edit note** until the change order is sent.
+
+Before a change order is started, a Sold proposal shows a banner explaining it can't be edited, with a **Start a change order** button for a role that can. Once a change order is sent, the banner becomes **Waiting for [customer] to sign change order N**; if the customer declines it, a banner says so and offers to edit or cancel it.
 
 On the **Estimates** list, an estimate with saved versions shows how many under its status, for example "2 signed versions."
 
+### Sending, declining, and cancelling a change order
+
+Once you've made the edits, you send a change order the same way you send a proposal — with **Send Proposal** / **Resend Proposal**, or by moving the estimate to **Released**. While a change order is open, the send window adds a **What to send** choice:
+
+- **Change order N** (or **Updated proposal, change order N**) — the customer's link opens the change order for them to sign.
+- **Agreed proposal, Version N** — the customer's link opens the agreed version, read-only. If a change order is waiting, they can still open and sign it from there.
+
+The customer reviews and signs the change (see [What the customer sees](#what-the-customer-sees) and, where your branch uses it, [Change orders as an addendum](#change-orders-as-an-addendum)). Their buttons read **Approve change order**, **Decline change order**, and **Request changes**. Signing it saves the next version and the project moves on with the new scope; declining it leaves the project **sold as the agreed version** — the deal isn't lost — so you can edit the change order and send it again, or cancel it.
+
+**Cancelling a change order** returns the proposal to **Sold** on the agreed version, as if the change order had never been started, and the customer's link shows that version again. You can cancel from the **Cancel change order** option in the proposal's **More actions** (⋮) menu, or from the declined banner. It's only possible while the estimate has **no changes** left against the agreed version — the agreed version isn't copied back into the estimate, so if you've edited the work the dialog lists those changes and asks you to undo them first. Cancelling doesn't touch invoices, the job, or the payment schedule, so undo any payment-schedule change yourself.
+
 ### Change orders as an addendum
 
-How the customer sees a change to a proposal they've already signed is set per branch under **Change orders** in **Settings → Proposals → Proposal Content** (see [Proposal content](/guides/settings/proposal-content#change-orders)). By default, the customer is shown the whole updated proposal to sign again. If you choose **Addendum** instead, a change order to a signed proposal is shown and signed differently:
+How the customer sees a change to a proposal they've already agreed to is set per branch under **Change orders** in **Settings → Proposals → Proposal Content** (see [Proposal content](/guides/settings/proposal-content#change-orders)). By default, the customer is shown the whole updated proposal to sign again. If you choose **Addendum** instead, a change order to an agreed proposal is shown and signed differently:
 
-- **The customer signs only what changed.** Instead of the whole proposal, the customer sees a **Change Order** page that amends the proposal they signed — the "what changed" list and the payment schedule — with a **View signed proposal** link back to the original. They sign the addendum on its own.
-- **The saved version is named for the change order.** In the Version History panel, on the proposal's status badge, and in the change order banner, that version reads **Change Order N · Addendum** instead of **Version N** — where Change Order 1 is the first change to the proposal signed as Version 1.
+- **The customer signs only what changed.** Instead of the whole proposal, the customer sees a **Change Order** page that amends the proposal they agreed to — the "what changed" list and the payment schedule — with a **View signed proposal** link back to the original. They sign the addendum on its own.
+- **The saved version is named for the change order.** In the Version History panel, on the proposal's status badge, and in the change order banner, that version reads **Change Order N · Addendum** instead of **Version N** — where Change Order 1 is the first change to the proposal agreed as Version 1.
 
-This only applies when a signed proposal is reopened for a change order. The first time a proposal is sent, the customer always sees the whole proposal.
+This only applies when a sold proposal is reopened for a change order. The first time a proposal is sent, the customer always sees the whole proposal.
 
 <Tip>
 Photos and videos used by a saved version stay available to that version. If you delete one from the project's media, it's removed from the gallery, but earlier versions that include it still show it.
