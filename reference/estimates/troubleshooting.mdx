@@ -183,11 +183,11 @@ This page covers every rule that blocks, disables, warns, or requires permission
 
 ---
 
-### Why am I asked to start a change order when I change a signed estimate's status?
+### Why am I asked to start a change order when I change a sold estimate's status?
 
-- **Symptom:** Changing a signed estimate's status to **In Progress** opens **Start a change order?**, explaining the customer's signature will be removed; **Start change order** stays disabled until you enter **Change order notes**.
-- **Cause:** The proposal has been signed, and moving the estimate back to **In Progress** requires removing that signature first. Instead of applying the change immediately, the app asks you to start a change order. The signed proposal is kept as a read-only earlier version.
-- **Resolution:** Enter change order notes (visible to your client) and click **Start change order**. This clears the signature, payment method, and financing term together with the status change, and shows a "Signature removed" confirmation. You need management-level permissions — without them you'll see "You do not have permission to remove a customer signature."
+- **Symptom:** Moving a **sold** estimate (its proposal signed, or marked Sold by hand) to **In Progress** or **Released** opens **Start a change order?** instead of changing the status; **Start change order** stays disabled until you enter the **What is changing** note.
+- **Cause:** The estimate already has a proposal the customer agreed to, so changing it is a change order rather than an ordinary edit. Instead of applying the status change immediately, the app asks you to start one. The agreed proposal is kept as a read-only earlier version.
+- **Resolution:** Enter the **What is changing** note (visible to your client) and click **Start change order**. The estimate goes back to In Progress so you can edit it, and if the proposal was signed its signature, payment method, and financing term are cleared together as one step. You need management-level permissions — without them you'll see "You do not have permission to remove a customer signature."
 
 ---
 
