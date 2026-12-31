@@ -1,10 +1,10 @@
 ---
 title: "Subcontractors"
-description: "Add and manage the subcontractors your branches work with — contact details, license and insurance dates, languages, pricing, and document attachments — from Settings."
+description: "Add and manage the subcontractors your branches work with — contact details, languages, pricing, the documents you keep on file with their expiration dates, and expiration reminders — from Settings."
 icon: "hard-hat"
 ---
 
-The **Subcontractors** area of Settings is where you keep a tidy, organization-wide list of the outside crews and contractors your branches hire. Each subcontractor record holds their contact details, the branch they belong to, license and insurance expiration dates, the languages they speak, a pricing tier, a description, and any related documents you upload (licenses, insurance certificates, contracts, receipts, and more).
+The **Subcontractors** area of Settings is where you keep a tidy, organization-wide list of the outside crews and contractors your branches hire. Each subcontractor record holds their contact details, the branch they belong to, the languages they speak, a pricing tier, a description, a list of documents you keep on file — the sub agreement, license, insurance, and W9, each with its own expiration date — plus any other files you want to attach.
 
 Once a subcontractor is on the list and marked active, they become available for scheduling, so the Job Planner and Calendar can show who is assigned and what they offer.
 
@@ -56,8 +56,8 @@ The list supports a few things to help you find people quickly:
   <Step title="Fill in the details">
     Complete the fields described below. **Name** and **Branch** are required; everything else is optional.
   </Step>
-  <Step title="Attach any documents (optional)">
-    Drag files into the **Attachments** area, or use the picker, to add licenses, insurance certificates, contracts, receipts, and similar files.
+  <Step title="Attach any other files (optional)">
+    Drag files into the **Other files** area, or use the picker, to keep anything else you want with the record. The tracked **Documents** — the sub agreement, license, insurance, and W9 — are added once the subcontractor is created.
   </Step>
   <Step title="Save">
     Click **Create Subcontractor**. The new record is saved and you are returned to the list.
@@ -70,28 +70,71 @@ The list supports a few things to help you find people quickly:
 - **Branch** (required) — the branch this subcontractor belongs to. Pick one from the dropdown. The list reflects your organization's branches.
 - **Email** — used for email notifications.
 - **Phone Number** — used for text-message notifications.
-- **License Expiration Date** — when their license lapses. Pick a date from the calendar; you can jump to any month and year.
-- **Insurance Expiration Date** — when their insurance lapses, picked the same way.
 - **Languages** — the languages they speak. Choose any combination from English, Spanish, Chinese, Hindi, and Other.
 - **Pricing** — a rough cost tier: **Low ($)**, **Medium ($$)**, or **High ($$$)**. You can leave this unset.
 - **Description** — an optional note about the services they provide. This shows up in the **Job Planner** and **Calendar**, so it is a handy place to summarize what a crew is good for.
 - **Is Active** — when checked, the subcontractor is available for scheduling. New records are active by default.
 
 <Tip>
-Add the **license** and **insurance expiration dates** when you create the record. Keeping them current makes it easy to spot a subcontractor whose paperwork is about to lapse before you schedule them.
+Keep each document's **expiration date** current under [Documents](#documents) below, and turn on [Expiration reminders](#expiration-reminders), so it's easy to spot a subcontractor whose paperwork is about to lapse before you schedule them.
 </Tip>
 
-## Attach documents
+## Documents
 
-Every subcontractor record has an **Attachments** section for related files — licenses, insurance certificates, contracts, receipts, and other documents.
+The **Documents** section tracks the key paperwork you hold for each subcontractor, with one row for each kind:
+
+- **Sub agreement** — your master agreement with the sub. It must be a `PDF`, and it's attached to every bid contract you email the sub. See [Subcontractor bids](/guides/projects/expenses#subcontractor-bids).
+- **License**
+- **General liability insurance**
+- **Workers comp insurance** — if a sub doesn't need workers comp, mark the row **Exempt** instead of uploading a file.
+- **W9**
+
+Each row shows its state at a glance — **Missing**, **Valid** (or **On file** for the W9), **Expires soon**, **Expired**, or **Exempt** — along with the file name and, where it applies, the expiration date.
+
+<Note>
+The tracked documents can only be added once the subcontractor exists. On a brand-new subcontractor, this section tells you so — create the record first, then open it to add them.
+</Note>
+
+### Add or update a document
+
+<Steps>
+  <Step title="Open the row">
+    Click **Add** on the document's row (or **Edit**, once something's on file).
+  </Step>
+  <Step title="Upload the file">
+    Drop the file onto the upload area or use **Upload file**. The sub agreement must be a `PDF`; the others also accept `JPG` and `PNG`. The limit is 10MB. Use **Replace** to swap a file you've already added, and **View** to open the current one.
+  </Step>
+  <Step title="Set the expiration date">
+    Pick the **Expiration date** from the calendar — you can jump to any month and year. Leave it empty if the document doesn't expire. (The W9 has no expiration date.)
+  </Step>
+  <Step title="Save">
+    Click **Save**. Each document saves on its own, right away — you don't need to save the whole form.
+  </Step>
+</Steps>
+
+To take a document off the record, open it and click **Remove**, then confirm. Its file and expiration date are permanently removed from that subcontractor.
+
+## Expiration reminders
+
+Turn on **Expiration reminders** to have Menaia email a heads-up before any of the sub's documents expire.
+
+- Set how far ahead it goes out — **Send it _N_ days before the expiration date** (between 1 and 180; it starts at 30).
+- The reminder goes to the subcontractor (at the email on their record) and to your company's **Admins**. You can change who at your company gets it in **Settings → Notifications**.
+- If the sub has no email address, only your company is reminded — add an email to the record so the sub is reminded too.
+
+How soon a document reads **Expires soon** in the list above follows the number of days you set here.
+
+## Other files
+
+Beyond the tracked documents, every subcontractor record has an **Other files** section for anything else you want to keep — these are never emailed.
 
 - **On a new subcontractor**, the files you add are held with the form and uploaded the moment you save the record.
 - **On an existing subcontractor**, files upload right away as you add them, and you can remove any you no longer need.
 
-To add files, drag them onto the upload area or use **Upload Files**. Images show a thumbnail; documents such as a `PDF` show a labeled tile. Click an image or video to open it in a larger viewer, or open a document in a new tab. Use the download control on a tile to save a copy, and the remove control to delete an attachment.
+To add files, drag them onto the upload area or use **Upload Files**. Images show a thumbnail; documents such as a `PDF` show a labeled tile. Click an image or video to open it in a larger viewer, or open a document in a new tab. Use the download control on a tile to save a copy, and the remove control to delete a file.
 
 <Note>
-Removing an attachment is permanent — the file is deleted from that subcontractor. Save and Cancel stay disabled while an upload is still in progress, so let any uploads finish before you leave the page.
+Removing a file is permanent — it's deleted from that subcontractor. Save and Cancel stay disabled while an upload is still in progress, so let any uploads finish before you leave the page.
 </Note>
 
 ## Edit a subcontractor
