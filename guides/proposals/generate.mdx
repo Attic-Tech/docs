@@ -108,7 +108,9 @@ If you don't see a Payment Schedule section, it isn't turned on for your branch 
     Click **Add Payment** and give it a name (for example, *Deposit* or *Final Payment*). Enter its amount, then use the **$ / %** toggle to choose whether that amount is a fixed dollar figure or a percentage of the total. A percentage can't be more than 100.
   </Step>
   <Step title="Attach line items (optional)">
-    Use **+ Add Items** on a payment to tie specific services from the Service Breakdown to it, so the customer can see what each payment covers.
+    Use **+ Add Items** on a payment to tie specific services from the Service Breakdown to it, so the customer can see what each payment covers. Each attached service shows as a chip on the payment, and the picker notes how much of each service is already covered by other payments — for example *$500 of $2,000 is in payment 1* — so you can split one service across several payments without over-scheduling it.
+
+    When you add services to a payment whose amount you haven't typed in, the payment's amount **follows the services**: it's set to their total, tax included, and each chip shows that service's part of the payment. A note beneath reads **Item total, tax included**. If you later type an amount or switch to **%**, the payment stops following its services. When a typed amount differs from what the services come to, you'll see **Items now add up to $…, tax included** with a **Use item total** link to snap the amount back to them.
   </Step>
   <Step title="Balance the schedule">
     As you edit, a running total shows how much of the proposal is scheduled, with a progress bar. When the payments match the total, you'll see a **Fully Scheduled** badge. If they add up to more than the total, you'll see how much you're **over** and won't be able to save until you bring it back down.
