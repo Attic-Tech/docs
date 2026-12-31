@@ -81,14 +81,33 @@ The **Line Items** card shows everything the customer will be billed for, with a
 
 ### When you imported from an estimate
 
-The items come straight from the estimate and are shown as a clean list. To change the actual items or quantities, you update the estimate itself — the **Edit Line Items** note explains this.
+The items come straight from the estimate. To change the actual items or quantities, you update the estimate itself — the **Edit Line Items** note explains this.
 
-You can still adjust two things here:
+You can still adjust these things here:
 
+- **Choose which items to bill.** Each line has a checkbox, and every item starts ticked. Untick the ones you're not billing yet to bill an estimate in parts — for example, invoice the materials now and the labor when the work is done. Use the checkbox in the table header to tick or untick everything at once. The breakdown and total update as you go, and a later invoice can bill whatever you leave off.
 - **Customize the amount due.** If you only want to bill part of the job right now (a deposit, say), use the customize option on the breakdown. You can enter a flat dollar amount or a percentage of the project total, and the invoice scales to match. Use the reset option to go back to the full amount.
 - **Client View Settings.** Three switches — **Qty**, **Unit Price**, and **Total Price** — control whether those columns show on the customer's copy. Turn them off for a simpler, total-only invoice.
 
 If the estimate carried tax, it's shown as a **read-only** line in the breakdown, so the invoice can't drift from what the customer agreed to. To change the tax, update the estimate itself.
+
+#### Items already billed on an earlier invoice
+
+When you've already billed some of the estimate's items on an earlier invoice, those items appear greyed out and can't be ticked, with a note saying which invoice bills them — for example **On invoice INV-101**. That way you only pick from what's still left to bill, and the same item isn't invoiced twice. Drafts and voided invoices don't count — only invoices that have actually gone out or been finalized.
+
+If every item on the estimate has already been billed, you'll see **"Everything on this estimate is already invoiced."** To bill something extra, go back and choose **Create New** instead.
+
+<Note>
+While the invoice builder checks the estimate's earlier invoices, you'll briefly see **"Checking earlier invoices…"**, and the save buttons wait until it finishes. If the check can't complete, a notice warns that some items may already be billed — use **Try again** to retry. You can't save an estimate-imported invoice with no items ticked; pick at least one.
+</Note>
+
+#### Taking an earlier deposit off this invoice
+
+If an earlier invoice billed an amount rather than specific items — a deposit, most often — it shows as its own row beneath the **Project Total**, with a checkbox and the earlier invoice's payment status. Tick it to take that amount off this invoice so the customer isn't charged for it twice; it appears on the invoice as a line like **Less Project Deposit, invoice INV-101**. When you're billing the last of the remaining items, these are ticked for you; when you're still leaving items for later, a deposit waits until the final invoice. A deposit that's larger than this invoice can't be taken off here and is shown but not tickable.
+
+<Note>
+If this invoice would push the total billed past the estimate's own total, you'll see **"This goes over the estimate,"** telling you how much is billed against the estimate's total. It's a heads-up, not a block — you can still save or send.
+</Note>
 
 ### When you started from scratch
 
