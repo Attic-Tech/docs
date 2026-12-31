@@ -209,7 +209,7 @@ The footer sums the signed bids only: **Committed (signed only)** and **Remainin
     Pick the **Subcontractor**, choose or type a **Scope**, enter the **Bid Amount**, set the **Status**, and add **Notes** if you like. New bids start at **Bid received**.
   </Step>
   <Step title="Save">
-    Click **Add Bid**. To attach the sub's written quote or the signed subcontract, open the bid again with **Edit** and add files under **Documents**.
+    Click **Add Bid**. To attach the sub's written quote or other paperwork, open the bid again with **Edit** and add files under **Documents**. To send the sub a contract to sign, see [Send a contract to the sub](#send-a-contract-to-the-sub).
   </Step>
 </Steps>
 
@@ -243,6 +243,50 @@ Only one bid can be **Signed** for a given scope — a project commits to one pr
 - **Keep the current one** leaves things as they are.
 
 You can't displace a signed bid that already has expenses charged to it — move or remove those charges first.
+
+### Send a contract to the sub
+
+If contracts are turned on for your workspace and your company has the **Contractor's Bid & Scope of Work** template, you can send a bid's subcontractor a contract to sign — right from the bid's row.
+
+<Note>
+Creating and sending a bid's contract needs permission to **manage bids** and to **manage contracts** — in practice **Admin**, **Ops Manager**, and **Sales Admin**. Everyone else who can see the bid sees the contract's status but has nothing to press. See the [permissions matrix](/reference/platform/permissions-roles-matrix#billing-and-expenses).
+</Note>
+
+<Steps>
+  <Step title="Create the contract">
+    On the bid's row, click **Create contract**. Menaia builds a **Contractor's Bid & Scope of Work** draft for the sub, filling in the contractor's name and the total price from the bid. If the project has a proposal, you can copy its scope (step 1, with every line checked — uncheck what this sub doesn't do) and its payment schedule at the client's amounts (step 2). With no proposal, the draft starts blank. Click **Create draft** to open it in the editor, where you can edit everything before sending.
+  </Step>
+  <Step title="Email it to the sub">
+    From the editor, send the contract. It goes as **one email**, to the address on the subcontractor's record — the client never sees it. The sub's **Sub agreement** on file, if any, is attached. If the payments don't add up to the contract total, you're asked to confirm first, since the sub sees both numbers. If the sub has no email address on file, add one on their [subcontractor record](/guides/settings/subcontractors) before you can send.
+  </Step>
+  <Step title="Track it on the bid">
+    Back on the Bids tab, the bid's row shows where the contract stands — **Contract draft**, **Sent**, **Contract signed**, **Link expired**, **Sub declined**, or **Voided** — with the dates behind it. **Open contract** reopens it, and if the signing link expires, **Resend link** sends a fresh one.
+  </Step>
+</Steps>
+
+The sub opens their link to read and **sign** the contract, or to **decline** it with an optional reason. When they decline, the contract is voided, the bid moves to **Sub declined**, and whoever sent it is told (with the reason) — you can send that sub a new contract. When they sign, the bid's contract reads **Contract signed**.
+
+<Note>
+A sub's contract also appears on the project's [Contracts tab](/guides/projects/contracts), alongside your client contracts, where you can download it or export its audit trail. **Voiding** a sub's bid contract is limited to **Admin**, **Ops Manager**, and **Sales Admin**.
+</Note>
+
+### Change orders on a signed bid
+
+Once a bid's contract is **signed**, you can send the sub a **change order** to adjust the agreed work and price. Each change order is its own document the sub signs.
+
+<Steps>
+  <Step title="Add a change order">
+    Under the signed bid, click **Add change order**. A bid takes only one open change order at a time, so finish or void the current one before adding another.
+  </Step>
+  <Step title="Fill it in and send it">
+    In the editor, set what's changing and the amount — the contract total updates as you go. A change that would take the total below zero is refused, and payments that don't add up are flagged. Email it to the sub the same way you send the contract.
+  </Step>
+  <Step title="The sub signs or declines">
+    A **signed** change order's amount counts toward the bid's total, what's still owed, expenses, and commissions. A declined change order closes on its own — the signed contract and bid stay exactly as they are.
+  </Step>
+</Steps>
+
+On the bid's row, signed change orders are added into the **Bid** figure, with a smaller line showing the change. Voiding a signed change order takes its amount back off the bid.
 
 ## Charge an expense to a bid
 
